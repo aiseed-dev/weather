@@ -6,7 +6,7 @@
 全ページの </head> の前にスクリプトを入れ、/kaiseki.js と知らせのページ /kaiseki/ を置く。
 無ければ何も入れず、前に置いたものは消す。入れるか（公開するか）は運用者が決める。
 
-kaiseki.js は aiai-tools の kaiseki/kaiseki.js の写し（assets/kaiseki.js、aiai-tools e3e2d58）。
+kaiseki.js は aiai-tools の kaiseki/kaiseki.js の写し（assets/kaiseki.js、aiai-tools 06aac0d）。
 直すときは aiai-tools 側で直して写し直す。受け口は deb2 の analytics.aiseed.dev。
 ページが送る出来事（kaiseki.event）: mine_add・mine_remove（自分の地点、値はアメダス番号）、search（サイト内検索、
 値は検索の言葉）、notfound（404、値は URL のパス）、stage_save（トップの設定の保存、値は流し方）、
