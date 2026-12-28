@@ -198,6 +198,6 @@ fit easily under the limit.
 - Background polling (see `user-action-fetch` skill)
 - Caching beyond 1 hour (the data updates hourly)
 - Calling Open-Meteo while `point_source = "none"`
-- Hardcoding the variable list outside `services/point_forecast_service.py`
+- Hardcoding the variable list outside `services/open_meteo_forecast.py`
 - Forgetting attribution on exported figures
 - Importing `flet` in `services/`

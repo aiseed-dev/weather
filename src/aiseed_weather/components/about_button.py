@@ -7,16 +7,13 @@ Always one click away so the usage report is never something the user has
 to find in a file first.
 """
 
-import logging
-
 import flet as ft
 
 import aiseed_weather
+from aiseed_weather.components.open_file_button import OpenFileButton
 from aiseed_weather.models import project_links, user_settings
 from aiseed_weather.models.user_settings import UserSettings
 from aiseed_weather.services import usage_report
-
-logger = logging.getLogger(__name__)
 
 
 def _links() -> list[tuple[str, str]]:
@@ -32,16 +29,6 @@ def _links() -> list[tuple[str, str]]:
 @ft.component
 def AboutButton(settings: UserSettings):
     show, set_show = ft.use_state(False)
-    open_error, set_open_error = ft.use_state("")
-
-    def open_config(e):
-        try:
-            user_settings.open_in_text_editor(user_settings.config_path())
-            set_open_error("")
-        except Exception as exc:
-            logger.exception("Opening the config file failed")
-            set_open_error(f"開けませんでした: {type(exc).__name__}: {exc}")
-
     build_label = (
         "配布版" if usage_report.build_kind() == "release" else "手元の実行"
     )
@@ -79,20 +66,12 @@ def AboutButton(settings: UserSettings):
                     ft.Row(
                         wrap=True, spacing=0,
                         controls=[
-                            ft.TextButton(
-                                "設定ファイルを開く",
-                                icon=ft.Icons.EDIT_NOTE,
-                                on_click=open_config,
-                            ),
+                            OpenFileButton(user_settings.config_path(), flat=True),
                             ft.TextButton(
                                 "送る内容の説明",
                                 url=project_links.KAISEKI_URL,
                             ),
                         ],
-                    ),
-                    *(
-                        [ft.Text(open_error, size=12, color=ft.Colors.RED)]
-                        if open_error else []
                     ),
                     ft.Divider(),
                     ft.Text(

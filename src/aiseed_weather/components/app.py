@@ -10,6 +10,7 @@ import flet as ft
 from aiseed_weather.components.about_button import AboutButton
 from aiseed_weather.components.map_view import MapView
 from aiseed_weather.components.observation_view import ObservationView
+from aiseed_weather.components.open_file_button import OpenFileButton
 from aiseed_weather.components.point_forecast_view import PointForecastView
 from aiseed_weather.components.radar_view import RadarView
 from aiseed_weather.components.usage_notice import UsageNotice
@@ -626,8 +627,6 @@ def AppShell(settings, fetch: FetchController, usage_notice: bool = False):
 def ConfigStatusPanel(result: LoadResult):
     # 設定の画面は作らない（first-run-setup）。場所と書き換え方を伝え、OS の編集ソフトで
     # 開くボタンだけを置く。Windows の人に AppData の奥のファイルを探させないため
-    open_error, set_open_error = ft.use_state("")
-
     if result.status == "created":
         title = "設定ファイルを作りました"
         title_color = ft.Colors.AMBER
@@ -648,14 +647,6 @@ def ConfigStatusPanel(result: LoadResult):
             "直して保存し、アプリを起動し直してください。",
         ]
 
-    def open_file(e):
-        try:
-            user_settings.open_in_text_editor(result.path)
-            set_open_error("")
-        except Exception as exc:
-            logger.exception("Opening the config file failed")
-            set_open_error(f"開けませんでした: {type(exc).__name__}: {exc}")
-
     return ft.Container(
         padding=24,
         content=ft.Column(
@@ -663,8 +654,7 @@ def ConfigStatusPanel(result: LoadResult):
             controls=[
                 ft.Text(title, size=22, weight=ft.FontWeight.BOLD, color=title_color),
                 ft.Text(str(result.path), size=13, selectable=True, font_family="monospace"),
-                ft.Button("設定ファイルを開く", icon=ft.Icons.EDIT_NOTE, on_click=open_file),
-                *([ft.Text(open_error, size=13, color=ft.Colors.RED)] if open_error else []),
+                OpenFileButton(result.path),
                 *[ft.Text(line, size=13) for line in lines],
             ],
         ),

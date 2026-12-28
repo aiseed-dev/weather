@@ -7,28 +7,15 @@ They never saw the first-run panel, so the usage report must be announced
 before it starts (services/usage_report.start sends nothing on this run).
 """
 
-import logging
-
 import flet as ft
 
+from aiseed_weather.components.open_file_button import OpenFileButton
 from aiseed_weather.models import user_settings
-
-logger = logging.getLogger(__name__)
 
 
 @ft.component
 def UsageNotice():
     visible, set_visible = ft.use_state(True)
-    open_error, set_open_error = ft.use_state("")
-
-    def open_config(e):
-        try:
-            user_settings.open_in_text_editor(user_settings.config_path())
-            set_open_error("")
-        except Exception as exc:
-            logger.exception("Opening the config file failed")
-            set_open_error(f"開けませんでした: {type(exc).__name__}: {exc}")
-
     if not visible:
         return ft.Container()
 
@@ -54,17 +41,9 @@ def UsageNotice():
                             "usage_report = false と書いてください。",
                             size=12, color=ft.Colors.BLACK,
                         ),
-                        *(
-                            [ft.Text(open_error, size=12, color=ft.Colors.RED)]
-                            if open_error else []
-                        ),
                     ],
                 ),
-                ft.TextButton(
-                    "設定ファイルを開く",
-                    icon=ft.Icons.EDIT_NOTE,
-                    on_click=open_config,
-                ),
+                OpenFileButton(user_settings.config_path(), flat=True),
                 ft.IconButton(
                     icon=ft.Icons.CLOSE,
                     icon_size=18,

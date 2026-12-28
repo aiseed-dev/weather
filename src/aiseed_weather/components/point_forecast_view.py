@@ -34,6 +34,7 @@ import flet as ft
 import httpx
 import polars as pl
 
+from aiseed_weather.components.source_disabled import SourceDisabled
 from aiseed_weather.figures.canvas_timeseries import (
     build_point_forecast_canvas,
 )
@@ -45,7 +46,11 @@ from aiseed_weather.models.point_location import (
     load_locations,
     save_locations,
 )
-from aiseed_weather.models.user_settings import UserSettings, resolved_data_dir
+from aiseed_weather.models.user_settings import (
+    PointForecastSource,
+    UserSettings,
+    resolved_data_dir,
+)
 from aiseed_weather.services.open_meteo_archive import (
     plan_daily_update,
     plan_initial_archive,
@@ -1087,6 +1092,23 @@ async def _fetch_all(
 
 @ft.component
 def PointForecastView(settings: UserSettings):
+    # point_source = "none" must not send anything: no forecast, climatology,
+    # ensemble, JMA overview or station list, even with saved locations. So
+    # the view that does all that is not even built.
+    if settings.point_source == PointForecastSource.NONE:
+        return SourceDisabled(
+            "地点予報",
+            (
+                "地点予報は、設定で使わないことになっています。",
+                "使うには、設定ファイルの point_source を \"open_meteo\" にして保存し、"
+                "アプリを開き直してください。",
+            ),
+        )
+    return _PointForecasts(settings=settings)
+
+
+@ft.component
+def _PointForecasts(settings: UserSettings):
     data_dir = resolved_data_dir(settings)
 
     # Loaded once per mount; refreshed in-place when the user adds a
@@ -1410,32 +1432,6 @@ def PointForecastView(settings: UserSettings):
     ):
         logger.info("PointForecastView: auto-fetch on mount")
         ft.context.page.run_task(load_forecast, selected_location)
-
-    # Periodic background refresh. ECMWF runs every 6 h, Open-Meteo
-    # has the new data ~3 h after the run time, so checking every 3 h
-    # is enough to catch all four daily runs without spamming the
-    # endpoint. The task is held in a use_ref so the spawn runs once
-    # per session (we don't restart it on every re-render).
-    refresh_task_ref = ft.use_ref(None)
-
-    async def _periodic_refresh_loop():
-        while True:
-            await asyncio.sleep(3 * 3600)  # 3 hours
-            loc = next(
-                (l for l in locations if l.name == selected_name), None,
-            )
-            if loc is None:
-                continue
-            logger.info("PointForecastView: periodic auto-refresh")
-            try:
-                await load_forecast(loc)
-            except Exception:
-                logger.exception("Periodic refresh raised; will retry")
-
-    if refresh_task_ref.current is None:
-        refresh_task_ref.current = ft.context.page.run_task(
-            _periodic_refresh_loop,
-        )
 
     # Auto-fetch when selection changes
     def on_select_location(e):
@@ -1831,10 +1827,8 @@ def PointForecastView(settings: UserSettings):
         width=200,
     )
 
-    # 'Last updated' caption — auto-refresh runs every 3 h so the
-    # analyst usually doesn't touch the manual refresh button. We
-    # still expose it as a small icon button rather than a primary
-    # FilledButton so it doesn't dominate the toolbar.
+    # 'Last updated' caption. Nothing refreshes by itself; 再取得 is a
+    # small icon button so it doesn't dominate the toolbar.
     if last_fetched_at is not None:
         updated_caption = ft.Text(
             f"最終更新: {last_fetched_at:%H:%M}",

@@ -38,7 +38,8 @@ from aiseed_weather.figures.regions import (
 )
 from aiseed_weather.figures.render_pool import render_layer, render_layer_in_pool
 from aiseed_weather.components.gpu_map_panel import GpuMapPanel
-from aiseed_weather.models.user_settings import UserSettings
+from aiseed_weather.components.source_disabled import SourceDisabled
+from aiseed_weather.models.user_settings import ForecastSource, UserSettings
 from aiseed_weather.products.catalog import (
     CATEGORY_LABELS,
     FIELDS as DATA_FIELDS,
@@ -708,6 +709,22 @@ def _layer_legend(field) -> ft.Control:
 
 @ft.component
 def MapView(settings: UserSettings, fetch=None):
+    # forecast_source = "none" is known from the start, so say so before the
+    # user presses 取得. The map itself (probes, renders) is not built.
+    if settings.forecast_source == ForecastSource.NONE:
+        return SourceDisabled(
+            "地図 (ECMWF)",
+            (
+                "数値予報の地図は、設定で使わないことになっています。",
+                "使うには、設定ファイルの forecast_source に取得元を書いて保存し、"
+                "アプリを開き直してください。選べる値は、ファイルの中の説明にあります。",
+            ),
+        )
+    return _ForecastMap(settings=settings, fetch=fetch)
+
+
+@ft.component
+def _ForecastMap(settings: UserSettings, fetch=None):
     # `fetch` is the FetchController from App so the download lifecycle
     # survives tab navigation. We read/mutate its observable session
     # directly — no setter plumbing. None is allowed for standalone
@@ -809,7 +826,6 @@ def MapView(settings: UserSettings, fetch=None):
     # config-time preference is honoured before they touch the dialog.
     def _initial_source_for(p_key: str) -> str:
         if p_key == "ecmwf_hres":
-            from aiseed_weather.models.user_settings import ForecastSource
             if settings.forecast_source == ForecastSource.MIRROR:
                 # The mirror is not an ecmwf-opendata Client source, so
                 # it has no _CLIENT_SOURCE entry — but it IS the user's
@@ -2718,22 +2734,11 @@ def MapView(settings: UserSettings, fetch=None):
     # The disabled state bypasses the shell and shows a full-pane hint.
 
     if state == "disabled":
-        return ft.SafeArea(
-            expand=True,
-            content=ft.Column(
-                alignment=ft.MainAxisAlignment.CENTER,
-                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                controls=[
-                    ft.Text("地図 (ECMWF)", size=18, weight=ft.FontWeight.BOLD),
-                    ft.Text(
-                        error or "予報ソースが設定されていません。",
-                        color=ft.Colors.GREY,
-                    ),
-                    ft.Text(
-                        "config.toml の forecast_source を設定すると地図を使えます。",
-                        color=ft.Colors.GREY,
-                    ),
-                ],
+        return SourceDisabled(
+            "地図 (ECMWF)",
+            (
+                error or "予報ソースが設定されていません。",
+                "設定ファイルを直して保存し、アプリを開き直してください。",
             ),
         )
 
