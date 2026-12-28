@@ -31,8 +31,9 @@ charts.
 ## Interactive map (GPU, "動く地図")
 
 The map view has two modes: 図 (the PNG figure path below — the exportable
-product) and 動く地図, drawn on the GPU by the `flet-gpufield` extension
-(`packages/flet-gpufield/`, data from `services/gpu_frames.py`, panel in
+product) and 動く地図, drawn on the GPU by the `flet-gpumap` extension
+(PyPI, MIT; made in flet-tools `flet-gpumap/`, where its Dart and
+shader live; data from `services/gpu_frames.py`, panel in
 `components/gpu_map_panel.py`). Rules that keep the two consistent:
 
 - Values, palettes, transparency, dry cutoff and isoline intervals come from

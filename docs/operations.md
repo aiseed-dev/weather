@@ -198,6 +198,27 @@ setsid nohup ../.venv/bin/python fetch_hourly_obs.py fetch --window 23:00-06:00 
 ../.venv/bin/python build_hourly_normals.py build --source obs --stations all   # 手で作り直すとき
 ```
 
+### 手元に無い観測値の取得（debpc で動かす。cron ではない 1 回きりの処理。2026-12-28〜）
+
+`fetch_obsdl.py` が、雨だけの地点の日降水量・日照の日別・気温の時別（1991〜2020 の前と後）を、
+23:00〜06:00 に Worker 経由で 1 つずつ取る（量と計画は docs/plans/jma-three-pages.md）。約 4,800 回。
+届いた CSV は、そのまま `WeatherStatic/data/obsdl/`（git の外）に残る。
+
+```bash
+cd ~/dev/weather/WeatherStatic
+tail data/obsdl.log                              # 進み具合（20 回ごと）
+../.venv/bin/python fetch_obsdl.py plan          # 残りの回数
+systemctl --user stop weather-obsdl              # 止める（いまの 1 件が済んだら止まる）
+# 再起動したら同じコマンドで続きから
+systemd-run --user --collect --unit=weather-obsdl --working-directory=$HOME/dev/weather/WeatherStatic \
+    --property=StandardOutput=append:$HOME/dev/weather/WeatherStatic/data/obsdl.log \
+    --property=StandardError=append:$HOME/dev/weather/WeatherStatic/data/obsdl.log \
+    $HOME/dev/weather/.venv/bin/python fetch_obsdl.py fetch --window 23:00-06:00
+```
+
+日別（precip-day・sun-day）は、Worker を新しくしてから（`python WeatherStatic/deploy_worker.py --apply`、本人）。
+古い Worker のあいだは時別の気温だけが進み、日別は次の夜に自動でもう一度試す。
+
 ## 公開先（Cloudflare Pages）と切り替え
 
 **サイトは静的ファイル（`public/`）だけでできていて、本番は Cloudflare Pages。**
@@ -436,6 +457,44 @@ R2 未有効で止まった）。
 deb2 → Worker は `*.workers.dev` で足りる。ドメインが要るのは、ブラウザや
 Flet が HTTP で読みに行くときだけ。
 
+## 時別値のファイル（Cloudflare R2）
+
+`/data/download/` の「1時間ごと」が読む `{地点}/{年}.csv.gz` と `index.json` は、
+`export_hourly.py` が手元の時別値から作る。約 4 万 5 千本で Pages の上限
+（2 万ファイル）に入らないので R2 に置く。気象庁へは取りに行かない。
+cron には入れていない（作って上げるのは手で）。
+
+入力は 2 つあり、**別の機械にある**。1991〜2020 年の気温（`data/hourly_obs/`）は
+deb2、ほかの年（`data/obsdl/`）は `weather-obsdl` が動いている dev。
+dev へそろえてから作る（無いほうは、その年が出ないだけで、失敗にはならない）。
+
+```bash
+cd ~/dev/weather
+rsync -a deb2:dev/weather/WeatherStatic/data/hourly_obs/ WeatherStatic/data/hourly_obs/
+.venv/bin/python WeatherStatic/export_hourly.py        # → WeatherStatic/dist/hourly/
+# 上げる。まず下見（下見でもバケットの一覧を読むので、R2 の鍵が要る）
+.venv/bin/cf-publish r2 sync WeatherStatic/dist/hourly BUCKET/hourly --dry-run
+.venv/bin/cf-publish r2 sync WeatherStatic/dist/hourly BUCKET/hourly
+```
+
+- `BUCKET` は実際のバケット名に置き換える。バケットを作る・ドメインをつなぐ・
+  CORS を開けるのはダッシュボードで（運用者）。鍵は `pages.env` の
+  `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY`。
+- 入力の変わった地点だけを作り直し、中身の変わったファイルだけを書き換える。
+  cf-publish も MD5 が違うものだけを上げる。全部を作り直すには
+  `WeatherStatic/dist/.hourly.state.json` を消す。
+- 訂正などで値が無くなった年は手元から消える。R2 からも消すには `--delete` を足す
+  （先に `--dry-run` で確かめる。片方の入力が欠けたまま作ると、消える対象が大きくなる）。
+- **ヘッダー**: cf-publish 0.3.1 は `.csv.gz` を `Content-Type: text/csv` で上げ、
+  `Content-Encoding` は付けない（`r2.py` の `put_object`。拡張子の推定の圧縮の側は捨てる）。
+  付けないままにする。付けるとブラウザや CDN が展開して、`.csv.gz` が gzip で
+  なくなる（頁は先頭のバイトで見分けるので読めるが、pandas などは拡張子で展開して失敗する）。
+- バケットは `weather-data`、公開の URL は `https://data.time-j.net/hourly/`（2026-12-28 に上げた）。
+  サイトはこの URL を既定で使う（`weatherlib/datasets.py` の `HOURLY_BASE`）。頁の項目・年・地点数は、
+  R2 の `index.json` を 6 時間ごとに読んで数えるので、**足したら上げるだけで頁に出る**。
+  読めないときは前の控え（`dist/hourly_index.json`）を使う。出したくないときは
+  `WEATHER_HOURLY_BASE=` を空で設定する。
+
 ## 資格情報の置き場所（値は書かない）
 
 **分ける軸はサービスではなくマシン。** トークンが漏れる単位はマシンなので、
@@ -622,10 +681,57 @@ tgsvr は main PC に転用する予定なので、転用後は観測データ�
 量は小さい（store 83MB ＋ data ＋ master ＋ public_amedas ≒ 170MB）ので、
 日付つきの世代で丸ごと取る。
 
+### 控え用の写し（`WeatherStatic/hikae/`）
+
+> **2026-12-28 の時点で、weather は夜の控えに入っていない。** 観測データの写しは、手で取ったもの
+> （下の「手で丸ごと取る」）だけ。控えの機械が写し始めたら、この注を消す。
+
+控えの機械は毎晩 3 時に deb2 を読むだけで写す（rsnapshot。deb2 では何も動かせない）。
+`store/` をそのまま写すと、書込の最中の半端な `weather.sqlite`（本体と `-wal` が別の瞬間）や、
+`observations.nc` と `ingest_log` のずれを拾う。そこで 3 時より前に
+`snapshot_store.py` がロックを取ってそろった写しを作り、**控えの機械は `store/` の
+代わりに `hikae/` を写す**。`data/`・`master/`・`public_amedas/` は書込が
+写して rename なので、そのまま写してよい。
+
+| `hikae/` の中身 | |
+|---|---|
+| `observations.nc` | 観測値 |
+| `weather.sqlite` | 帳簿。`-wal` の要らない 1 ファイル |
+| `SNAPSHOT.json` | 写した時刻（UTC・JST）、2 つの大きさと sha256、`ingest_log` の最新の `fetched_at` |
+
+世代は残さない（毎回上書き）。世代は控えの機械が持つ。失敗した回は前の写しに
+手を付けずに終了コード 1 で終わるので、**`logs/snapshot.log` に `✗` があるか、
+`SNAPSHOT.json` の時刻が古ければ、写しは止まっている**。
+
+cron は本人が足す（deb2）:
+
+```cron
+# 日次 2:40: 控え用の写し（3 時の控えの前。毎時 52 分の公開とも重ならない）
+40 2 * * * cd $HOME/dev/weather/WeatherStatic && ../.venv/bin/python snapshot_store.py >> $HOME/dev/weather/logs/snapshot.log 2>&1
+```
+
+**戻し方。**
+
+1. deb2 の cron の収集の行を止める（本人の操作）。
+2. 控えから取り出した `hikae/` が、そろっているかを確かめる。
+   合わなければ（2 回の rename の間で止まった写し）、控えの前の世代を使う。
+   ```bash
+   cd WeatherStatic && ../.venv/bin/python snapshot_store.py --check <取り出した hikae>
+   ```
+3. `observations.nc` と `weather.sqlite` を `store/` へ置き、
+   **`store/weather.sqlite-wal` と `store/weather.sqlite-shm` は消す**
+   （残っていると、戻した本体に混ぜられて壊れる）。
+4. `SNAPSHOT.json` の時刻より後の分を取り戻す。
+   - 日別: `backfill_etrn.py`（取得済みの印がある月は `--force`）
+   - 10 分値: 気象庁に残っている間なら、ミラーの取得で戻る
+5. cron を戻す。
+
+### 手で丸ごと取る（dev へ）
+
 dev で実行:
 
 ```bash
-d=~/backup/weather/$(date +%Y%m%d)
+d=/mnt/hdd2/weather-backup/$(date +%Y%m%d)     # 控えは HDD に置く（使うデータは ~/dev/weather の中）
 mkdir -p "$d"
 ssh deb2 'flock ~/dev/weather/WeatherStatic/store.lock \
     tar -C ~/dev/weather/WeatherStatic -cf - store data master public_amedas' \

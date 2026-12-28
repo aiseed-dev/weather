@@ -5,7 +5,7 @@
 
 `flet build linux` は Flutter 側（実行環境）と Python 側をまとめて作る。アプリ本体の依存
 （cfgrib・eccodes など）を Flet の組み込み Python に入れるのは重いので、ここでは部品
-（flet-gpufield）だけを入れた小さなアプリで実行環境を作り、プロジェクト直下の build/linux に置く。
+（flet-gpumap）だけを入れた小さなアプリで実行環境を作り、プロジェクト直下の build/linux に置く。
 `flet run` はその実行環境を見つけて使い、アプリ本体は今までどおり conda の Python で動く。
 """
 import flet as ft

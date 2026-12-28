@@ -71,9 +71,12 @@ dependencies:
   # window.
   - pip
   - pip:
-      - flet[all]>=0.85
       # NetCDF の読み書き（C を使わない）。conda-forge に無いので pip。netCDF4 は観測ストアと配布ファイルに要る
-      - nc4rs==0.1.0
-      # 動く地図（GPU 描画）の部品。Flutter 側を含むので、実行環境は
-      # tools/build_client.sh で build/linux に作る（packages/flet-gpufield/README.md）
-      - -e ./packages/flet-gpufield
+      - nc4rs==0.1.1
+      - officework>=0.23  # WeatherStatic の配る Excel（export_excel.py）
+      # 版は固定する（配布版・実行環境と手元で版がずれないように）。client/・desktop/ の pyproject.toml と
+      # windows-app.yml の版もそろえる
+      - flet[all]==1.2.2
+      # 動く地図（GPU 描画）の部品。flet-tools で作り、PyPI で配っている。Flutter 側を
+      # 含むので、実行環境は tools/build_client.sh で build/linux に作る
+      - flet-gpumap==0.1.0

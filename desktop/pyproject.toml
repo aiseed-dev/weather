@@ -16,14 +16,14 @@ requires-python = "==3.13.*"
 license = "AGPL-3.0-or-later"
 dependencies = [
     "aiseed-weather",
-    "flet==1.0.4",
-    "flet-gpufield",
+    "flet==1.2.2",
+    "flet-gpumap==0.1.0",
     "eccodes",
     "cfgrib",
     "ecmwf-opendata",
     "xarray",
     "netcdf4",
-    "nc4rs==0.1.0",
+    "nc4rs==0.1.1",
     "zarr",
     "fsspec",
     "s3fs",
@@ -52,7 +52,6 @@ path = "src"
 # リポジトリの中の物を使う（PyPI には出していない）
 [tool.flet.dev_packages]
 aiseed-weather = ".."
-flet-gpufield = "../packages/flet-gpufield"
 
 # Windows の実行ファイルの名前（既定は project.name の aiseed-weather-desktop）
 [tool.flet.windows]

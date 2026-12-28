@@ -1,0 +1,37 @@
+{# データの頁（/data/・/data/normals/・/data/daily/・地点の枠）の見た目 #}
+<style>
+    .ds { margin: 0 10px 24px; max-width: 60em; min-width: 0; }
+    .ds h2 { font-size: 22px; margin: 6px 0 12px; }
+    .ds .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 16px 0; }
+    .ds .cta a { background: var(--accent-dark, #0d47a1); color: #fff; font-weight: 700; font-size: 15.5px; padding: 11px 22px; border-radius: 9px; }
+    :root[data-theme="dark"] .ds .cta a { background: var(--accent); color: #0b1622; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds .cta a { background: var(--accent); color: #0b1622; } }
+    .ds h3 { font-size: 17px; border-left: 4px solid var(--accent); padding-left: 9px; margin: 28px 0 10px; }
+    .ds h4 { font-size: 15px; margin: 16px 0 6px; }
+    .ds p, .ds li { font-size: 14px; line-height: 1.85; }
+    .ds a, .ds code { overflow-wrap: anywhere; }
+    .ds code { font-size: 12.5px; }
+    .ds pre { background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+        padding: 12px 14px; font-size: 12.5px; overflow-x: auto; line-height: 1.6; }
+    /* 狭い画面では、表の中だけを横に動かす（頁全体は動かさない） */
+    .ds .scroll { overflow-x: auto; max-width: 100%; }
+    .ds table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); }
+    .ds th, .ds td { border-bottom: 1px solid var(--border); padding: 6px 10px; font-size: 13px;
+        text-align: left; vertical-align: top; }
+    .ds th { background: var(--th-bg); color: var(--th-text); white-space: nowrap; }
+    .ds .sample td, .ds .sample th { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ds .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+        padding: 4px 16px 12px; margin: 14px 0; min-width: 0; }
+    .ds .card h3 { margin-top: 14px; }
+    .ds dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; font-size: 13.5px; margin: 8px 0; }
+    .ds dt { color: var(--muted); font-weight: 400; }
+    .ds dd { margin: 0; min-width: 0; }
+    .ds details { margin: 8px 0; }
+    .ds summary { cursor: pointer; font-size: 14.5px; padding: 4px 0; }
+    .ds .note { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+        border-radius: 8px; padding: 10px 16px; }
+    @media (max-width: 480px) {
+        .ds dl { grid-template-columns: 1fr; }
+        .ds dd { margin-bottom: 4px; }
+    }
+</style>

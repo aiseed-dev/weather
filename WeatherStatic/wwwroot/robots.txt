@@ -8,3 +8,6 @@ Disallow: /
 
 User-agent: *
 Disallow:
+
+# AI の巡回も断っていない。データの一覧は /llms.txt と /data/catalog.json
+Sitemap: https://weather.time-j.net/sitemap.xml

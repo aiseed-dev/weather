@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (c) 2026 Yasuhiro / AIseed
 
-"""Data for the GPU map view (the ``flet-gpufield`` control).
+"""Data for the GPU map view (the ``flet-gpumap`` control).
 
 The GPU view takes the value grid itself — not an image — and colours,
 interpolates and animates it on the GPU. This module turns cached

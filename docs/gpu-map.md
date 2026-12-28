@@ -9,8 +9,8 @@
 
 | 部分 | 置き場所 | 役割 |
 |---|---|---|
-| 部品（Flet の拡張） | `packages/flet-gpufield/` | Flutter 側（Dart とシェーダー）で描く `GpuField` と、時刻ごとのデータ `GpuFrame` |
-| シェーダー | `packages/flet-gpufield/src/flutter/flet_gpufield/shaders/field.frag` | 画素ごとに投影を逆にたどって経緯度を求め、格子を双一次補間（階級は最寄りの格子点）して配色。陸海の地色 |
+| 部品（Flet の拡張） | `flet-gpumap`（PyPI、MIT。flet-tools の `flet-gpumap/` で作る） | Flutter 側（Dart とシェーダー）で描く `GpuField` と、時刻ごとのデータ `GpuFrame` |
+| シェーダー | flet-gpumap の `src/flutter/flet_gpumap/shaders/field.frag` | 画素ごとに投影を逆にたどって経緯度を求め、格子を双一次補間（階級は最寄りの格子点）して配色。陸海の地色 |
 | データ作り | `src/aiseed_weather/services/gpu_frames.py` | キャッシュ済みの GRIB・配布パックから、時刻ごとの値・風・等値線を作る |
 | 画面の部品 | `src/aiseed_weather/components/gpu_map_panel.py` | 地図画面の「動く地図」で画像の代わりに出す。データを今の時刻から近い順に作って渡す |
 | 実行環境 | `client/`、`tools/build_client.sh` → `build/linux/` | 部品入りの Flet 実行環境（下記） |
@@ -59,7 +59,7 @@
 
 ## 実行環境（一度だけ作る）
 
-自作の部品は Flet の出来合いの実行環境では表示されない。
+Dart 側を持つ Flet の拡張（flet-gpumap）は、Flet の出来合いの実行環境では表示されない。
 
 ```bash
 tools/build_client.sh        # build/linux に作る（約 1 分）
@@ -67,9 +67,13 @@ flet run                      # プロジェクトのフォルダーで
 ```
 
 Linux の Flet は、起動したフォルダーの `build/linux` にある実行ファイルを先に使う。アプリ本体は
-今までどおり conda の Python で動き、実行環境だけが部品入りになる。部品（Dart・シェーダー）を
-変えたら作り直す。部品から 10 秒たっても応答（ready）が無ければ、作り方を画面に出す（応答が
-届けば消える）。
+今までどおり conda の Python で動き、実行環境だけが部品入りになる。flet-gpumap の版は
+`environment.yml`（アプリ本体）と `client/pyproject.toml`（実行環境）の 2 か所でそろえる。版か
+Flet の版を上げたら作り直す。部品から 10 秒たっても応答（ready）が無ければ、作り方を画面に
+出す（応答が届けば消える）。
+
+Flet 1.1 から、デスクトップの描き方の標準は Impeller（それまでは Skia）。画面の不具合が描き方の
+せいかを切り分けるときは、環境変数 `FLET_NO_IMPELLER` を入れて起動し、Skia で比べる。
 
 ## 速さ（2026-10-13、debpc: Intel AlderLake-S GT1 内蔵 GPU、Linux）
 

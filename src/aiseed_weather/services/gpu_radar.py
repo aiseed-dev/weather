@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (c) 2026 Yasuhiro / AIseed
 
-"""Nowcast frames for the GPU map (flet-gpufield).
+"""Nowcast frames for the GPU map (flet-gpumap).
 
 The radar arrives as Web-Mercator tiles (``jma_radar_service``) and the
 GPU view draws a regular latitude/longitude grid, so each frame is

@@ -1,0 +1,62 @@
+{#
+  データの入口（/data/）。説明は weatherlib/datasets.py、数は実物のファイルから（weatherlib/portal.py）。
+  頁に手書きの期間や地点数を足さないこと。
+#}
+{% extends "_layout.html" %}
+{% import "data/_dataset.html" as ds %}
+{% set description = "気象庁の観測データ（気温・降水量・日照・平年値・観測所）を Excel・NetCDF・Parquet・JSON で配っています。登録は要りません。AI やプログラムからも読めます。" %}
+{% block head_extra %}
+{% include "data/_style.html" %}
+{% include "data/_head.html" %}
+{% endblock %}
+{% block content %}
+<div class="ds">
+    <h2>気象データ</h2>
+    <p>気象庁の観測データを、そのまま使えるファイルにして配っています。登録もキーも要りません。
+        AI に頼むときは、このサイトの URL を渡してください（AI 向けの説明は <a href="/llms.txt">llms.txt</a>、
+        全部の定義は <a href="/data/catalog.json">catalog.json</a>）。</p>
+
+    {% if "daily" in by_id %}
+    <p class="cta"><a href="/data/download/">気象データのダウンロード</a>
+        <span>登録は要りません。</span></p>
+    {% endif %}
+
+    <h3>目的からファイルを選ぶ</h3>
+    <div class="scroll">
+    <table>
+        <tr><th>したいこと</th><th>使うデータ</th></tr>
+        {% for goal, id, file in goals if id in by_id %}
+        <tr><td>{{ goal }}</td><td><a href="#{{ id }}">{{ by_id[id].title }}</a><br><small>{{ file }}</small></td></tr>
+        {% endfor %}
+    </table>
+    </div>
+    <h3>データの一覧</h3>
+    {% for e in entries %}
+    <section class="card" id="{{ e.id }}">
+        <h3>{{ e.title }}</h3>
+        <p>{{ e.summary }}</p>
+        {{ ds.facts(e) }}
+        {{ ds.elements(e, element_head, element_rows) }}
+        {{ ds.files(e) }}
+        {{ ds.sample(e) }}
+        <p><a href="{{ e.page_path }}"{% if e.page_path == "/data/" %} hidden{% endif %}>くわしいページ</a>
+            <a href="/{{ e.md_path }}">列と注意（文章だけの版）</a></p>
+    </section>
+    {% endfor %}
+
+    <h3>どのデータにも共通すること</h3>
+    <ul>
+        {% for v in conventions.values() %}<li>{{ v }}</li>{% endfor %}
+    </ul>
+
+    <h3>出典の書き方と利用条件</h3>
+    <p>記事やグラフに使うときは、出典と、加工したことを書いてください。例:</p>
+    <pre style="white-space:pre-wrap">{{ citation.format(what="日別の観測データ") }}</pre>
+    <p>{{ licence }}（<a href="{{ terms_url }}">利用規約</a>）。このサイトは個人が運用する非公式のサイトです。
+        <strong>{{ safety }}</strong></p>
+
+    <h3>約束と変更の記録</h3>
+    <ul>{% for p in promises %}<li>{{ p }}</li>{% endfor %}</ul>
+    <ul>{% for d, v, t in changes %}<li>{{ d }}（版 {{ v }}）… {{ t }}</li>{% endfor %}</ul>
+</div>
+{% endblock %}

@@ -3332,7 +3332,7 @@ def MapView(settings: UserSettings, fetch=None):
                         ft.Segment(value="gpu", label=ft.Text("動く地図")),
                     ],
                     selected=[view_mode],
-                    on_change=lambda e: set_view_mode(e.control.selected[0]),
+                    on_change=lambda e: set_view_mode(next(iter(e.control.selected))),
                 ),
                 ft.Text(
                     "拡大はホイール、移動はドラッグ。風の粒子は 10m（上空の層はその高さ）の風",

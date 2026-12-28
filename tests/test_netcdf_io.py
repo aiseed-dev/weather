@@ -38,12 +38,13 @@ def _pack():
 
 
 def _layout(path):
-    """netCDF4 から見た形。変数の並び順は見ない（nc4rs は作った順を残さない）。"""
+    """netCDF4 から見た形。変数の並び順も比べる。"""
     import netCDF4
 
     out = {}
     with netCDF4.Dataset(path) as ds:
         out["dims"] = [(n, len(d), d.isunlimited()) for n, d in ds.dimensions.items()]
+        out["order"] = list(ds.variables)
         out["attrs"] = {k: ds.getncattr(k) for k in ds.ncattrs()}
         for name, v in ds.variables.items():
             v.set_auto_maskandscale(False)
@@ -54,7 +55,6 @@ def _layout(path):
 
 def test_without_nc4rs_everything_goes_through_netcdf4(tmp_path, monkeypatch, caplog):
     monkeypatch.setitem(sys.modules, "nc4rs", None)      # import が ImportError になる
-    monkeypatch.setattr(netcdf_io, "PACKS_WITH_NC4RS", True)
     ds, enc = _pack()
     with caplog.at_level("INFO", logger=netcdf_io.__name__):
         netcdf_io.write_pack(ds, tmp_path / "p.nc", enc)
@@ -77,10 +77,13 @@ def test_nc4rs_and_netcdf4_read_each_other(tmp_path):
 
 
 def test_pack_written_with_nc4rs_looks_the_same_to_netcdf4(tmp_path, monkeypatch):
-    pytest.importorskip("nc4rs")
+    nc4rs = pytest.importorskip("nc4rs", minversion="0.1.1")
     ds, enc = _pack()
-    netcdf_io.write_pack(ds, tmp_path / "a.nc", enc)     # 今の既定は netCDF4
-    monkeypatch.setattr(netcdf_io, "PACKS_WITH_NC4RS", True)
+    ds["a10"] = ds["t2m"] * 2                            # 名前の順と作った順が違う並び
+    enc["a10"] = {**enc["t2m"], "add_offset": 560.0}
+    with monkeypatch.context() as m:
+        m.setattr(nc4rs, "__version__", "0.1.0")         # 古い版では netCDF4 で書く
+        netcdf_io.write_pack(ds, tmp_path / "a.nc", enc)
     netcdf_io.write_pack(ds, tmp_path / "b.nc", enc)
     assert _layout(tmp_path / "a.nc") == _layout(tmp_path / "b.nc")
     netcdf_io.write_pack(ds, tmp_path / "b2.nc", enc)

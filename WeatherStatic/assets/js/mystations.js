@@ -84,7 +84,7 @@
                (i > 0 ? '<button type="button" class="mine-left" aria-label="前へ">←</button>' : "") +
                '<button type="button" class="mine-x" aria-label="外す">×</button></div>' +
                '<div class="mine-t">' + (temp != null ? temp + "<small>℃</small>" : '<span class="mine-none">気温の観測なし</span>') +
-               (anom != null ? '<span class="mine-anom ' + (anom > 0 ? "up" : anom < 0 ? "down" : "") + '">平年より ' +
+               (anom != null ? '<span class="mine-anom ' + (anom > 0 ? "up" : anom < 0 ? "down" : "") + '">推定の平年より ' +
                                (anom >= 0 ? "+" : "−") + Math.abs(anom).toFixed(1) + "℃</span>" : "") + "</div>" +
                lines.map(function (l) { return '<div class="mine-sub">' + l + "</div>"; }).join("") + "</div>";
     }

@@ -307,7 +307,7 @@ def RadarView(settings: UserSettings):
             segments=[ft.Segment(value="figure", label=ft.Text("図")),
                       ft.Segment(value="gpu", label=ft.Text("動く地図"))],
             selected=[mode],
-            on_change=lambda e: on_mode(e.control.selected[0]),
+            on_change=lambda e: on_mode(next(iter(e.control.selected))),
         ),
     ])
     controls_row = ft.Row(wrap=True, spacing=10, vertical_alignment=ft.CrossAxisAlignment.CENTER,

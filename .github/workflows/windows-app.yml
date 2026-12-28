@@ -13,7 +13,6 @@ on:
       - "src/**"
       - "tests/**"
       - "desktop/**"
-      - "packages/flet-gpufield/**"
       - "pyproject.toml"
       - ".github/workflows/windows-app.yml"
     tags: ["app-v*"]
@@ -48,8 +47,8 @@ jobs:
       - name: アプリの部品と試験の道具
         run: |
           python -m pip install --upgrade pip
-          python -m pip install eccodes cfgrib ecmwf-opendata xarray netcdf4 nc4rs==0.1.0 zarr fsspec s3fs numpy pandas scipy matplotlib cartopy pyproj contourpy pillow platformdirs httpx polars "flet==1.0.4" pytest pytest-asyncio
-          python -m pip install -e . -e packages/flet-gpufield
+          python -m pip install eccodes cfgrib ecmwf-opendata xarray netcdf4 nc4rs==0.1.1 zarr fsspec s3fs numpy pandas scipy matplotlib cartopy pyproj contourpy pillow platformdirs httpx polars "flet==1.2.2" "flet-gpumap==0.1.0" pytest pytest-asyncio
+          python -m pip install -e .
 
       - name: 試験
         run: python -m pytest -q tests
@@ -57,7 +56,7 @@ jobs:
       - name: 組み立て
         working-directory: desktop
         run: |
-          python -m pip install "flet-cli==1.0.4"
+          python -m pip install "flet-cli==1.2.2"
           if ($env:BUILD_VERSION) { flet build windows --yes --build-version $env:BUILD_VERSION } else { flet build windows --yes }
 
       - uses: actions/upload-artifact@v4

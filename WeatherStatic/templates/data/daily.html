@@ -3,6 +3,8 @@
   ファイルの一覧は export_dist.py の manifest.json / stations.json から作る。
 #}
 {% extends "_layout.html" %}
+{% import "data/_dataset.html" as ds %}
+{% set description = "気象庁の日別値（最高・最低・平均気温、降水量、日照時間）" ~ coverage[:4] ~ " 年からの分を、年ごと・地点ごとの NetCDF・Parquet・Excel で配っています。xarray・pandas・DuckDB・Excel で読めます。" %}
 {% block head_extra %}
 <style>
     .ab { margin: 0 10px 24px; max-width: 56em; }
@@ -27,7 +29,14 @@
     .ab details { margin: 4px 0; }
     .ab summary { cursor: pointer; font-size: 14.5px; padding: 4px 0; }
     .ab .ended { color: var(--muted, #888); }
+    /* 狭い画面では表と例の中だけを横に動かす（頁全体は動かさない） */
+    .ab .scroll { overflow-x: auto; }
+    .ab code { overflow-wrap: anywhere; }
+    .ab .scroll table { min-width: 36em; }
+    .ab td code { overflow-wrap: normal; white-space: nowrap; }
+    .ab .files span { display: inline-block; margin-right: 10px; white-space: nowrap; }
 </style>
+{% include "data/_head.html" %}
 {% endblock %}
 {% block content %}
 <div class="ab">
@@ -36,9 +45,18 @@
     <p>
         気象庁の観測所 {{ "{:,}".format(n_stations) }} 地点（うち廃止された地点 {{ n_abolished }}）の
         日別の最高・最低・平均気温、降水量、日照時間です。期間は {{ coverage.replace("..", " 〜 ") }}
-        （地点によって異なります）。年ごと（全地点 × 1 年）と地点ごと（1 地点 × 全期間）の
-        NetCDF-4 ファイルで配っています。
+        （地点と項目で違います。下の表）。毎日更新します。同じ値を 3 つの形のファイルで配っています。
+        登録もキーも要りません。
     </p>
+    <ul>
+        <li><strong>Parquet</strong>（年ごと = 全地点 × 1 年）… プログラムで、たくさんの地点をまとめて調べる</li>
+        <li><strong>Excel</strong>（地点ごと = 1 地点 × 全期間）… 表計算ソフトで開く。前の月の終わりまで</li>
+        <li><strong>NetCDF</strong>（年ごと・地点ごと）… プログラム・AI・研究の道具で使う</li>
+    </ul>
+
+    {% if has_download %}
+    <p><strong><a href="/data/download/">気象データのダウンロード</a></strong>に、月ごと・地点ごとのファイルを並べています。</p>
+    {% endif %}
 
     <div class="ab-note">
         <p style="margin:0">
@@ -50,55 +68,100 @@
         </p>
     </div>
 
+    <p><a href="/data/">データの一覧</a>{% if entry %}・<a href="/data/daily/index.md">この説明の文章だけの版</a>{% endif %}</p>
+
+    {% if entry and entry.elements %}
+    <h3>項目ごとの期間</h3>
+    <p>項目と地点で、値が始まる日が大きく違います。品質が 4 以下の値は数えていません。</p>
+    <div class="scroll">
+    <table>
+        <tr>{% for h in element_head %}<th>{{ h }}</th>{% endfor %}</tr>
+        {% for r in element_rows(entry) %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+    </table>
+    </div>
+    {% endif %}
+
+    <h3>読み方</h3>
+    <p>表のファイル（Parquet・Excel）は、<strong>1 行が「1 つの地点の 1 日」</strong>です。下の例は
+        東京（地点番号 47662）を読んでいます。ほかの地点の番号は下の一覧か
+        <a href="/data/daily/stations.json">stations.json</a> で調べられます。</p>
+
+    {% if entry %}
+    <p>Python の標準の名乗り（User-Agent）は、このサイトの配信元に断られます。pandas の例のように、名乗りを付けてください。
+        polars の <code>read_parquet</code> に URL を直接渡すと失敗するので、ダウンロードしてから読んでください。</p>
+    {% for x in entry.examples %}
+    <h4>{{ x.title }}</h4>
+<pre>{{ x.code }}</pre>
+    {% endfor %}
+    {% endif %}
+
+    <h3>表のファイルの列</h3>
+    <p>Parquet の列です。値がないところは null（値なし）で、Excel では空欄、NetCDF では欠測値です。その地点のその日の気温・降水量・日照がどれも
+        ないときは、行そのものがありません。</p>
+    <div class="scroll">
+    <table>
+        <tr><th>列</th><th>意味</th><th>単位・型</th><th>空欄の意味</th></tr>
+        {% for c in columns %}
+        <tr><td><code>{{ c.name }}</code></td><td>{{ c.meaning }}</td>
+            <td>{{ c.unit }}<br><small>{{ c.type }}</small></td><td>{{ c.missing }}</td></tr>
+        {% endfor %}
+    </table>
+    </div>
+    <p>日照時間（<code>sun</code>）と時刻の列（<code>tmax_time</code>・<code>tmin_time</code>）は、
+        最近の分にしか入っていません。それより前は空欄です。</p>
+
+    <h3>品質情報（_q の列）の読み方</h3>
+    <p>気象庁が値ごとに付けている「どのくらい頼れるか」の目印です。数が大きいほど頼れます。</p>
+    <ul>
+        <li><strong>8</strong> … 正常値。そのまま使えます。</li>
+        <li><strong>5</strong> … 準正常値。もとの観測が少し欠けていますが、ふつうは使えます。</li>
+        <li><strong>4</strong> … 資料不足値。欠けが多いので、平均や順位の計算からは外すのが安全です。</li>
+    </ul>
+
+    <h3>長い期間を比べるとき</h3>
+    <p>同じ地点番号でも、観測所が引っ越したり、測る器械や方法が変わったりしていて、
+        前後の値をそのまま比べられないことがあります。何十年もの変化を語るときは、
+        気象庁の資料で、その地点の観測の履歴を確かめてください。</p>
+
     <h3>年ごと（全地点 × 1 年）</h3>
-    <p>地点の並びはすべての年で同じです（合計 {{ total }}）。</p>
+    <p>NetCDF は、地点の並びがすべての年で同じです（NetCDF の合計 {{ total }}）。</p>
     <div class="years">
         {% for y in years %}
-        <span><a href="/Data/Daily/{{ y.path }}">{{ y.year }}</a> <small>{{ y.size }}</small></span>
+        <span class="files"><strong>{{ y.year }}</strong>
+            {% if y.parquet_size %}<a href="/data/daily/{{ y.parquet }}">Parquet</a> <small>{{ y.parquet_size }}</small>{% endif %}
+            <a href="/Data/Daily/{{ y.path }}">NetCDF</a> <small>{{ y.size }}</small></span>
         {% endfor %}
     </div>
 
     <h3>地点ごと（1 地点 × 全期間）</h3>
     <p>府県ごとに並べています。灰色は廃止された地点です。一覧は
-        <a href="/Data/Daily/stations.json">stations.json</a>（コード・名前・緯度経度・期間）にもあります。</p>
+        <a href="/Data/Daily/stations.json">stations.json</a>（コード・名前・緯度経度・期間）にもあります。
+        ファイルの大きさと中身の確認用の値（sha256）は <a href="/data/daily/manifest.json">manifest.json</a> にあります。</p>
     {% for g in groups %}
     <details>
         <summary>{{ g.name }}（{{ g.stations|length }} 地点）</summary>
         <table>
-            <tr><th>地点</th><th>コード</th><th>期間</th><th>ファイル</th></tr>
+            <tr><th>地点</th><th>期間</th><th>ファイル</th></tr>
             {% for s in g.stations %}
             <tr{% if not s.active %} class="ended"{% endif %}>
-                <td>{{ s.name or s.code }}{% if not s.active %}（廃止）{% endif %}</td>
-                <td class="num">{{ s.code }}</td>
-                <td>{{ s.first }} 〜 {{ s.last }}</td>
-                <td><a href="/Data/Daily/{{ s.path }}">{{ s.code }}.nc</a> <small>{{ s.size }}</small></td>
+                <td>{{ s.name or s.code }}{% if not s.active %}（廃止）{% endif %}<br><small>{{ s.code }}</small></td>
+                <td>{{ s.first }} 〜<wbr> {{ s.last }}</td>
+                <td class="files">{% if s.xlsx %}<span><a href="/data/daily/stations/{{ s.code }}.xlsx" download>Excel</a> <small>{{ s.xlsx }}</small></span>{% endif %}
+                    <span><a href="/Data/Daily/{{ s.path }}">NetCDF</a> <small>{{ s.size }}</small></span></td>
             </tr>
             {% endfor %}
         </table>
     </details>
     {% endfor %}
 
-    <h3>中身</h3>
+    <h3>NetCDF の中身</h3>
     <ul>
         <li>次元は <code>station</code>（地点）× <code>time</code>（日）。<code>time</code> は 1870-01-01 からの日数です。</li>
-        <li>地点は <code>station_code</code>（官署は 5 桁、アメダスは 4 桁の気象庁の地点番号）、
-            <code>station_name</code>、<code>lat</code>・<code>lon</code>・<code>alt</code>。</li>
+        <li>地点は <code>station_code</code>、<code>station_name</code>、<code>lat</code>・<code>lon</code>・<code>alt</code>。</li>
         <li>値は整数で格納し、属性 <code>scale_factor</code> を掛けると物理量になります
-            （気温 ℃・降水量 mm・日照 時間はいずれも 0.1 倍）。欠測は <code>_FillValue</code>。</li>
-        <li><code>tmax_time</code>・<code>tmin_time</code> は起時（0 時からの分、日本時間）。</li>
-        <li><code>*_q</code> は気象庁の品質情報（8 が正常）。<code>precip_none</code> が 1 の日は降水なし。</li>
-        <li><code>tavg_q</code> が欠測の日の <code>tavg</code> は、当サイトが毎正時の気温から計算した値です
-            （<code>tavg_count</code> が使った時刻の数）。</li>
+            （気温・降水量・日照はいずれも 0.1 倍）。欠測は <code>_FillValue</code>。</li>
+        <li>変数の名前と意味は、上の「表のファイルの列」と同じです。</li>
     </ul>
-
-    <h3>読み方（Python）</h3>
-<pre>import netCDF4
-from datetime import date, timedelta
-
-ds = netCDF4.Dataset("47662.nc")                # 東京。scale_factor と _FillValue は自動で適用される
-days = [date(1870, 1, 1) + timedelta(days=int(t)) for t in ds["time"][:]]
-tmax = ds["tmax"][0, :]                          # ℃。欠測はマスクされる
-print(days[-1], tmax[-1], ds["precip"][0, -1])</pre>
 
     <h3>注意</h3>
     <ul>
@@ -119,5 +182,7 @@ print(days[-1], tmax[-1], ds["precip"][0, -1])</pre>
         出典（気象庁ホームページ）を記載し、気象庁のデータを編集・加工したものであることを
         示してください。国（気象庁）が作成したかのような形で公表・利用することはできません。
     </p>
+    <p>出典の書き方の例（グラフや集計を公開するとき）:</p>
+<pre style="white-space:pre-wrap">出典: 気象庁ホームページ（https://www.jma.go.jp/）の日別の観測データを加工して作成</pre>
 </div>
 {% endblock %}

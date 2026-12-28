@@ -61,8 +61,14 @@
 | `/privacy/` | 1 | 免責事項・プライバシーポリシー（旧サイトは www.time-j.net の共通ページ。このサイトで実際に使っている物だけを書く） | generate（`build_privacy`） | 毎時 |
 | `/kaiseki/` `/kaiseki.js` | 1 | 自前のアクセス解析（aiai-pro の kaiseki）の知らせ（外部送信規律）とスクリプト。`WEATHER_KAISEKI_TO` があるときだけ作り、全ページの `</head>` の前にスクリプトを入れる。無ければ消す（weatherlib/kaiseki.py） | generate（`build_kaiseki`） | 毎時 |
 | `/app/develop/` | 1 | **アプリの開発マニュアル**（環境構築・構成・スキル・設計原則） | generate | 毎時 |
-| `/app/forecast/` | 1 | **数値予報の天気図をアプリで描く使い方**（描ける図・旧サイトの GFS の図との対応・入れ方・取得元の選び方・画面の操作）。旧サイトの `/Gfs/…` の行き先。画面の例は解析（T+0）だけを写す（`wwwroot/Images/App/`） | generate（`build_app`） | 毎時 |
-| `/data/daily/` | 1 ＋ 配布ファイル | **日別の観測データ**（気温・降水・日照、1880 年〜、廃止地点を含む。年ごと・地点ごとの NetCDF） | generate（書き出しは export_dist） | ストアの更新時 |
+| `/app/forecast/` | 1 | **数値予報の天気図をアプリで描く使い方**（描ける図・旧サイトの GFS の図との対応・入れ方・取得元の選び方・画面の操作）。画面の例は解析（T+0）だけを写す（`wwwroot/Images/App/`） | generate（`build_app`） | 毎時 |
+| `/gfs-guide/` | 1 | **GFS の天気図を探す人の案内**（GFS とは・掲載終了・予報図を見られる外部サイト（NOAA MAG・Windy・NCEP の資料）・アプリは ECMWF で GFS は描かないこと）。旧サイトの `/Gfs/…` の行き先。予報図は載せない。`/gfs/` に置かないのは転送の `/gfs/*` が自分にも当たるから | generate（`build_gfs_guide`） | 毎時 |
+| `/data/` | 1 ＋ `.md`・`llms.txt`・`catalog.json` | **データの入口**。データセットの一覧・早見・決まり・約束。下の「データの入口」 | generate（`build_data_portal`） | 10 分（中身が同じ説明は書き換えない） |
+| `/data/normals/` | 1 ＋ 配布ファイル | 平年値 1991–2020（月・年・日）と、時刻別の気温の平年（**当サイトの推定**） | generate（`build_data_normals`、書き出しは export_normals） | 元の平年値が変わったとき |
+| `/data/stations.json`・`.xlsx`・`/data/station/{番号}.json` | 一覧 2 ＋ 地点ごと 約 1,342 | 番号の対応と、1 地点を 1 回で読める JSON | generate（`build_data_stations`、書き出しは export_stations） | 日別値・観測所の情報が変わったとき |
+| `/data/daily/` | 1 ＋ 配布ファイル | **日別の観測データ**（気温・降水・日照、1880 年〜、廃止地点を含む。月ごと・年ごと・地点ごとの NetCDF、年ごとの Parquet、月ごと・地点ごとの Excel） | generate（書き出しは export_dist → export_tables → export_months → export_excel） | ストアの更新時 |
+| `/data/download/` | 1 ＋ `stations.json` | **気象データのダウンロード**。配っているファイル（月ごと・半月ごと・地点ごと・平年値・観測所）をそのまま並べる。リンクは HTML に書き、スクリプトは Excel/NetCDF の切り替えと地点を探すところだけ（`weatherlib/download_page.py`・`assets/js/download-page.js`）。`#station={番号}` でその地点が開く。前にこの URL にあった道具の引数（`?station=` など）が付いていれば `/data/custom/` へ送る | generate（`build_data_download`） | 毎時 |
+| `/data/custom/` | 1 | **条件を指定して作る**。地点・期間・項目を選んで Excel を保存する（書き出しは `assets/js/xlsx-write.js`）。気象庁の「過去の気象データ・ダウンロード」の代わり。すべてブラウザの中（`assets/js/data-download.js`）で、読むのは `/data/daily/stations/{code}.csv.gz` だけ。選んだ内容は URL に入る。環境変数 `WEATHER_HOURLY_BASE` に時別の値の置き場（`index.json` と `{code}/{年}.csv.gz`）を入れると「1時間ごと」が出る | generate（`build_data_download`） | 毎時 |
 | `/data/amedas/` | 1 ＋ 配布ファイル | **アメダス 10 分値アーカイブ**（半月ごとの NetCDF・索引・地点一覧） | generate | 10 分 |
 
 ### 過去の記録のページ（枠 ＋ 月ごとのデータ）
@@ -92,6 +98,43 @@
 残りは毎時。`generate.py` はサイト全体を、`generate_status.py` は Status
 だけを受け持つ。分けているのは、10 分ごとに 3,132 ページを作り直すのが
 無駄だから。
+
+## データの入口（/data/・llms.txt・catalog.json）
+
+設計は [plans/data-first.md](plans/data-first.md)。主役はファイルで、ページは見本と中身の確かめ場所。
+
+**説明は 1 か所にしか書かない。** `weatherlib/datasets.py`（日別の列だけは `export_tables.py` の `COLUMNS`）が
+定義で、`weatherlib/portal.py` が `/data/`・`/data/normals/`・各 `.md`・`/llms.txt`・`/data/catalog.json`・
+schema.org の JSON-LD を作る。`/data/daily/` の例と `amedas-latest.json` の列の順番も同じ定義から。
+**期間・地点数・大きさ・最終更新は定義に書かず**、生成のときに `public/data/` の実物から数える。
+雨だけの地点や日照は始まりが大きく違うので、項目ごとに数える。全地点の CSV がそろうまでは、項目ごとの数を出さない。
+ファイルが無いデータセットは一覧に出さず、どこからもリンクしない（地点のページ・雨温図の「この地点のデータ」も同じ）。
+
+- **URL の元は 2 つ。** ページは `WEATHER_SITE_ORIGIN`、データファイルは `WEATHER_DATA_BASE`
+  （既定 `https://weather.time-j.net/data`）。weather.time-j.net は Pages の独自ドメインで、pages.dev 側の
+  ブラウザの検査を切れないため、Python の標準の User-Agent には 403 を返し続ける。データファイルを R2
+  （`https://data.time-j.net/`）から配るようにしたら、`WEATHER_DATA_BASE` を変えるだけでよい（相対パスは同じ）。
+  R2 へ上げる仕組みはまだ無い
+- **書き出し**（どちらも別のプロセス。失敗しても公開は止めない）
+  - `export_normals.py` → `dist/normals/`。`master/normals*/` の大きさ・更新時刻が変わったときだけ。
+    polars が無ければ Parquet を作らない（NetCDF は作る）
+  - `export_stations.py` → `dist/stations/`。地点の CSV（sha256）・情報・平年値が変わった地点だけ。1 回 40 秒まで、
+    残りは次の回。1,342 地点を全部作るのは約 1 分（開発機の見積もり）。毎日の蓄積の後は観測中の地点が全部変わる
+  - `export_months.py` → `dist/daily/months/`（全地点 × 1 か月の NetCDF と `index.json`）。元の年の .nc が変わった
+    年だけ。変わらない月は置き換えない
+  - `export_excel.py` → 月ごと・地点ごと・平年値・観測所の `.xlsx`。**officework 0.23.0 以上**が無いサーバーでは
+    作らず、ページにもその列を出さない。地点ごとの本は前の月の終わりまで。初回は冊数が多いので何回にも分かれる
+- **配る CSV は持たない**（2026-12-28 にやめた。人が開く物は Excel、プログラムと AI 向けは NetCDF）。
+  残っている `daily/stations/{code}.csv.gz` は `/data/custom/` の道具が中で読む物で、案内に出さない。
+  1 時間ごとの値（R2）は、NetCDF と Excel ができるまで CSV を案内する
+- **記録**（`station/{番号}.json` の `records`）は配布の CSV から当サイトが計算する。品質 4 以下は除き、
+  使った期間を添える。気象庁の「観測史上」ではないと明記する
+- 平年値の 2 月 29 日は、元に値があるときだけ行を作る
+- `_headers` は `/data/*` に CORS、拡張子ごとに Content-Type。**Pages は当てはまる規則を全部重ねて、同じ
+  ヘッダをカンマでつなぐ**ので、1 つのファイルに同じヘッダが 2 回付かないように書く（`generate.py` の `HEADERS`）
+- 列や URL を変えるときは、`datasets.py` の `SCHEMA_VERSION` と `CHANGES` を足す
+- 利用の数は、ファイルのリンクと保存ボタンの押下（`data-ev`、kaiseki の出来事 `data`）だけ。ファイルの取得は数えない
+- テストは `tests/test_data_portal.py`
 
 ## データの配布（/data/amedas/）
 
@@ -127,6 +170,31 @@
 - 廃止地点（旧 WeatherCore のダンプにある阿蘇山・伊吹山など 56 地点）も含める
 - 全期間・全地点を 1 本にしたものは Pages の 25MiB を超えるので作らない
   （年ごとは最大 1.5MB、地点ごとは最大 0.6MB）
+
+### 表のファイル（Parquet・CSV）
+
+pandas・DuckDB・表計算ソフトの人は NetCDF をそのまま使いにくいので、`export_tables.py` が
+NetCDF から年ごとの Parquet（全地点 × 1 年、最大約 2MB）、地点ごとの `.csv.gz`
+（最大約 0.5MB。`/data/custom/` の道具が中で読む。案内には出さない）を作る。列の定義は `export_tables.py` の `COLUMNS` だけに
+書き、頁の列の表もそこから作る。ファイルの一覧は `manifest.json` の `tables`
+（path・bytes・sha256。今までの鍵は変えていない）。
+
+- 増えるのは約 1,490 ファイル・約 310MB（Pages の上限は 20,000 ファイル・1 本 25MiB）
+- `generate.py` が別のプロセスで呼ぶ。失敗しても polars が無くても、NetCDF と頁は出る
+- 1 回の生成で使うのは 40 秒まで（固まれば 90 秒で打ち切る）。残りは次の回に作る。
+  全部作ると開発機で約 55 秒なので、初回は 2 回（遅い機械ではそれ以上）。控えは
+  `dist/daily/.tables.json`
+- 呼ぶのは `manifest.json` の更新時刻が変わったときと、作り残しがあるときだけ。10 分ごとの
+  生成で 1,500 本を読むことはない
+- 毎日の蓄積の後は、観測中の地点の CSV が全部変わる（1 日 1 回、約 1,300 本を上げ直す）
+
+**配信の振る舞い（2026-12-28 に公開サイトで確かめた）。** 頁の例を変えるときは踏まえる。
+
+- Cloudflare は Python の `urllib` の標準の User-Agent を 403（error 1010）で断る。
+  pandas の例には `storage_options={"User-Agent": ...}` を付けている
+- Pages は Range を無視して全体を返し、HEAD に Content-Length が無い。DuckDB と
+  pandas は全体を取って読めるが、polars の `read_parquet(URL)` は失敗する。
+  「必要な部分だけ読める」とは書かない
 
 ## 旧サイトの URL との互換（weather.time-j.net）
 
@@ -178,7 +246,7 @@
   リンクで使っていた別名（`/Climate/Chart/akita`、`Tokyoold` など 61 件）もそこにある。
   **旧システムを止めたら取れないので、この JSON と `old_paths.json` は消さない**
 - 301 … 同じ中身のページが別の URL にある（入口・平年値の月・廃止地点）。旧サイトの GFS の
-  予報図（`/gfs`・`/gfs/*`）は、予報図を載せない代わりに `/app/forecast/`（アプリで描く使い方）へ
+  予報図（`/gfs`・`/gfs/*`）は、予報図を載せない代わりに `/gfs-guide/`（見られる所とアプリの案内）へ
 - 302 … 今年・今季の年のページ（`/summer/ranking/2026` → `/summer/ranking/`）
 - 200 … 日ごと・月ごとの過去のページ（上の「過去の記録のページ」）と、地点ごとの月の最高・最低気温
   （`/stations/jp/:name/{1〜12}` → `/stations/jp/:name/month/`）。月ごとに 1 行で 12 行。`*` にしないのは、
@@ -203,19 +271,19 @@ Jinja2。`templates/_layout.html` が全ページの外枠。
 
 ```
 _layout.html          外枠（ヘッダ・フッタ・テーマ切替）
-partials/_navbar.html グローバルナビ（8 項目。nav_active で現在地）
+partials/_navbar.html グローバルナビ（9 項目。nav_active で現在地。「データ」は入口があるときだけ）
 partials/_region_filter.html  地方別の絞り込みチップ
 temperature/_submenu.html     気温ページのサブメニュー
 status/_submenu.html          実況ページのサブメニュー
 ```
 
-ナビは配列をループして出す。8 項目それぞれに条件式を手で書き写す形だと、
+ナビは配列をループして出す。9 項目それぞれに条件式を手で書き写す形だと、
 片方だけ足し忘れる（`class="active"` は付くのに `aria-current` が無い、など）。
 
 ### お知らせの枠（勉強会など）
 
 `generate.py` の `EVENTS`（題・日時・場所・一文・URL・`hide_after`）のうち、`hide_after` を過ぎていない
-ものを、`templates/partials/_events.html` の小さな枠で、トップ・`/app/`・`/app/forecast/` の上に出す
+ものを、`templates/partials/_events.html` の小さな枠で、トップ・`/app/`・`/app/forecast/`・`/gfs-guide/` の上に出す
 （`weatherlib/events.py` の `active_events`。生成は毎時なので、過ぎれば次の生成で消える。タイムゾーンの無い
 `hide_after` は日本時間）。新しい催しは `EVENTS` に 1 件足すだけ。トップだけ、枠の最後にアプリの紹介の 1 行が付く。
 
@@ -225,7 +293,7 @@ status/_submenu.html          実況ページのサブメニュー
 （Facebook などで URL を共有したときの絵と説明）。
 
 - 絵は `wwwroot/Images/Og/` の 1200×630 の JPEG が 2 枚。`site.jpg`（既定。左に文字、右に東京の
-  雨温図）と `app.jpg`（`/app/` 系 3 枚。アプリの地図の画面と文字）。`og:image` の URL は小文字
+  雨温図）と `app.jpg`（`/app/` 系 3 枚と `/gfs-guide/`。アプリの地図の画面と文字）。`og:image` の URL は小文字
   （`https://weather.time-j.net/images/og/site.jpg`。公開の URL はすべて小文字）
 - 絵は `make_og_images.py`（一度だけ使う道具）が作る。作り直しは `../.venv/bin/python make_og_images.py`。
   JPEG もコミットし、generate のたびには作らない。東京の雨温図は気象庁の平年値（1991–2020）
@@ -254,7 +322,7 @@ Bootstrap 3 と jQuery は使わない。2 枚だけ。
 
 ### ヘッダは幅で 3 段階
 
-メニュー 8 項目が約 735px を要するので、1 行に収まるのは container が
+メニュー 9 項目が約 750px を要するので（左右の余白は 5px）、1 行に収まるのは container が
 最大幅（1180px）のときだけ。
 
 | 幅 | 形 |

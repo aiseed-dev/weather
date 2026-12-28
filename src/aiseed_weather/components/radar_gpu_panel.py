@@ -3,7 +3,7 @@
 
 """動く地図（GPU 描画）でのナウキャスト。ナウキャストのタブの「動く地図」で、図の代わりに出す。
 
-レーダーの強さの階級を flet-gpufield に渡し、拡大・移動・時刻の切り替えは部品の中で行う。
+レーダーの強さの階級を flet-gpumap に渡し、拡大・移動・時刻の切り替えは部品の中で行う。
 コマのデータは RadarView が取得して渡す（**この部品は取得しない**）。階級なので補間せず、
 最寄りの格子点の値で塗る（sampling="nearest"）。
 
@@ -74,10 +74,10 @@ def _legend() -> ft.Control:
 def RadarGpuPanel(area_key: str, frames: tuple, step: int, status_text: str):
     """frames は (番号, 鍵, データ) の並び。step は描く番号。"""
     try:
-        from flet_gpufield import GpuField, GpuFrame
+        from flet_gpumap import GpuField, GpuFrame
     except ImportError:
-        return _message("動く地図の部品（flet-gpufield）が入っていません。\n"
-                        "pip install -e packages/flet-gpufield を実行してください。",
+        return _message("動く地図の部品（flet-gpumap）が入っていません。\n"
+                        "pip install flet-gpumap を実行してください。",
                         icon=ft.Icons.ERROR_OUTLINE)
 
     grid = ft.use_memo(lambda: gpu_radar.area_grid(area(area_key)), [area_key])

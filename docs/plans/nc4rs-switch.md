@@ -35,10 +35,15 @@ with nc4rs.Dataset("t.nc", "w") as ds:
     ds.title = "abc"      # OSError: invalid definition: duplicate attribute 'title'
 ```
 
-1 と 2 が直った版が出たら、予報パックは `services/netcdf_io.py` の `PACKS_WITH_NC4RS` を True にする。
+1 と 2 は 0.1.1 で直った。予報パックは 0.1.1 以上で書く（`services/netcdf_io.py` の `PACK_MIN_VERSION`）。
 
 読み込みで遅くなる所もある: ミラーの気圧面をまとめたキャッシュ（無圧縮・約 250MB）は、開くのに
 netCDF4 が 8ms、nc4rs が 150ms。
+- **nc4rs 0.1.1（2026-12-28 公開）で、書き出しの違い 2 点が直った。** 文字の属性の長さと、変数の並び。
+  本物の予報（土壌の 1 パート、4 層 × 721 × 1440 × 2 変数）を両方で書き、並び・形・チャンク・属性・値がすべて一致した。
+  予報パックは 0.1.1 以上が入っていれば nc4rs で書く。無い環境と古い版では netCDF4 で書く。
+- **サイトの配布ファイル（日別・月ごと・平年値など）は netCDF4 で書き続ける。** nc4rs にすると中身は同じでも
+  バイト列が変わり、約 3,300 本を全部上げ直すことになる。急ぐ理由が無いので、段 3 と一緒に考える。
 
 2026-12-17。設計: Opus（Weather アプリ開発）、実装: Sonnet（Weather アプリ実装）。
 

@@ -31,6 +31,7 @@ from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from weatherlib import datasets
 from weatherlib.filters import FILTERS
 from weatherlib import kaiseki, pointstore, siteurl, stationmap
 from weatherlib.hourly_normals import HourlyNormals
@@ -779,10 +780,9 @@ def build_latest_json(stations: dict) -> None:
                        wd, val(e, "wind", 10), val(e, "precipitation1h", 10),
                        val(e, "precipitation24h", 10), val(snow_snap.get(amedas), "snow", 1), tnorm]
     body = {"time": f"{latest[:4]}-{latest[4:6]}-{latest[6:8]}T{latest[8:10]}:{latest[10:12]}",
-            "fields": ["name", "pref", "url", "temp", "tmax", "tmax_at", "tmin", "tmin_at",
-                       "wdir", "wind", "precip1h", "precip24h", "snow", "tnorm"],
-            "units": ("気温・風速・降水量は 10 倍の整数、積雪は cm。風向は 0=静穏、1=北北東 … 16=北。"
-                      "tnorm はその時刻の平年気温（時刻別の平年値、10 倍の整数。無い地点は null）"),
+            # 名前と順番は weatherlib/datasets.py（catalog.json の列の表と同じ定義）
+            "fields": datasets.names(datasets.LATEST_FIELDS),
+            "units": datasets.LATEST_UNITS,
             "attribution": "出典: 気象庁ホームページ（編集・加工: AIseed）",
             "stations": out}
     dst = PUBLIC / "data" / "amedas-latest.json"
@@ -802,6 +802,7 @@ def main() -> int:
     env.filters.update(FILTERS)
     env.globals["css_version"] = "status"
     env.globals["kaiseki"] = kaiseki.settings()     # 自前のアクセス解析（weatherlib/kaiseki.py）
+    env.globals["has_data"] = (PUBLIC / "data" / "index.html").is_file()   # メニューの「データ」
     # 自分の地点のスクリプトの版（中身のハッシュ。キャッシュよけ）
     env.globals["mine_js_v"] = hashlib.sha256((BASE / "assets" / "js" / "mystations.js").read_bytes()).hexdigest()[:10]
 

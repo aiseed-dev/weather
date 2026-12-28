@@ -7,9 +7,9 @@ nc4rs (netcdf-rust, no C) is used where it is installed. The publisher runs
 on a server whose environment is maintained separately and may not have it
 yet, so everything here falls back to netCDF4 instead of failing.
 
-Files that leave this machine are still written with netCDF4: nc4rs 0.1.0
-files read the same in xarray, but strangers would see two differences in
-the C library (see ``PACKS_WITH_NC4RS``).
+Forecast packs need nc4rs 0.1.1 or later. 0.1.0 stored text attributes one
+byte longer than netCDF4 and did not record variable creation order, which
+readers of the C library could see.
 """
 from __future__ import annotations
 
@@ -19,11 +19,8 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-# nc4rs 0.1.0 stores text attributes one byte longer than netCDF4 (the
-# trailing NUL is counted by nc_inq_attlen, visible to C and Fortran
-# readers) and does not record variable creation order (netCDF4 and ncdump
-# list the variables alphabetically). Turn on once a release fixes both.
-PACKS_WITH_NC4RS = False
+# Older releases write files that strangers can tell apart (see above).
+PACK_MIN_VERSION = (0, 1, 1)
 
 
 @functools.cache
@@ -61,10 +58,17 @@ def write_cache(ds, path: Path) -> None:
         ds.to_netcdf(path, format="NETCDF4")
 
 
+def _can_write_packs(lib) -> bool:
+    try:
+        return tuple(int(x) for x in lib.__version__.split(".")[:3]) >= PACK_MIN_VERSION
+    except ValueError:
+        return False
+
+
 def write_pack(ds, path: Path, encoding: dict) -> None:
     """Write a file that is distributed to other people."""
-    lib = nc4rs_module() if PACKS_WITH_NC4RS else None
-    if not lib:
+    lib = nc4rs_module()
+    if not lib or not _can_write_packs(lib):
         ds.to_netcdf(path, format="NETCDF4", encoding=encoding)
         return
     # Without chunksizes nc4rs picks its own; netCDF4 through xarray stores

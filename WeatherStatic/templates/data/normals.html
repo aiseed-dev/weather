@@ -1,0 +1,33 @@
+{# 平年値の配布ページ（/data/normals/）。中身は weatherlib/datasets.py の定義と実物の数 #}
+{% extends "_layout.html" %}
+{% import "data/_dataset.html" as ds %}
+{% set description = "気象庁の平年値（1991〜2020年）を地点ごと・月ごと・日ごとの Excel・NetCDF・Parquet で。当サイトが推定した時刻別の平年も配っています。" %}
+{% block head_extra %}
+{% include "data/_style.html" %}
+{% include "data/_head.html" %}
+{% endblock %}
+{% block content %}
+<div class="ds">
+    <h2>平年値（1991〜2020 年）</h2>
+    <p><a href="/data/">データの一覧へ</a></p>
+    {% for e in entries %}
+    <section class="card" id="{{ e.id }}">
+        <h3>{{ e.title }}</h3>
+        <p{% if e.id == "normals-hourly" %} class="note"{% endif %}>{{ e.summary }}</p>
+        {{ ds.facts(e) }}
+        <h4>ファイル</h4>
+        {{ ds.files(e) }}
+        {{ ds.sample(e) }}
+        <h4>作り方</h4>
+        <p>出どころ: {{ e.source.name }}。{{ e.processing }}</p>
+        <h4>気を付けること</h4>
+        <ul>{% for n in e.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+        <details><summary>列の一覧</summary>{{ ds.columns(e) }}</details>
+        {% if e.examples %}<details><summary>読み方の例（Python）</summary>{{ ds.examples(e) }}</details>{% endif %}
+        <h4>出典の書き方</h4>
+        <pre style="white-space:pre-wrap">{{ e.citation }}</pre>
+        <p><a href="/{{ e.md_path }}">この説明の文章だけの版</a></p>
+    </section>
+    {% endfor %}
+</div>
+{% endblock %}

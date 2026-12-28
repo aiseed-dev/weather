@@ -52,6 +52,8 @@
     <link rel="canonical" href="__PAGE_URL__">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="shortcut icon" href="/favicon.ico"/>
+    {# AI・プログラム向けの説明。トップの URL だけを渡された道具が、ここから辿れるように #}
+    {% if has_data %}<link rel="help" type="text/plain" href="/llms.txt" title="llms.txt">{% endif %}
     <link href="/css/site-base.css?v={{ css_version }}" rel="stylesheet"/>
     {% block head_extra %}{% endblock %}
     {# テーマ本体はページ固有スタイルの後に読み込んで上書きする #}
@@ -129,6 +131,9 @@
                     <li><a href="/Summer/Ranking">暑さランキング</a></li>
                     <li><a href="/Winter/LowestList">寒さランキング</a></li>
                     <li><a href="/Climate">雨温図</a></li>
+                    {% if has_data %}
+                    <li><a href="/data/">データ</a></li>
+                    {% endif %}
                     <li><a href="/App">AIseed Weather（個人開発気象ツール）</a></li>
                 </ul>
             </div>
@@ -175,6 +180,11 @@
     document.getElementById('cse-search-box').addEventListener('submit', function () {
         var q = (this.querySelector('input[name="q"]').value || '').trim();
         try { if (q && window.kaiseki) window.kaiseki.event('search', { value: q }); } catch (e) {}
+    });
+    // データのファイルへのリンク（data-ev を持つもの）の押下を出来事に。ファイルの取得は解析に写らないため
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[data-ev]') : null;
+        try { if (a && window.kaiseki) window.kaiseki.event('data', { value: a.dataset.ev }); } catch (err) {}
     });
     // ページ遷移したように見せないため、メニューを開いたままの状態を残さない
     document.querySelectorAll('#navbar a').forEach(function (a) {

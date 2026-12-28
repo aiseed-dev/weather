@@ -18,8 +18,10 @@ AIseed Weather を conda を使わずに動かすための配布の形。中身�
 
 `desktop/pyproject.toml` の要点:
 
-- アプリ本体と動く地図の部品はリポジトリの物（`dev_packages`）。ほかは PyPI の出来合い。どれも
-  Windows・Python 3.13 用の wheel がある
+- アプリ本体はリポジトリの物（`dev_packages`）。ほかは動く地図の部品（`flet-gpumap`）も含めて PyPI の
+  出来合い。どれも Windows・Python 3.13 用の wheel がある
+- Flet の版は 1.2.2。`environment.yml`、`client/pyproject.toml`、`desktop/pyproject.toml`、
+  `windows-app.yml`（flet と flet-cli）でそろえて固定する
 - 実行ファイルは `AIseed Weather.exe`（`[tool.flet.windows] artifact`）
 - 部品の試験一式と `.pyi` を除く（`[tool.flet.cleanup]`。約 65MB 減って約 600MB）
 

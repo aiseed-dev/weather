@@ -16,7 +16,7 @@ dependencies = [
     "flet>=0.85",  # 開発用のコマンド・Web 版（flet[all]）は environment.yml で入れる
     "ecmwf-opendata>=0.3.20",
     "xarray>=2024.1.0",
-    "nc4rs==0.1.0",
+    "nc4rs==0.1.1",
     "numpy>=1.26",
     "platformdirs>=4.0",
     "httpx>=0.27",

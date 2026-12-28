@@ -10,7 +10,7 @@ kaiseki.js は aiai-tools の kaiseki/kaiseki.js の写し（assets/kaiseki.js�
 直すときは aiai-tools 側で直して写し直す。受け口は deb2 の analytics.aiseed.dev。
 ページが送る出来事（kaiseki.event）: mine_add・mine_remove（自分の地点、値はアメダス番号）、search（サイト内検索、
 値は検索の言葉）、notfound（404、値は URL のパス）、stage_save（トップの設定の保存、値は流し方）、
-map_tab（実況の地図の切り替え、値は地図の名前）。値の中身は /kaiseki/ に書く。ページを見た人の記録を受け口へ送るので、電気通信事業法の
+map_tab（実況の地図の切り替え、値は地図の名前）、data（データのファイルへのリンク・保存、値は種類）。値の中身は /kaiseki/ に書く。ページを見た人の記録を受け口へ送るので、電気通信事業法の
 外部送信規律の対象。送る情報・送り先・目的は /kaiseki/（templates/kaiseki.html）に書く。
 """
 from __future__ import annotations
