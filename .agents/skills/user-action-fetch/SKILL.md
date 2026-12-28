@@ -1,6 +1,6 @@
 ---
 name: user-action-fetch
-description: How and when data is fetched. The app fetches only in response to an explicit user button press; mount-time navigation does not count. Read when implementing any view that needs data.
+description: How and when data is fetched. Only user actions fetch (opening the point forecast view, pressing 取得 / 再取得, changing a parameter); no timers or background refresh. Read when implementing any view that needs data.
 ---
 
 ## The rule
@@ -16,7 +16,9 @@ The user actions that trigger fetching are:
 
 The app does **not**:
 
-- Fetch on view mount (navigating to a tab does **not** start a fetch)
+- Fetch on view mount (navigating to a tab does **not** start a fetch).
+  The one exception is the point forecast view, which loads the selected
+  location when opened (`CLAUDE.md` counts opening a view as an action)
 - Fetch anything at startup
 - Run any kind of timer or periodic refresh
 - Pre-fetch adjacent data the user might want next
@@ -49,9 +51,16 @@ Required UI states:
 - **error**: the error message and a `再取得` button.
 
 Disabled / not-configured is a fifth state for views whose data source
-the user opted out of in `config.toml` (e.g. ECMWF map view with
-`forecast_source = "none"`). Show why and how to fix it; do not show a
-fetch button.
+the user opted out of in `config.toml` (the map with
+`forecast_source = "none"`, the point forecast with
+`point_source = "none"`). It is decided from the start: the view shows
+`components/source_disabled.SourceDisabled` (why, how to fix it,
+「設定ファイルを開く」), shows no fetch button and sends **no request at
+all** — not even side data such as the JMA overview or station lists.
+Build the working view as a separate component behind that check.
+
+The update check (「このアプリについて」→「新しい版を確かめる」) is a fetch
+like any other: only when pressed.
 
 ## Progress messages
 
@@ -193,6 +202,7 @@ also never have a screen silently re-fetch on focus.
 ## Forbidden
 
 - `ft.use_effect` to auto-fetch on mount
+- A request from a view whose source is `"none"`
 - Any `setInterval`, `Timer`, or periodic refresh logic
 - Fetching during app startup before any view is shown
 - Fetching adjacent data "in case the user wants it"

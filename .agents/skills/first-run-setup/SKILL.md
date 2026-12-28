@@ -28,6 +28,14 @@ restart. This is the standard Linux pattern: dotfile, not wizard.
    - Render a panel with the path and the reason. No fallback values.
 4. Otherwise: hand the parsed `UserSettings` to the main app.
 
+## The template and disabled views
+
+The template is in Japanese and short (Windows users read it first). It
+states facts about each source (speed from Japan, size, what it needs)
+and never says which is better. A view whose source is `"none"` explains
+that, offers 「設定ファイルを開く」 and sends nothing (see
+`user-action-fetch`).
+
 ## What the app does NOT do
 
 - Does **not** show a setup UI under any circumstance.
@@ -57,7 +65,7 @@ with the dataclass; do not introduce a second source of truth.
 | `point_source` | string | `"none"` | `none`, `open_meteo` |
 | `reference_period_start` | int | `1991` | year |
 | `reference_period_end` | int | `2020` | year |
-| `accept_attribution` | bool | `false` | `true` gates export features |
+| `accept_attribution` | bool | `false` | read but not used yet; for the figure export feature |
 | `data_dir` | string \| omitted | omitted → `user_cache_dir("aiseed-weather")` | absolute path (e.g. `/mnt/wxdata/aiseed`); tilde and `$HOME` are expanded |
 | `mirror_url` | string \| omitted | omitted | base URL of the aiseed redistribution packs; required when `forecast_source = "mirror"` (see `docs/forecast-distribution.md`) |
 | `usage_report` | bool | `true` | `false` stops the once-a-day usage note (version + OS + build kind); anything but `true` / `false` is a config error |
@@ -90,10 +98,9 @@ to fetch.
 ## Attribution acceptance
 
 The user records consent to CC-BY-4.0 attribution by setting
-`accept_attribution = true`. Until they do, export features stay
-disabled. Exports themselves always embed attribution; the flag gates
-whether the export buttons are usable, not whether attribution is
-written.
+`accept_attribution = true`. Nothing reads the flag yet; the template
+says so. When the export feature exists, it is meant to gate the export
+buttons. Exports themselves always embed attribution.
 
 ## Re-entry
 

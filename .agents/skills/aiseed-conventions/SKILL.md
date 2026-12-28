@@ -86,6 +86,9 @@ Implications for all code and UI:
 
 - `main.py` configures `logging.basicConfig` to stderr at INFO. The level
   can be overridden with the `AISEED_WEATHER_LOG` env var.
+- The release build also writes `user_log_dir("aiseed-weather")/app.log`
+  (`services/app_log.py`, set up by `desktop/src/main.py`; two files of
+  about 1 MB). A run from source writes none. 「このアプリについて」 opens it.
 - Every module that catches exceptions uses a module-level
   `logger = logging.getLogger(__name__)`.
 - View `except` blocks **must** call `logger.exception("...")` before

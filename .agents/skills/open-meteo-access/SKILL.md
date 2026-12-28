@@ -22,7 +22,15 @@ maps, animations, climatology overlays. Open-Meteo exists because:
 
 The user opts in by setting `point_source = "open_meteo"` in
 `~/.config/aiseed-weather/config.toml`. With `point_source = "none"` the
-point forecast view is disabled.
+point forecast view is disabled: it only says so and sends nothing, even
+when locations are saved.
+
+A location can be added by name. The search (`models/places.py`) reads the
+list bundled with the app (`data/places.json`, built by
+`tools/make_places.py`) and sends nothing.
+
+Nothing refreshes on a timer: the view loads when opened, when the location
+changes and on 再取得.
 
 ## Implementation: httpx, not the official client
 

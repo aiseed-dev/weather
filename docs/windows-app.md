@@ -12,7 +12,7 @@ AIseed Weather を conda を使わずに動かすための配布の形。中身�
 
 | 場所 | どうやって | 何に使う |
 |---|---|---|
-| GitHub Actions（`.github/workflows/windows-app.yml`） | main でアプリ・試験・`desktop/` が変わったとき、と手動 | 試験（Windows で `pytest tests`）と組み立て。成果物を 14 日残す |
+| GitHub Actions（`.github/workflows/windows-app.yml`） | main でアプリ・試験・`desktop/` が変わったとき、と手動 | 試験（Windows で `pytest tests --ignore=tests/site`）と組み立て。成果物を 14 日残す。サイトの試験（`tests/site/`）は流さない |
 | 同じ（`app-v*` のタグ） | 運用者がタグを push する | 組み立てた zip（`AIseed Weather` のフォルダー）を Release（試験版）に載せる |
 | 手元の仮想環境 win11 | libvirt（`qemu:///session`）のゲストエージェントで命令を送る | 組み立てて画面に出して確かめる |
 
@@ -28,6 +28,28 @@ AIseed Weather を conda を使わずに動かすための配布の形。中身�
 入口（`desktop/src/main.py`）は、先に「起動しています」を出してから本体を別のスレッドで読み込む。
 本体の読み込みは Windows の初回で約 40 秒かかり、その間に Flet の画面の側が待ちきれず白いままに
 なったため。最初の起動はウィンドウを最大化する（保存した大きさが無いとき）。
+
+## 困ったときと、新しい版
+
+- 配布版は、起動と動きの記録を `user_log_dir("aiseed-weather")/app.log` にも書く（1MB×2 本。
+  `services/app_log.py`）。Windows では `%LOCALAPPDATA%\aiseed-weather\aiseed-weather\Logs\app.log`。
+  手元の実行では書かない。「このアプリについて」の「記録のファイルを開く」で開ける。
+  起動に失敗した画面にも場所が出る
+- 「このアプリについて」の「新しい版を確かめる」を押したときだけ、GitHub の Release を引く
+  （`services/app_update.py`。選び方はサイトの `weatherlib/app_release.py` と同じ）
+- 地点の「地名で探す」は、同梱の `src/aiseed_weather/data/places.json` を引く。元の表が変わったら
+  `python tools/make_places.py` で作り直す
+
+## 0.1.2 で変えたこと
+
+- 設定ファイルの説明を日本語にした
+- 地点を地名で追加できる（緯度経度の入力もできる）
+- 取得元が `"none"` の画面は、何も取りに行かず、直し方と「設定ファイルを開く」を出す
+- 地点予報が 3 時間ごとに自分で取り直すのをやめた
+- 週間予報を画面の幅いっぱいに。日本時間の地点ではタイムゾーンの表示を省く
+- アメダスは、気温を測っている近い 3 地点を自動で選ぶ
+- 準備中だった「ターミナル」「ログ」の欄をなくした
+- 記録のファイルと、「新しい版を確かめる」ボタン
 
 ## win11 で確かめる
 
