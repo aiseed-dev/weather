@@ -150,9 +150,11 @@ def _format_value(value, *, fmt: str = ".1f") -> str:
     if value is None:
         return "—"
     try:
-        return format(float(value), fmt)
+        text = format(float(value), fmt)
     except (TypeError, ValueError):
         return "—"
+    # -0.3 at zero decimals formats as "-0", which reads as a different value from 0.
+    return text.lstrip("-") if text.startswith("-") and float(text) == 0 else text
 
 
 # Per-variable daily aggregation spec. Each variable picks the

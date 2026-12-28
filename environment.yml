@@ -74,6 +74,6 @@ dependencies:
       # 版は固定する（配布版・実行環境と手元で版がずれないように）。client/・desktop/ の pyproject.toml と
       # windows-app.yml の版もそろえる
       - flet[all]==1.2.2
-      # 動く地図（GPU 描画）の部品。aiai-tools で作り、PyPI で配っている。Flutter 側を
+      # 動く地図（GPU 描画）の部品。flet-tools で作り、PyPI で配っている。Flutter 側を
       # 含むので、実行環境は tools/build_client.sh で build/linux に作る
       - flet-gpumap==0.1.0

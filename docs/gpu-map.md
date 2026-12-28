@@ -9,7 +9,7 @@
 
 | 部分 | 置き場所 | 役割 |
 |---|---|---|
-| 部品（Flet の拡張） | `flet-gpumap`（PyPI、MIT。aiai-tools の `packages/flet-gpumap/` で作る） | Flutter 側（Dart とシェーダー）で描く `GpuField` と、時刻ごとのデータ `GpuFrame` |
+| 部品（Flet の拡張） | `flet-gpumap`（PyPI、MIT。flet-tools の `flet-gpumap/` で作る） | Flutter 側（Dart とシェーダー）で描く `GpuField` と、時刻ごとのデータ `GpuFrame` |
 | シェーダー | flet-gpumap の `src/flutter/flet_gpumap/shaders/field.frag` | 画素ごとに投影を逆にたどって経緯度を求め、格子を双一次補間（階級は最寄りの格子点）して配色。陸海の地色 |
 | データ作り | `src/aiseed_weather/services/gpu_frames.py` | キャッシュ済みの GRIB・配布パックから、時刻ごとの値・風・等値線を作る |
 | 画面の部品 | `src/aiseed_weather/components/gpu_map_panel.py` | 地図画面の「動く地図」で画像の代わりに出す。データを今の時刻から近い順に作って渡す |
