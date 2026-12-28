@@ -64,6 +64,7 @@ from aiseed_weather.models.user_settings import (
     UserSettings,
     resolved_data_dir,
 )
+from aiseed_weather.services import netcdf_io
 
 logger = logging.getLogger(__name__)
 
@@ -484,13 +485,14 @@ class ForecastService:
                 part = target.with_name(f".{name}.part")
                 _http_to_file(f"{base}/{name}", part)
                 staged.append(part)
-            opened = [xr.open_dataset(p) for p in staged]
+            opened = [xr.open_dataset(p, engine=netcdf_io.xarray_engine())
+                      for p in staged]
             try:
                 # compat="override" would keep only the first part's values and
                 # blank the levels it does not carry; no_conflicts combines the
                 # non-null values instead.
                 merged = xr.merge(opened, compat="no_conflicts", join="outer")
-                merged.to_netcdf(tmp, format="NETCDF4")
+                netcdf_io.write_cache(merged, tmp)
             finally:
                 for d in opened:
                     d.close()
@@ -519,12 +521,13 @@ def _decode_pack(path: Path, kind: str) -> xr.Dataset:
     """Open a mirror pack. The file is already the right kind; if the
     optional ext-tier siblings have been downloaded too, merge them in
     (core has the chart set, ext the remaining variables/levels)."""
-    parts = [xr.open_dataset(path)]
+    engine = netcdf_io.xarray_engine()
+    parts = [xr.open_dataset(path, engine=engine)]
     step_part = path.name.split("-")[0]  # "024h"
     # ext は気圧面ごとに分かれて届くことがある（配信側の 25 MiB 制限）。
     # 名前を決め打ちせず、その step/kind の ext を全部拾う。
     for sibling in sorted(path.parent.glob(f"{step_part}-{kind}-ext*.nc")):
-        parts.append(xr.open_dataset(sibling))
+        parts.append(xr.open_dataset(sibling, engine=engine))
     # compat="override" は先勝ちで、同じ変数が別ファイルの別気圧面に
     # 分かれている場合に片方を NaN で潰してしまう（gh@500 と gh@700 など）。
     ds = (xr.merge(parts, compat="no_conflicts", join="outer")

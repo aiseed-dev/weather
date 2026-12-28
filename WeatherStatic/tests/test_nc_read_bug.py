@@ -118,6 +118,22 @@ def store_regression(td: Path) -> bool:
     return ok
 
 
+def nc4rs_over_read(path: Path) -> bool:
+    """nc4rs（C を使わない読み手）は、実寸を越える読みも fill になること。
+    観測ストアを nc4rs に切り替える（段 3）前の下調べ。入っていない環境では飛ばす。"""
+    try:
+        import nc4rs
+    except ImportError:
+        print("  nc4rs が入っていないので飛ばします")
+        return True
+    want = expected()
+    with nc4rs.Dataset(str(path)) as ds:
+        b = ds["b"]
+        b.set_auto_mask(False)
+        boxes = [(slice(None), slice(None)), (slice(None), 9), (slice(1, 5), slice(6, 10))]
+        return b.shape == DIMS and all(np.array_equal(b[k], want[k]) for k in boxes)
+
+
 def main() -> int:
     td = Path(tempfile.mkdtemp())
     try:
@@ -132,6 +148,11 @@ def main() -> int:
             return 1
         if not any(ng for ng, _ in raw.values()):
             print("  → このライブラリではバグが出ない（修正された版かも）。防御は無害。")
+
+        print("1b. 同じファイルを nc4rs で読む")
+        if not nc4rs_over_read(p):
+            print("✗ nc4rs の実寸越え読みが壊れています")
+            return 1
 
         print("2. normalize_extents 後は全矩形が正しく、値も変わらないこと")
         ds = nc.Dataset(p, "a")

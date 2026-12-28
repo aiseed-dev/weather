@@ -72,6 +72,8 @@ dependencies:
   - pip
   - pip:
       - flet[all]>=0.85
+      # NetCDF の読み書き（C を使わない）。conda-forge に無いので pip。netCDF4 は観測ストアと配布ファイルに要る
+      - nc4rs==0.1.0
       # 動く地図（GPU 描画）の部品。Flutter 側を含むので、実行環境は
       # tools/build_client.sh で build/linux に作る（packages/flet-gpufield/README.md）
       - -e ./packages/flet-gpufield

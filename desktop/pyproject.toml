@@ -23,6 +23,7 @@ dependencies = [
     "ecmwf-opendata",
     "xarray",
     "netcdf4",
+    "nc4rs==0.1.0",
     "zarr",
     "fsspec",
     "s3fs",

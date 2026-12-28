@@ -15,6 +15,31 @@
 - まだ試していない: 配布ファイルの書き出し（段 2 の後半）、ストアへの追記（段 3）。
 
 
+## 2026-12-28 の実装（段 1・2）で分かったこと
+
+切り替えたのは読み込みと、アプリの手元のキャッシュの書き出し。**外に配るファイルの書き出し
+（予報パック・`export_dist.py`・`pointdaily.py`・`fetch_amedas_mirror.py`）は netCDF4 のまま。**
+nc4rs 0.1.0 で書くと、netCDF4 から見て今と同じファイルにならないため。
+
+1. 文字の属性が終端の NUL のぶん 1 バイト長い（`nc_inq_attlen` が 4 になる。Python の netCDF4 と
+   xarray と ncdump は落として見せるが、C・Fortran の読み手には見える）。
+2. 変数を作った順が残らない（netCDF4・ncdump では名前順に並ぶ）。
+3. 全体属性を 2 回書くと `duplicate attribute`（`write_period_hourly` の `title` がこれに当たる）。
+
+ほかに合わせる必要がある点: ASCII でない文字の属性は、netCDF4 は NC_STRING で書く。nc4rs では
+`[文字列]` を渡すと同じになる。`xarray` 経由のパックは `chunksizes` を渡さないと区切りが変わる。
+
+```python
+with nc4rs.Dataset("t.nc", "w") as ds:
+    ds.title = "abc"      # nc_inq_attlen: netCDF4 で書くと 3、nc4rs で書くと 4
+    ds.title = "abc"      # OSError: invalid definition: duplicate attribute 'title'
+```
+
+1 と 2 が直った版が出たら、予報パックは `services/netcdf_io.py` の `PACKS_WITH_NC4RS` を True にする。
+
+読み込みで遅くなる所もある: ミラーの気圧面をまとめたキャッシュ（無圧縮・約 250MB）は、開くのに
+netCDF4 が 8ms、nc4rs が 150ms。
+
 2026-12-17。設計: Opus（Weather アプリ開発）、実装: Sonnet（Weather アプリ実装）。
 
 ## 経緯

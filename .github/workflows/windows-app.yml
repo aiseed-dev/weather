@@ -48,7 +48,7 @@ jobs:
       - name: アプリの部品と試験の道具
         run: |
           python -m pip install --upgrade pip
-          python -m pip install eccodes cfgrib ecmwf-opendata xarray netcdf4 zarr fsspec s3fs numpy pandas scipy matplotlib cartopy pyproj contourpy pillow platformdirs httpx polars "flet==1.0.4" pytest pytest-asyncio
+          python -m pip install eccodes cfgrib ecmwf-opendata xarray netcdf4 nc4rs==0.1.0 zarr fsspec s3fs numpy pandas scipy matplotlib cartopy pyproj contourpy pillow platformdirs httpx polars "flet==1.0.4" pytest pytest-asyncio
           python -m pip install -e . -e packages/flet-gpufield
 
       - name: 試験

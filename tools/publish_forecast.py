@@ -50,6 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import numpy as np
 import xarray as xr
 
+from aiseed_weather.services import netcdf_io
 from aiseed_weather.services.forecast_service import _bulk_url
 
 logger = logging.getLogger("publish_forecast")
@@ -290,7 +291,7 @@ def write_pack(ds: xr.Dataset, target: Path, run: datetime, step: int) -> None:
         "Conventions": "CF-1.10",
     })
     tmp = target.with_suffix(".tmp")
-    ds.to_netcdf(tmp, format="NETCDF4", encoding=pack_encoding(ds))
+    netcdf_io.write_pack(ds, tmp, pack_encoding(ds))
     tmp.replace(target)
 
 

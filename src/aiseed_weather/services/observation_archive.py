@@ -40,6 +40,7 @@ from pathlib import Path
 import httpx
 import numpy as np
 
+from aiseed_weather.services import netcdf_io
 from aiseed_weather.services import observation_endpoints as ep
 
 logger = logging.getLogger(__name__)
@@ -274,13 +275,11 @@ def _read_vars(ds, sl, elements: tuple[str, ...] = ELEMENTS
 
 def _read_years(paths: list[Path], start: date, end: date,
                 elements: tuple[str, ...] = ELEMENTS) -> DailyBlock:
-    import netCDF4
-
     codes = None
     parts_v: dict[str, list] = {v: [] for v in elements}
     parts_s: dict[str, list] = {v: [] for v in elements}
     for p in paths:
-        with netCDF4.Dataset(p) as ds:
+        with netcdf_io.open_file(p) as ds:
             c = np.asarray(ds["station_code"][:])
             if codes is None:
                 codes = c
@@ -303,9 +302,7 @@ def _read_years(paths: list[Path], start: date, end: date,
 
 
 def _read_station(path: Path, code: int) -> StationSeries:
-    import netCDF4
-
-    with netCDF4.Dataset(path) as ds:
+    with netcdf_io.open_file(path) as ds:
         first = EPOCH + timedelta(days=int(ds["time"][0]))
         vals, short = _read_vars(ds, (0, slice(None)))
     return StationSeries(code=code, first=first, vals=vals, short=short)
