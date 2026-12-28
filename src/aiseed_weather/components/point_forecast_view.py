@@ -45,6 +45,7 @@ from aiseed_weather.models.point_location import (
     Location,
     load_locations,
     save_locations,
+    with_unique_name,
 )
 from aiseed_weather.models.places import Place, search_places
 from aiseed_weather.models.user_settings import (
@@ -1631,6 +1632,10 @@ def _PointForecasts(settings: UserSettings):
             name=name, latitude=lat, longitude=lon,
             timezone_name=tz_input or None,
         )
+        loc = with_unique_name(loc, locations)
+        if loc is None:
+            set_new_err("この地点は登録済みです")
+            return
         set_show_dialog(False)
         _reset_dialog()
         ft.context.page.run_task(add_location_flow, loc)

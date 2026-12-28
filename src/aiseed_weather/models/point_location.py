@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import logging
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 # Alias to avoid name clash with the ``timezone: str`` Location field
 # below — we still need stdlib ``timezone.utc`` for UTC stamps.
 from datetime import datetime, timezone as _tz
@@ -182,6 +182,31 @@ _FS_SAFE_RE = re.compile(r"[\\/:\*\?\"<>\|\x00-\x1f]+")
 def location_safe_dirname(name: str) -> str:
     safe = _FS_SAFE_RE.sub("_", name).strip().strip(".")
     return safe or "location"
+
+
+def with_unique_name(
+    location: Location, existing: list[Location],
+) -> Location | None:
+    """``location`` under a name no saved one has, or None if it is already
+    saved. Locations are told apart by name, and place names repeat (there
+    are two 府中), so a second one gets its coordinates after the name."""
+    suffixed = f"{location.name}（{location.latitude:.2f}, {location.longitude:.2f}）"
+
+    def point(loc: Location) -> tuple[float, float]:
+        return round(loc.latitude, 4), round(loc.longitude, 4)
+
+    names = {loc.name for loc in existing}
+    if location.name not in names:
+        return location
+    if any(
+        loc.name in (location.name, suffixed) and point(loc) == point(location)
+        for loc in existing
+    ):
+        return None
+    name, number = suffixed, 2
+    while name in names:  # another point that rounds to the same two decimals
+        name, number = f"{suffixed} {number}", number + 1
+    return replace(location, name=name)
 
 
 def locations_file(data_dir: Path) -> Path:
