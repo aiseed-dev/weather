@@ -79,6 +79,9 @@ CONVENTIONS = {
         "外します（_q が空欄の値は使えます）。10 分値の _q は意味が違い、0 が正常です。"),
     "time": "日付と時刻はすべて日本時間（JST, UTC+9）です。",
     "units": "気温は ℃、降水量は mm、日照は時間。",
+    "terms": (
+        "日数の数え方: 猛暑日は tmax >= 35、真夏日は tmax >= 30、夏日は tmax >= 25、冬日は tmin < 0、"
+        "真冬日は tmax < 0（気象庁の用語と同じ）。"),
 }
 
 # 使う人が「何をしたいか」から引ける早見
@@ -117,7 +120,9 @@ def _normal_cols(how_temp: str, how_sum: str) -> tuple[dict, ...]:
 
 NORMALS_MONTHLY_COLUMNS = (_CODE, _NAME, _col("month", "月（1〜12）", type_="int8", missing="なし"),
                            *_normal_cols("その月の平均", "その月の合計"))
-NORMALS_ANNUAL_COLUMNS = (_CODE, _NAME, *_normal_cols("1 年の平均", "1 年の合計"))
+# 気象庁は年の値を月の値と別に求める（使う年が違うことがある）ので、12 か月の合計と少し合わない地点がある
+NORMALS_ANNUAL_COLUMNS = (_CODE, _NAME, *_normal_cols(
+    "1 年の平均", "1 年の合計。気象庁が年として出した値で、12 か月の合計とは少し違うことがある"))
 NORMALS_DAILY_COLUMNS = (_CODE, _NAME, _col("month", "月（1〜12）", type_="int8", missing="なし"),
                          _col("day", "日（1〜31）", type_="int8", missing="なし"),
                          *_normal_cols("その月日の値", "その月日の 1 日の量"))
@@ -144,6 +149,9 @@ STATIONS_COLUMNS = (
     _col("first", "日別値の最初の日（どの項目かは問わない。項目ごとの期間は /data/station/{code}.json）",
          type_="date", missing="日別値がない"),
     _col("last", "日別値の最後の日", type_="date", missing="日別値がない"),
+    _col("tmax_first", "日最高気温の値がある最初の日", type_="date", missing="気温の値がない"),
+    _col("precip_first", "降水量の値がある最初の日", type_="date", missing="降水量の値がない"),
+    _col("sun_first", "日照時間の値がある最初の日", type_="date", missing="日照時間の値がない"),
     _col("has_daily", "日別値のファイルがあれば true", type_="bool", missing="なし"),
     _col("has_normals", "平年値があれば true", type_="bool", missing="なし"),
     _col("has_normals_hourly", "時刻別の平年（当サイトの推定）があれば true", type_="bool", missing="なし"),

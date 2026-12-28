@@ -39,7 +39,7 @@ import export_normals as en
 from weatherlib import datasets
 
 BASE = Path(__file__).resolve().parent
-FORMAT = 1
+FORMAT = 2
 STATE_NAME = ".state.json"
 PAGES_NAME = ".pages.json"          # generate.py が書く {地点番号: "stations/jp/{slug}/"}
 META_NAME = "meta.json"
@@ -165,6 +165,11 @@ def station_list(inp: Inputs, origin: str) -> list[dict]:
                         if prec is not None and block else None),
         })
     return out
+
+
+def element_firsts(elements: dict | None) -> dict:
+    """項目ごとの、値がある最初の日。気温だけ古くからあり、雨・日照は最近からの地点が多い。"""
+    return {f"{e}_first": ((elements or {}).get(e) or {}).get("first") for e in ("tmax", "precip", "sun")}
 
 
 def stations_csv(rows: list[dict]) -> bytes:
@@ -318,11 +323,6 @@ def export(inp: Inputs, origin: str, budget: float) -> int:
     rows = station_list(inp, origin)
     manifest = _read_json(inp.daily / "manifest.json") or {}
     sha = {t["path"]: t["sha256"] for t in manifest.get("tables", [])}
-    en.write_if_changed(out / "stations.csv", stations_csv(rows))
-    en.write_if_changed(out / "stations.json", json.dumps(
-        {"attribution": datasets.ATTRIBUTION, "license": datasets.LICENSE,
-         "columns": [{k: c[k] for k in ("name", "unit", "meaning")} for c in datasets.STATIONS_COLUMNS],
-         "stations": rows}, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
     changes = amedas_log(inp.sqlite)
     en.write_if_changed(out / "station_changes.csv", changes_csv(changes))
 
@@ -362,6 +362,15 @@ def export(inp: Inputs, origin: str, budget: float) -> int:
         if time.monotonic() - saved >= SAVE_EVERY:
             save(None)
             saved = time.monotonic()
+
+    # 一覧は最後に書く。項目ごとの始まりは、地点の JSON を作るときに数えた値を使う
+    # （まだ数えていない地点は空欄。最初の公開の直後の 1〜2 回だけ）
+    listed = [{**s, **element_firsts(done.get(str(s["station_code"]), {}).get("elements"))} for s in rows]
+    en.write_if_changed(out / "stations.csv", stations_csv(listed))
+    en.write_if_changed(out / "stations.json", json.dumps(
+        {"attribution": datasets.ATTRIBUTION, "license": datasets.LICENSE,
+         "columns": [{k: c[k] for k in ("name", "unit", "meaning")} for c in datasets.STATIONS_COLUMNS],
+         "stations": listed}, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
     remaining = len(todo) - n
     with_daily = [s for s in rows if s["first"]]

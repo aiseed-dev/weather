@@ -176,3 +176,26 @@ def test_headers_do_not_repeat_the_same_header():
         got = [h for pat, hs in rules if re.fullmatch(re.escape(pat).replace(r"\*", ".*"), path) for h in hs]
         assert len(got) == len(set(got)), (path, got)
         assert "Access-Control-Allow-Origin" in got
+
+
+def test_annual_file_is_omitted_when_the_source_has_no_year(tmp_path):
+    """年の値が無い元データで、見出しだけの annual.csv を配らない（前に作ったものも消す）。"""
+    src = tmp_path / "master" / "normals"
+    src.mkdir(parents=True)
+    body = {"name": "あ", "monthly": {"tavg": [10] * 12}}
+    (src / "1.json").write_text(json.dumps(body), encoding="utf-8")
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "annual.csv").write_text("old")
+    en.export(tmp_path / "master", out)
+    assert not (out / "annual.csv").exists()
+    body["monthly"]["year"] = {"tavg": 101}
+    (src / "1.json").write_text(json.dumps(body), encoding="utf-8")
+    en.export(tmp_path / "master", out)
+    assert (out / "annual.csv").read_text(encoding="utf-8").splitlines()[1] == "1,あ,10.1,,,,"
+
+
+def test_station_list_tells_when_each_element_starts():
+    got = es.element_firsts({"tmax": {"first": "1907-01-01"}, "sun": None})
+    assert got == {"tmax_first": "1907-01-01", "precip_first": None, "sun_first": None}
+    assert set(got) <= {c["name"] for c in datasets.STATIONS_COLUMNS}

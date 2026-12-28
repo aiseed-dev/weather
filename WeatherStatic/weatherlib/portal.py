@@ -99,8 +99,8 @@ def _daily(data: Path, ctx: dict) -> dict | None:
                 "Parquet", f"daily/years/{ctx['year']}.parquet"),
         _family(data, "daily/stations/*.nc", "daily/stations/{code}.nc", "地点ごと", "NetCDF"),
         _family(data, "daily/years/*.nc", "daily/years/{year}.nc", "年ごと", "NetCDF"),
-        _file(data, "daily/stations.csv", "日別値のある地点の一覧", "CSV"),
-        _file(data, "daily/stations.json", "日別値のある地点の一覧", "JSON"),
+        _file(data, "daily/stations.csv", "日別値のある地点の一覧（平年値の有無や項目ごとの始まりは、上の階の stations.csv）", "CSV"),
+        _file(data, "daily/stations.json", "日別値のある地点の一覧（平年値の有無や項目ごとの始まりは、上の階の stations.csv）", "JSON"),
         _file(data, "daily/manifest.json", "ファイルの一覧（大きさ・sha256）", "JSON"),
     ]
     first, _, last = man["coverage"].partition("..")
@@ -206,7 +206,7 @@ def _latest(data: Path, ctx: dict) -> dict | None:
 
 def _stations(data: Path, ctx: dict) -> dict | None:
     meta = ctx["stations_meta"]
-    f = _file(data, "stations.csv", "観測所の一覧（番号の対応）", "CSV")
+    f = _file(data, "stations.csv", "観測所の一覧（番号の対応、データの有無、項目ごとの最初の日）", "CSV")
     if not f or not meta:
         return None
     files = [f, _file(data, "stations.json", "同じ内容の JSON（列の説明つき）", "JSON"),

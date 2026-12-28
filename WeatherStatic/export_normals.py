@@ -31,7 +31,7 @@ from pathlib import Path
 from weatherlib import datasets
 
 BASE = Path(__file__).resolve().parent
-FORMAT = 1                  # 列や書き方を変えたら上げる
+FORMAT = 2                  # 列や書き方を変えたら上げる
 STATE_NAME = ".state.json"
 META_NAME = "meta.json"
 ELEMS = datasets.NORMAL_ELEMENTS
@@ -175,9 +175,10 @@ def export(master: Path, out: Path) -> dict:
         plans["all_days" if plan in ("obs-all-days", "full") else "sample_days"] += 1
 
     files = {"monthly.csv": csv_bytes(datasets.NORMALS_MONTHLY_COLUMNS, monthly),
-             "annual.csv": csv_bytes(datasets.NORMALS_ANNUAL_COLUMNS, annual),
              "daily.csv.gz": gzip.compress(csv_bytes(datasets.NORMALS_DAILY_COLUMNS, daily),
                                            compresslevel=6, mtime=0)}
+    if annual:                  # 年の値を持たない元データ（手元の見本）では、見出しだけのファイルを出さない
+        files["annual.csv"] = csv_bytes(datasets.NORMALS_ANNUAL_COLUMNS, annual)
     meta = {"attribution": datasets.ATTRIBUTION, "license": datasets.LICENSE,
             "source": "気象庁の平年値 1991–2020"}
     polars = have_polars()
@@ -189,7 +190,7 @@ def export(master: Path, out: Path) -> dict:
                 "note": "気象庁の平年値ではありません。気象庁の日平均の平年値と時別値をもとに "
                         "weather.time-j.net が計算した推定です。h24 は翌日 0 時の値。単位は℃。",
                 "attribution": datasets.CITATION_ESTIMATE, "license": datasets.LICENSE})
-    for fname in ("daily.parquet", "hourly.parquet"):
+    for fname in ("annual.csv", "daily.parquet", "hourly.parquet"):
         if fname not in files:
             (out / fname).unlink(missing_ok=True)
     for fname, data in files.items():
