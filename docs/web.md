@@ -64,6 +64,7 @@
 | `/app/forecast/` | 1 | **数値予報の天気図をアプリで描く使い方**（描ける図・旧サイトの GFS の図との対応・入れ方・取得元の選び方・画面の操作）。画面の例は解析（T+0）だけを写す（`wwwroot/Images/App/`） | generate（`build_app`） | 毎時 |
 | `/gfs-guide/` | 1 | **GFS の天気図を探す人の案内**（GFS とは・掲載終了・予報図を見られる外部サイト（NOAA MAG・Windy・NCEP の資料）・アプリは ECMWF で GFS は描かないこと）。旧サイトの `/Gfs/…` の行き先。予報図は載せない。`/gfs/` に置かないのは転送の `/gfs/*` が自分にも当たるから | generate（`build_gfs_guide`） | 毎時 |
 | `/data/daily/` | 1 ＋ 配布ファイル | **日別の観測データ**（気温・降水・日照、1880 年〜、廃止地点を含む。年ごと・地点ごとの NetCDF・Parquet・CSV） | generate（書き出しは export_dist → export_tables） | ストアの更新時 |
+| `/data/download/` | 1 | **観測データのダウンロード**。地点・期間・項目を選んで CSV を保存する。気象庁の「過去の気象データ・ダウンロード」の代わり。すべてブラウザの中（`assets/js/data-download.js`）で、読むのは `/data/daily/stations/{code}.csv.gz` だけ。選んだ内容は URL に入る。環境変数 `WEATHER_HOURLY_BASE` に時別の値の置き場（`index.json` と `{code}/{年}.csv.gz`）を入れると「1時間ごと」が出る。地点の CSV が無いサーバーでは作らない | generate（`build_data_download`） | 毎時 |
 | `/data/amedas/` | 1 ＋ 配布ファイル | **アメダス 10 分値アーカイブ**（半月ごとの NetCDF・索引・地点一覧） | generate | 10 分 |
 
 ### 過去の記録のページ（枠 ＋ 月ごとのデータ）

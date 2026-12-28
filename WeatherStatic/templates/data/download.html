@@ -1,0 +1,184 @@
+{#
+  日別の観測データを、地点・期間・項目を選んで CSV で保存するページ（/data/download/）。
+  気象庁の「過去の気象データ・ダウンロード」でする事を、静的なファイルだけで出来るようにする。
+
+  計算はすべてブラウザの中（assets/js/data-download.js）。読むのは
+  /data/daily/stations.json と /data/daily/stations/{code}.csv.gz だけで、サーバーの処理は無い。
+  選んだ内容は URL に入るので、そのまま人にも AI にも渡せる。
+  コンテキスト: dl_js_v（スクリプトの版）/ hourly_base（時別の値の置き場。空なら「1時間ごと」を出さない）
+#}
+{% extends "_layout.html" %}
+{% set description = "気象庁の観測データ（気温・降水量・日照）を、地点と期間を選んで CSV で保存。どの年にデータがあるかを見ながら選べます。登録は要りません。" %}
+{% block head_extra %}
+<style>
+    .dl { margin: 0 10px 28px; --t: #c2410c; --p: #1d6fb8; --s: #a16207; }
+    :root[data-theme="dark"] .dl { --t: #fb923c; --p: #60a5fa; --s: #facc15; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dl { --t: #fb923c; --p: #60a5fa; --s: #facc15; } }
+    .dl h2 { font-size: 24px; margin: 8px 0 4px; }
+    .dl .lead { font-size: 14.5px; color: var(--muted); margin: 0 0 18px; max-width: 46em; }
+    .dl [hidden] { display: none !important; }
+    .dl button, .dl input, .dl select { font: inherit; }
+    .dl :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .dl-pick { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 18px; }
+    .dl-row { display: grid; grid-template-columns: 4.5em 1fr; gap: 4px 14px; padding: 14px 0; align-items: start; }
+    .dl-row + .dl-row { border-top: 1px solid var(--border); }
+    .dl-row > .k { font-weight: 700; font-size: 14px; padding-top: 7px; }
+    .dl-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .dl-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--accent); color: #fff;
+        border-radius: 8px; padding: 3px 4px 3px 12px; font-weight: 700; font-size: 14.5px; }
+    .dl-chip small { font-weight: 400; opacity: .85; }
+    .dl-chip button { border: 0; background: none; color: inherit; width: 30px; height: 30px; cursor: pointer; border-radius: 6px; font-size: 17px; line-height: 1; }
+    .dl-chip button:hover { background: rgba(0,0,0,.18); }
+    .dl-find { position: relative; flex: 1 1 15em; max-width: 24em; }
+    .dl-find input, .dl-date { width: 100%; padding: 7px 11px; border: 1px solid var(--muted); border-radius: 8px;
+        background: var(--card); color: var(--text); font-size: 16px; }
+    .dl-date { width: auto; }
+    .dl-hits { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+        background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 28px rgba(15,35,60,.22);
+        max-height: 20em; overflow-y: auto; }
+    .dl-hits li { padding: 7px 10px; border-radius: 7px; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; }
+    .dl-hits li[aria-selected="true"] { background: var(--accent-light); color: var(--accent-dark); }
+    .dl-hits small { color: var(--muted); white-space: nowrap; }
+    .dl-soft { border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13.5px; }
+    .dl-soft:hover { border-color: var(--accent); }
+
+    /* 帯: どの年にデータがあるかを見ながら、同じ場所で期間を選ぶ */
+    .dl-tl { position: relative; margin-top: 12px; user-select: none; touch-action: pan-y; }
+    .dl-tl canvas { display: block; width: 100%; cursor: crosshair; }
+    .dl-win { position: absolute; top: 0; bottom: 20px; border: 2px solid var(--accent); border-radius: 5px;
+        background: color-mix(in srgb, var(--accent) 12%, transparent); pointer-events: none; }
+    .dl-win b { position: absolute; top: 50%; width: 26px; height: 44px; margin-top: -22px; cursor: ew-resize; pointer-events: auto; touch-action: none; }
+    .dl-win b::after { content: ""; position: absolute; left: 9px; top: 8px; width: 8px; height: 28px; border-radius: 4px; background: var(--accent); }
+    .dl-win b[data-h="from"] { left: -20px; } .dl-win b[data-h="to"] { right: -20px; }
+    .dl-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+    .dl-key i { display: inline-block; width: 18px; height: 7px; border-radius: 2px; margin-right: 5px; vertical-align: 1px; }
+
+    .dl-opt { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--border);
+        border-radius: 8px; cursor: pointer; font-size: 14px; background: var(--panel); margin: 0; font-weight: 400; }
+    .dl-opt:has(input:checked) { border-color: var(--accent); background: var(--accent-light); color: var(--accent-dark); }
+    .dl-opt:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .dl-opt input { margin: 0; accent-color: var(--accent); }
+    .dl-sub { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+
+    .dl-out { position: sticky; bottom: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+        margin: 16px 0; padding: 12px 18px; background: var(--card); border: 2px solid var(--accent); border-radius: var(--radius); }
+    .dl-out p { margin: 0; flex: 1 1 14em; font-size: 14px; line-height: 1.5; }
+    .dl-out p b { font-size: 17px; font-variant-numeric: tabular-nums; }
+    .dl-save { background: var(--accent); color: #fff; border: 0; border-radius: 9px; padding: 11px 24px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .dl-save:hover { background: #0d47a1; } .dl-save:disabled { opacity: .45; cursor: default; }
+    .dl-warn { border-left: 4px solid var(--s); background: var(--panel); padding: 8px 14px; font-size: 13.5px; border-radius: 0 8px 8px 0; margin: 10px 0; }
+
+    .dl-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-top: 22px; }
+    .dl-tabs button { border: 0; background: none; color: var(--muted); padding: 9px 14px; cursor: pointer; font-size: 14.5px; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+    .dl-tabs button[aria-selected="true"] { color: var(--accent-dark); font-weight: 700; border-color: var(--accent); }
+    .dl-panel { padding-top: 14px; }
+    .dl-chart canvas { display: block; width: 100%; }
+    .dl-table { overflow: auto; max-height: 30em; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+    .dl-table table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; margin: 0; }
+    .dl-table th { position: sticky; top: 0; background: var(--panel); color: var(--th-text); padding: 7px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
+    .dl-table td { padding: 4px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
+    .dl-table th.l, .dl-table td.l { text-align: left; }
+    .dl-code { position: relative; }
+    .dl-code pre { margin: 0 0 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: 12.5px; line-height: 1.65; overflow-x: auto; white-space: pre; }
+    .dl-code pre.wrap { white-space: pre-wrap; }
+    .dl-code h3 { font-size: 15px; margin: 4px 0 6px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .dl-note { font-size: 13.5px; line-height: 1.85; max-width: 52em; }
+    @media (max-width: 600px) {
+        .dl-row { grid-template-columns: 1fr; gap: 2px; } .dl-row > .k { padding-top: 0; }
+        .dl-pick { padding: 4px 14px; } .dl-out { padding: 10px 14px; } .dl-save { flex: 1 1 100%; }
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="dl" id="dl" data-hourly="{{ hourly_base }}">
+    <h2>観測データのダウンロード</h2>
+    <p class="lead">気象庁の観測データを、地点と期間を選んで CSV で保存します。登録は要りません。</p>
+    <noscript><p class="dl-warn">このページの操作には JavaScript が要ります。ファイルは <a href="/data/daily/">日別の観測データ</a> から直接取れます。</p></noscript>
+
+    <section class="dl-pick" aria-label="選ぶ">
+        <div class="dl-row">
+            <div class="k" id="dl-k1">地点</div>
+            <div class="dl-line">
+                <span id="dl-chips" class="dl-line"></span>
+                <div class="dl-find">
+                    <input id="dl-q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="dl-hits"
+                           aria-labelledby="dl-k1" placeholder="地点名・よみ・府県・番号で探す">
+                    <ul id="dl-hits" class="dl-hits" role="listbox" hidden></ul>
+                </div>
+            </div>
+        </div>
+        <div class="dl-row">
+            <div class="k">期間</div>
+            <div>
+                <div class="dl-line">
+                    <input type="date" id="dl-from" class="dl-date" aria-label="はじめの日"> <span>〜</span>
+                    <input type="date" id="dl-to" class="dl-date" aria-label="終わりの日">
+                    <button type="button" class="dl-soft" data-span="1y">この1年</button>
+                    <button type="button" class="dl-soft" data-span="10y">この10年</button>
+                    <button type="button" class="dl-soft" data-span="all">全期間</button>
+                </div>
+                <div class="dl-tl" id="dl-tl">
+                    <canvas id="dl-tlc" height="60" aria-hidden="true"></canvas>
+                    <div class="dl-win" id="dl-win" hidden>
+                        <b data-h="from" role="slider" tabindex="0" aria-label="はじめの年"></b>
+                        <b data-h="to" role="slider" tabindex="0" aria-label="終わりの年"></b>
+                    </div>
+                </div>
+                <p class="dl-key"><span><i style="background:var(--t)"></i>気温</span><span><i style="background:var(--p)"></i>降水量</span>
+                    <span><i style="background:var(--s)"></i>日照</span><span>色のある年にデータがあります。帯の上をなぞると期間を選べます。</span></p>
+            </div>
+        </div>
+        <div class="dl-row">
+            <div class="k">項目</div>
+            <div>
+                <div class="dl-line" id="dl-el"></div>
+            </div>
+        </div>
+        <div class="dl-row">
+            <div class="k">形</div>
+            <div>
+                <div class="dl-line">
+                    <label class="dl-opt" id="dl-hour" hidden><input type="radio" name="dl-unit" value="hour">1時間ごと</label>
+                    <label class="dl-opt"><input type="radio" name="dl-unit" value="day">1日ごと</label>
+                    <label class="dl-opt"><input type="radio" name="dl-unit" value="month">1か月ごと</label>
+                    <label class="dl-opt" id="dl-wide-l"><input type="checkbox" id="dl-wide">地点を横に並べる</label>
+                    <label class="dl-opt"><input type="checkbox" id="dl-ja">見出しを日本語に（表計算ソフト向け）</label>
+                </div>
+                <p class="dl-sub"><label style="font-weight:400;margin:0"><input type="checkbox" id="dl-strict"> 観測の足りない値（気象庁の品質情報が4以下）は空欄にする</label></p>
+            </div>
+        </div>
+    </section>
+
+    <div id="dl-warn" aria-live="polite"></div>
+
+    <section class="dl-out" aria-label="保存">
+        <p id="dl-sum" aria-live="polite">読み込んでいます…</p>
+        <button type="button" class="dl-save" id="dl-save" disabled>CSV を保存</button>
+    </section>
+
+    <div class="dl-tabs" role="tablist">
+        <button type="button" role="tab" id="dl-t1" aria-controls="dl-p1" aria-selected="true">中身を見る</button>
+        <button type="button" role="tab" id="dl-t2" aria-controls="dl-p2" aria-selected="false" tabindex="-1">コードで読む</button>
+        <button type="button" role="tab" id="dl-t3" aria-controls="dl-p3" aria-selected="false" tabindex="-1">AI に頼む</button>
+    </div>
+    <section class="dl-panel" id="dl-p1" role="tabpanel" aria-labelledby="dl-t1">
+        <div class="dl-chart"><canvas id="dl-chart" height="220" role="img" aria-label="選んだ期間のグラフ"></canvas></div>
+        <p class="dl-key" id="dl-stat"></p>
+        <div class="dl-table" id="dl-table" tabindex="0" aria-label="データの先頭"></div>
+    </section>
+    <section class="dl-panel dl-code" id="dl-p2" role="tabpanel" aria-labelledby="dl-t2" hidden></section>
+    <section class="dl-panel dl-code" id="dl-p3" role="tabpanel" aria-labelledby="dl-t3" hidden></section>
+
+    <h3 style="margin-top:28px">使うときに</h3>
+    <div class="dl-note">
+        <p>出典は<a href="https://www.jma.go.jp/">気象庁ホームページ</a>です。当サイトが形式を変えて集めたもので、気象庁が作成したものではありません。
+            記事や資料に使うときは「出典: 気象庁ホームページ（当サイトが加工したデータを使用）」のように書いてください。商用にも使えます（公共データ利用規約 第1.0版）。</p>
+        <p>観測所の移転や測器の交換で、同じ地点でも前後の値がそのまま比べられないことがあります。空欄は「観測していない」か「値が足りない」で、0 ではありません。
+            確定値への置き換えで、あとから値が変わることがあります。</p>
+        <p>全地点の1年分や、NetCDF・Parquet は <a href="/data/daily/">日別の観測データ</a> にあります。10分ごとの値は <a href="/data/amedas/">アメダス 10 分値アーカイブ</a> にあります。</p>
+    </div>
+</div>
+{% endblock %}
+{% block add_script %}<script src="/js/data-download.js?v={{ dl_js_v }}" defer></script>{% endblock %}

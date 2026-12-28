@@ -1971,6 +1971,7 @@ def build_data_daily(env: Environment) -> None:
                     for k, v in sorted(groups.items())]
     import export_tables            # 列の定義（頁の表とファイルで同じものを使う）
     write(f"{DAILY_URL}/index.html", env.get_template("data/daily.html").render(
+        has_download=any((DAILY_DIST / "stations").glob("*.csv.gz")),
         columns=export_tables.COLUMNS, station_columns=export_tables.STATION_COLUMN_DOCS,
         stations_csv="stations.csv" in tables,
         page_title="日別の観測データ（NetCDF・Parquet・CSV）", nav_active="about",
@@ -1979,6 +1980,23 @@ def build_data_daily(env: Environment) -> None:
         n_abolished=sum(1 for s_ in st if not s_.get("active")),
         total=fmt(sum(y["bytes"] for y in man["years"]))))
     print(f"  [data] {DAILY_URL}/: 年 {len(years)} 本・地点 {len(st)} 本（今回写したもの {n_copied}）")
+
+
+def build_data_download(env: Environment) -> None:
+    """日別の観測データを、地点・期間・項目を選んで CSV で保存するページ（/data/download/）。
+
+    気象庁の「過去の気象データ・ダウンロード」の代わり。選ぶ・見る・保存するはすべて
+    ブラウザの中（assets/js/data-download.js）で、読むのは /data/daily/ の配布ファイルだけ。
+    地点ごとの CSV（export_tables.py）がまだ無いサーバーでは、動かないページを出さない。"""
+    if not any((DAILY_DIST / "stations").glob("*.csv.gz")):
+        print("  [data] data/download/: 地点ごとの CSV がまだ無いので作りません")
+        return
+    js = BASE / "assets" / "js" / "data-download.js"
+    write("data/download/index.html", env.get_template("data/download.html").render(
+        page_title="観測データのダウンロード（気温・降水量・日照、1880年〜）", nav_active="data",
+        build_year=datetime.now().year,
+        dl_js_v=hashlib.sha256(js.read_bytes()).hexdigest()[:10],
+        hourly_base=_os.environ.get("WEATHER_HOURLY_BASE", "")))
 
 
 def prune_station_pages(targets: list, stations: dict) -> None:
@@ -2170,7 +2188,7 @@ def build_seo(env: Environment, stations: dict) -> None:
             "/Summer/Ranking/", "/Winter/LowestList/", "/Climate/",
             "/Stations/", "/Monthly/", "/Monthly/Latest/",
             "/Precipitation/", "/App/", "/App/Develop/", "/App/Forecast/", "/Gfs-Guide/", "/About/", "/privacy/",
-            f"/{AMEDAS_URL}/", f"/{DAILY_URL}/"]
+            f"/{AMEDAS_URL}/", f"/{DAILY_URL}/", "/data/download/"]
     urls += [f"/Monthly/Heinenti{m:02d}{l}/" for m in range(1, 13) for l in ("", "l")]
     targets = climate_targets(stations)
     urls += [f"/Climate/Chart/{s}/" for _, _, _, s in targets]
@@ -2322,6 +2340,7 @@ def main() -> None:
         build_kaiseki(env)
         build_data_amedas(env)
         build_data_daily(env)
+        build_data_download(env)
         build_seo(env, stations)
         build_history(env, meta, stations, hist)
         build_home(env, today, meta, fc, stations, hist)

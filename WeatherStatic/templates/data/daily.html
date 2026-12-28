@@ -52,6 +52,10 @@
         <li><strong>NetCDF</strong>（年ごと・地点ごと）… 気象や研究の道具で使う</li>
     </ul>
 
+    {% if has_download %}
+    <p><strong><a href="/data/download/">地点と期間を選んで CSV を保存する</a></strong>なら、ファイルを開かずに必要な分だけ取り出せます。</p>
+    {% endif %}
+
     <div class="ab-note">
         <p style="margin:0">
             出典: <a href="https://www.jma.go.jp/">気象庁ホームページ</a>（過去の気象データ・
