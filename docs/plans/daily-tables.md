@@ -58,7 +58,7 @@
 Pages は 1 配置 20,000 ファイル、1 ファイル 25 MiB。増えるのは約 1,500 ファイル。
 `build_site.py` の点検で止まらないことを、実データの数を見積もって確かめる。
 
-## 試験 `tests/test_export_tables.py`
+## 試験 `tests/site/test_export_tables.py`
 
 - 作り物の NetCDF から作り、値・欠測・列の順・型が合う。Parquet と CSV の値が同じ。
 - 2 回流してバイト列が同じ。元が変わったものだけ作り直す。

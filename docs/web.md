@@ -134,7 +134,7 @@ schema.org の JSON-LD を作る。`/data/daily/` の例と `amedas-latest.json`
   ヘッダをカンマでつなぐ**ので、1 つのファイルに同じヘッダが 2 回付かないように書く（`generate.py` の `HEADERS`）
 - 列や URL を変えるときは、`datasets.py` の `SCHEMA_VERSION` と `CHANGES` を足す
 - 利用の数は、ファイルのリンクと保存ボタンの押下（`data-ev`、kaiseki の出来事 `data`）だけ。ファイルの取得は数えない
-- テストは `tests/test_data_portal.py`
+- テストは `tests/site/test_data_portal.py`
 
 ## データの配布（/data/amedas/）
 

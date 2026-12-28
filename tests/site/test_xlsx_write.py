@@ -12,7 +12,7 @@ import pytest
 
 openpyxl = pytest.importorskip("openpyxl")
 NODE = shutil.which("node")
-JS = Path(__file__).resolve().parents[1] / "WeatherStatic" / "assets" / "js" / "xlsx-write.js"
+JS = Path(__file__).resolve().parents[2] / "WeatherStatic" / "assets" / "js" / "xlsx-write.js"
 
 
 @pytest.mark.skipif(not NODE, reason="node が無い")

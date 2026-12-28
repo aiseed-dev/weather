@@ -12,6 +12,7 @@ on:
     paths:
       - "src/**"
       - "tests/**"
+      - "!tests/site/**"
       - "desktop/**"
       - "pyproject.toml"
       - ".github/workflows/windows-app.yml"
@@ -51,7 +52,7 @@ jobs:
           python -m pip install -e .
 
       - name: 試験
-        run: python -m pytest -q tests
+        run: python -m pytest -q tests --ignore=tests/site
 
       - name: 組み立て
         working-directory: desktop

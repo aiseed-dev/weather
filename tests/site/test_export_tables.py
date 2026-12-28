@@ -16,7 +16,7 @@ import numpy as np
 import polars as pl
 import pytest
 
-SITE = Path(__file__).resolve().parents[1] / "WeatherStatic"
+SITE = Path(__file__).resolve().parents[2] / "WeatherStatic"
 sys.path.insert(0, str(SITE))
 
 import export_tables as et  # noqa: E402
