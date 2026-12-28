@@ -119,83 +119,54 @@ def resolved_data_dir(settings: UserSettings) -> Path:
 
 
 _TEMPLATE = """\
-# AIseed Weather configuration
+# AIseed Weather の設定ファイル
 #
-# Edit this file to choose data sources, then restart the app.
-# Default location on Linux: ~/.config/aiseed-weather/config.toml
-# ($XDG_CONFIG_HOME is honored.)
+# 取得元を書き換えて保存し、アプリを開き直してください。
+# 場所: Linux は ~/.config/aiseed-weather/config.toml
+#       Windows は %LOCALAPPDATA%\\aiseed-weather\\aiseed-weather\\config.toml
 #
-# The app is a neutral viewer: it never picks sources for you. Leaving a
-# field as "none" disables features that depend on it. JMA radar and
-# AMeDAS work regardless of these settings.
+# 取得元は、アプリが勝手に選びません。"none" のままの取得元を使う機能は動きません。
+# 気象庁のレーダー（ナウキャスト）とアメダスは、この設定に関係なく使えます。
 
-# ---- Forecast (future grids, ECMWF Open Data) ----
-# Options:
-#   "none"          : operate in historical / nowcast-only mode
-#   "ecmwf_gcp"     : ECMWF Open Data via Google Cloud  ← recommended
-#                     (storage.googleapis.com edge-caches the bulk
-#                     oper-fc.grib2 in Asia-Pacific; ~1-2 s/step
-#                     from Japan, the only mirror that's actually
-#                     usable from JP since we switched to per-step
-#                     bulk downloads)
-#   "ecmwf_aws"     : ECMWF Open Data via AWS S3 (eu-central-1)
-#                     — slow from JP: ~24 s/step at the 150 MB
-#                     bulk size, because the bucket is Frankfurt-
-#                     only with no Asia edge.
-#   "ecmwf_azure"   : ECMWF Open Data via Azure (West Europe);
-#                     similar latency profile to AWS from JP.
-#   "ecmwf_direct"  : ECMWF direct (data.ecmwf.int); 500-connection
-#                     limit, often 403s anonymous traffic. Last
-#                     resort only.
-#   "mirror"        : community redistribution packs (int16 NetCDF on
-#                     Cloudflare R2). The core chart set is ~42 MB/step
-#                     instead of the 150 MB bulk GRIB, and the load
-#                     lands on the mirror, not on ECMWF. Requires
-#                     mirror_url below. Serves the core chart layers
-#                     (msl / t2m / wind10m / tp / tcc, and gh,t,u,v,r,w
-#                     at 250/300/500/700/850 hPa); other layers need a
-#                     direct ECMWF source for now.
+# ---- 数値予報（ECMWF Open Data の地図）----
+#   "none"         : 使わない
+#   "ecmwf_gcp"    : Google Cloud。日本からは 1 時刻（約 150 MB）1〜2 秒
+#   "ecmwf_aws"    : AWS（ドイツ）。日本からは 1 時刻 約 24 秒
+#   "ecmwf_azure"  : Azure（西ヨーロッパ）。日本からの速さは AWS と同じくらい
+#   "ecmwf_direct" : ECMWF（data.ecmwf.int）。同時接続は 500 まで。断られることがある
+#   "mirror"       : 再配布パック（NetCDF）。主な図の分で 1 時刻 約 42 MB。下の mirror_url が必要。
+#                    主な要素だけ（地上の気圧・気温・風・降水・雲と、上空 250〜850 hPa）
 forecast_source = "none"
 
-# Required when forecast_source = "mirror": base URL of the pack tree
-# (the directory that contains latest.json).
+# forecast_source = "mirror" のときの配信先（latest.json があるフォルダーの URL）
 # mirror_url = "https://<your-mirror-host>/forecast"
 
-# ---- Historical (past grids, ERA5) ----
-# Options:
-#   "none"
-#   "era5_aws"      : anonymous, ~5-day lag from real-time
-#   "era5_cds"      : Copernicus CDS API (requires free account; not yet wired up)
+# ---- 過去の格子データ（ERA5）----
+#   "none"     : 使わない
+#   "era5_aws" : 登録なし。約 5 日遅れ
+#   "era5_cds" : Copernicus CDS（無料の登録が必要）。まだ使えません
 historical_source = "none"
 
-# ---- Point forecast (supporting view) ----
-# Options:
-#   "none"
-#   "open_meteo"    : public API, free for personal use, CC-BY-4.0
+# ---- 地点予報 ----
+#   "none"       : 使わない
+#   "open_meteo" : Open-Meteo の公開 API。個人の利用は無料。CC-BY-4.0
 point_source = "none"
 
-# ---- Climatology reference period ----
-# WMO standard normal is 1991-2020. Change only if you know why.
+# ---- 平年値の期間 ----
+# 世界気象機関の平年値は 1991〜2020 年です。
 reference_period_start = 1991
 reference_period_end = 2020
 
-# ---- Attribution acceptance ----
-# Exported figures always embed CC-BY-4.0 attribution. Set this to true to
-# confirm you understand and will not remove attribution when sharing.
-# Export buttons stay disabled until this is true.
+# ---- 出典の表示 ----
+# 今はどこでも使っていません。図の書き出しの機能ができたときに使います。
 accept_attribution = false
 
-# ---- Data storage ----
-# Cached downloads (ECMWF GRIB2, JMA tiles/snapshots, Open-Meteo JSON) live
-# under this directory, organized by source:
-#   <data_dir>/ecmwf/{YYYYMMDD}/{HH}z/{param}_{step}h.grib2
-#   <data_dir>/jma/radar/...
-#   <data_dir>/jma/amedas/...
-#   <data_dir>/openmeteo/...
-# Leave commented out to use ~/.cache/aiseed-weather ($XDG_CACHE_HOME honored).
-# Set it explicitly if you want data on a different disk (e.g. an external
-# SSD). Tilde and $HOME are expanded.
-# data_dir = "/mnt/wxdata/aiseed-weather"
+# ---- データの保存先 ----
+# 取得したデータを置くフォルダー。数値予報は 1 時刻で約 150 MB になります。
+# 書かなければ、Linux は ~/.cache/aiseed-weather、
+# Windows は %LOCALAPPDATA%\\aiseed-weather\\aiseed-weather\\Cache です。
+# Windows のパスは ' で囲みます。
+# data_dir = 'D:\\aiseed-weather'
 
 # ---- 利用の記録 ----
 # 起動した日に 1 回だけ、アプリの版と OS（Windows など）を作者の解析（analytics.aiseed.dev）へ送ります。

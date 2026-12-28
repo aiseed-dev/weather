@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (c) 2026 Yasuhiro / AIseed
 
+import re
 import tomllib
 
 import pytest
@@ -121,3 +122,20 @@ def test_load_or_init_ignores_unknown_keys(fake_config):
     result = user_settings.load_or_init()
     assert result.status == "ok"
     assert result.settings.forecast_source == ForecastSource.ECMWF_AWS
+
+
+def test_template_loads_with_every_source_none_and_lists_every_value():
+    text = user_settings.template()
+    raw = tomllib.loads(text)
+    settings = user_settings._from_mapping(raw)
+    assert settings == UserSettings()
+    for key, enum_cls in (
+        ("forecast_source", ForecastSource),
+        ("historical_source", HistoricalSource),
+        ("point_source", PointForecastSource),
+    ):
+        assert raw[key] == "none"
+        # The values listed in the comment block right above the key.
+        block = text.split(f'\n{key} = "none"')[0].rsplit("# ----", 1)[1]
+        listed = re.findall(r'^#\s+"(\w+)"\s+:', block, re.MULTILINE)
+        assert sorted(listed) == sorted(m.value for m in enum_cls)

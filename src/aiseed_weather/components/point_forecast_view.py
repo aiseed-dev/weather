@@ -46,6 +46,7 @@ from aiseed_weather.models.point_location import (
     load_locations,
     save_locations,
 )
+from aiseed_weather.models.places import Place, search_places
 from aiseed_weather.models.user_settings import (
     PointForecastSource,
     UserSettings,
@@ -1143,6 +1144,7 @@ def _PointForecasts(settings: UserSettings):
     # latest values from the closure capture, not from a stale
     # control reference.
     show_dialog, set_show_dialog = ft.use_state(False)
+    place_query, set_place_query = ft.use_state("")
     new_name, set_new_name = ft.use_state("")
     new_lat, set_new_lat = ft.use_state("")
     new_lon, set_new_lon = ft.use_state("")
@@ -1177,6 +1179,7 @@ def _PointForecasts(settings: UserSettings):
     settings_err, set_settings_err = ft.use_state("")
 
     def _reset_dialog() -> None:
+        set_place_query("")
         set_new_name("")
         set_new_lat("")
         set_new_lon("")
@@ -1596,14 +1599,55 @@ def _PointForecasts(settings: UserSettings):
         _reset_dialog()
         ft.context.page.run_task(add_location_flow, loc)
 
+    def _pick_place(place: Place):
+        set_new_name(place.name)
+        set_new_lat(str(place.latitude))
+        set_new_lon(str(place.longitude))
+        set_new_tz(place.timezone)
+        set_new_err("")
+
+    found = search_places(place_query) if show_dialog else []
+    if found:
+        # Places share names, so each row carries its coordinates.
+        place_results: ft.Control = ft.ListView(
+            height=168,
+            controls=[
+                ft.ListTile(
+                    title=ft.Text(place.name, size=13),
+                    subtitle=ft.Text(
+                        f"{place.note}　緯度 {place.latitude} / "
+                        f"経度 {place.longitude}",
+                        size=11,
+                    ),
+                    dense=True,
+                    on_click=lambda _, p=place: _pick_place(p),
+                )
+                for place in found
+            ],
+        )
+    elif place_query.strip():
+        place_results = ft.Text(
+            "見つかりません。下の欄に緯度経度を入力してください。",
+            size=12, color=ft.Colors.GREY,
+        )
+    else:
+        place_results = ft.Container(height=0)
+
     add_dialog = ft.AlertDialog(
         modal=True,
         title=ft.Text("地点を追加"),
-        content=ft.Column(tight=True, controls=[
+        content=ft.Column(tight=True, width=420, scroll=ft.ScrollMode.AUTO, controls=[
+            ft.TextField(
+                label="地名で探す",
+                value=place_query,
+                autofocus=True,
+                prefix_icon=ft.Icons.SEARCH,
+                on_change=lambda e: set_place_query(e.control.value),
+            ),
+            place_results,
             ft.TextField(
                 label="場所の名前",
                 value=new_name,
-                autofocus=True,
                 on_change=lambda e: set_new_name(e.control.value),
             ),
             ft.TextField(
@@ -1777,32 +1821,36 @@ def _PointForecasts(settings: UserSettings):
 
     # ── render branches ─────────────────────────────────────────
 
-    header = ft.Row(
-        controls=[
-            ft.Text("地点予報", size=18,
-                    weight=ft.FontWeight.BOLD),
-            ft.Container(expand=True),
-            ft.FilledButton(
-                "＋ 場所を追加",
-                on_click=lambda _: set_show_dialog(True),
-            ),
-        ],
+    title = ft.Text("地点予報", size=18, weight=ft.FontWeight.BOLD)
+    add_button = ft.FilledButton(
+        "＋ 場所を追加",
+        on_click=lambda _: set_show_dialog(True),
     )
 
     if not locations:
-        return ft.Column(controls=[
-            header,
-            ft.Text(
-                "まだ場所が登録されていません。右上の「場所を追加」から、"
-                "緯度経度を入力して始めてください。",
-                color=ft.Colors.GREY,
+        return ft.Container(
+            expand=True,
+            padding=16,
+            alignment=ft.Alignment.CENTER,
+            content=ft.Column(
+                tight=True, spacing=12,
+                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                controls=[
+                    title,
+                    ft.Text("まだ場所が登録されていません。", color=ft.Colors.GREY),
+                    ft.Text("地名で選ぶか、緯度経度を入力します。", color=ft.Colors.GREY),
+                    add_button,
+                    ft.Text(
+                        "Open-Meteo の HRES 9km 予報と過去 30 年の ERA5 を組み合わせて、"
+                        "予報値・平年値・予報の不確実性を 1 つの画面に重ねます。",
+                        color=ft.Colors.GREY, size=12,
+                        text_align=ft.TextAlign.CENTER,
+                    ),
+                ],
             ),
-            ft.Text(
-                "Open-Meteo の HRES 9km 予報と過去 30 年の ERA5 を組み合わせて、"
-                "予報値・平年値・予報の不確実性を 1 つの画面に重ねます。",
-                color=ft.Colors.GREY, size=12,
-            ),
-        ])
+        )
+
+    header = ft.Row(controls=[title, ft.Container(expand=True), add_button])
 
     # ``ft.Dropdown`` in Flet 0.85 fires ``on_select`` (not ``on_change`` —
     # that's the NavigationBar / TextField shape). The callback receives
@@ -2158,8 +2206,12 @@ def _PointForecasts(settings: UserSettings):
         size=10, color=ft.Colors.GREY,
     ))
 
-    return ft.Column(
-        controls=rows,
-        scroll=ft.ScrollMode.AUTO,
+    return ft.Container(
         expand=True,
+        padding=16,
+        content=ft.Column(
+            controls=rows,
+            scroll=ft.ScrollMode.AUTO,
+            expand=True,
+        ),
     )
