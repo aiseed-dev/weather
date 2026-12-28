@@ -3,7 +3,7 @@
 
 """WeatherStatic/export_excel.py: 配る Excel を読み直して、値・文字・色が元と合うこと。
 
-XlsxWriter と openpyxl が無い環境では飛ばす。"""
+officework（0.23.0 以上）か openpyxl が無い環境では飛ばす。"""
 
 import json
 import sys
@@ -14,13 +14,15 @@ import netCDF4
 import numpy as np
 import pytest
 
-pytest.importorskip("xlsxwriter")
-openpyxl = pytest.importorskip("openpyxl")
+openpyxl = pytest.importorskip("openpyxl")        # 書いた物は officework ではない物で読み直す
 
 SITE = Path(__file__).resolve().parents[1] / "WeatherStatic"
 sys.path.insert(0, str(SITE))
 
 import export_excel as ex  # noqa: E402
+
+if not ex.available():
+    pytest.skip("officework 0.23.0 以上と polars が要る", allow_module_level=True)
 
 FILL = -32768
 ELS = ("tmax", "tmin", "tavg", "precip", "sun")
@@ -89,7 +91,7 @@ def test_books_hold_the_values_of_the_sources(tmp_path):
     wb = openpyxl.load_workbook(daily / "months/1880-01.xlsx")
     assert wb.sheetnames == ["説明", "最高気温", "降水量"]          # 値の無いシートは作らない
     ws = wb["最高気温"]
-    assert cells(ws) == [["地点番号", "府県・地方", "地点", "31日"],
+    assert ws.tables and cells(ws) == [["地点番号", "府県・地方", "地点", "31日"],
                          [47662, "東京都", "東京", 39.1], [91, "東京都", "=歌登", -0.5]]
     assert ws["C3"].data_type == "s" and ws["D2"].data_type == "n"  # 名前は式にしない
     assert ws.freeze_panes == "D2"
@@ -100,6 +102,7 @@ def test_books_hold_the_values_of_the_sources(tmp_path):
     # 地点の本は前の月の終わりまで（データは 2 月 1 日まで → 1 月 31 日まで）
     wb = openpyxl.load_workbook(daily / "stations/47662.xlsx")
     assert cells(wb["日別"]) == [["年", "月", "日", "最高気温(℃)", "降水量(mm)"], [1880, 1, 31, 39.1, 0]]
+    assert wb.sheetnames == ["説明", "日別"] and wb["日別"].freeze_panes == "D2"
     about = "\n".join(str(r[0]) for r in cells(wb["説明"]))
     for word in ("1880-01-31 から 1880-01-31 まで", "0 ではありません", "4 以下", "気象庁", "加工"):
         assert word in about

@@ -2153,7 +2153,7 @@ def build_data_stations(targets: list) -> None:
 
 
 def build_data_excel() -> None:
-    """人が開くための Excel（export_excel.py）。XlsxWriter が無いサーバーでは何もしない。
+    """人が開くための Excel（export_excel.py）。officework が無いサーバーでは何もしない。
 
     日別値・観測所の一覧の書き出しの後に呼ぶ。どう失敗しても公開は止めない。"""
     try:

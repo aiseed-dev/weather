@@ -9,9 +9,13 @@
 どの本も最初のシートは「説明」。CSV をやめたのは、文字コードをファイルに書けず、Excel で
 地点名が化けるため。
 
+書き出しは officework（0.23.0 以上。aiseed office のエンジン）と polars。表は write_df でまとめて
+置き、書式（小数 1 桁・赤い文字）は**全部のシートを置いた後で**付ける。表を置く・書式を付けるを
+シートごとに交互にすると、2 枚目からの書式付けがセル数の 2 乗で遅くなる（0.23.0）。
+
 export_tables.py と同じ決まりで、generate.py が別のプロセスで呼ぶ。持ち時間（--budget 秒）は
 NetCDF とは別に持つ。元が変わった本だけ書き、同じ中身からは同じバイト列ができる（作成日時は
-固定の日付）。XlsxWriter が無いサーバーでは何も作らない。
+固定の日付）。officework か polars が無いサーバーでは何も作らない。
 
 使い方:
     python export_excel.py [--base .] [--budget 40]
@@ -21,11 +25,12 @@ from __future__ import annotations
 import argparse
 import datetime
 import hashlib
+import importlib.metadata
 import importlib.util
 import json
 import sys
 import time
-from contextlib import contextmanager
+import types
 from pathlib import Path
 
 import export_normals
@@ -35,11 +40,11 @@ BASE = Path(__file__).resolve().parent
 STATE_NAME = ".excel.json"          # dist/daily/ に置く（"." で始まる名前は公開されない）
 FORMAT = 1                          # 本の作りを変えたら上げる
 EPOCH = datetime.date(1870, 1, 1)   # NetCDF の time の起点（export_dist.py）
-CREATED = datetime.datetime(2000, 1, 1)     # 作成日時を固定して、同じ中身なら同じバイト列にする
+NEEDS = (0, 23)                     # officework の版（write_df は古い版に無い）
 ELEMENTS = (("tmax", "最高気温", "℃"), ("tmin", "最低気温", "℃"), ("tavg", "平均気温", "℃"),
             ("precip", "降水量", "mm"), ("sun", "日照時間", "時間"))
 NO_Q = {"sun"}                      # 品質の列が無い項目
-LOW_COLOR = "#C00000"
+LOW_COLOR = "C00000"           # "#" を付けると officework 0.23.0 は読めない XML を書く
 
 ABOUT_COMMON = (
     "空欄は「観測していない」か「値がない」です。0 ではありません。",
@@ -66,7 +71,13 @@ def log(msg: str) -> None:
 
 
 def available() -> bool:
-    return importlib.util.find_spec("xlsxwriter") is not None
+    if importlib.util.find_spec("polars") is None or importlib.util.find_spec("officework") is None:
+        return False
+    try:
+        version = importlib.metadata.version("officework")
+        return tuple(int(x) for x in version.split(".")[:2]) >= NEEDS
+    except (importlib.metadata.PackageNotFoundError, ValueError):
+        return False
 
 
 def paths(base: Path) -> dict[str, Path]:
@@ -113,40 +124,61 @@ def _key(*parts) -> str:
     return h.hexdigest()
 
 
-@contextmanager
-def book(path: Path, about: list[str]):
+def table(title: str, columns: dict, *, freeze: int, widths: list, one: tuple = (), low: list = ()) -> dict:
+    """1 枚のシート。columns は 見出し → (polars の型名, 値の並び)。freeze は左に固定する列の数、
+    one は小数 1 桁で見せる列の番号（0 始まり）、low は赤い文字にする（行, 列）（行は見出しを除く 0 始まり）。"""
+    return {"title": title, "columns": columns, "freeze": freeze, "widths": widths, "one": tuple(one),
+            "low": list(low)}
+
+
+def _letter(i: int) -> str:
+    s = ""
+    i += 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+def write_book(path: Path, about: list[str], tables: list[dict]) -> None:
     """本を 1 冊書く。最初のシートは「説明」。中身が同じなら置き換えない。"""
-    import xlsxwriter
+    import polars as pl
+    from officework import Workbook
+    from officework.styles import Font
 
     from export_dist import write_if_changed
 
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "説明"
+    ws.write_df(pl.DataFrame({"説明": about}))
+    ws.column_dimensions["A"].width = 100
+    sheets = []
+    for n, t in enumerate(tables, 1):
+        ws = wb.create_sheet(t["title"])
+        df = pl.DataFrame([pl.Series(head, values, dtype=getattr(pl, typ), strict=False)
+                           for head, (typ, values) in t["columns"].items()])
+        ws.write_df(df)
+        ws.freeze_panes = f"{_letter(t['freeze'])}2"
+        for i, width in enumerate(t["widths"]):
+            ws.column_dimensions[_letter(i)].width = width
+        # 表にすると、見出しで絞り込みと並べ替えができる
+        ws.add_table(types.SimpleNamespace(displayName=f"t{n}",
+                                           ref=f"A1:{_letter(df.width - 1)}{df.height + 1}"))
+        sheets.append((ws, t))
+    red = Font(color=LOW_COLOR)
+    for ws, t in sheets:            # 書式は、全部のシートを置いた後で（モジュールの先頭を参照）
+        columns = list(t["columns"].values())
+        for j in t["one"]:
+            for r, v in enumerate(columns[j][1], 2):
+                if v is not None:
+                    ws.cell(r, j + 1).number_format = "0.0"
+        for r, j in t["low"]:
+            ws.cell(r + 2, j + 1).font = red
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f".{path.name}.tmp")
-    wb = xlsxwriter.Workbook(str(tmp), {"constant_memory": True, "strings_to_numbers": False,
-                                        "strings_to_formulas": False, "strings_to_urls": False})
-    wb.set_properties({"created": CREATED})
-    ws = wb.add_worksheet("説明")
-    ws.set_column(0, 0, 100, wb.add_format({"text_wrap": True, "valign": "top"}))
-    for i, line in enumerate(about):
-        ws.write_string(i, 0, line)
-    yield wb
-    wb.close()
+    tmp = path.with_name(f".{path.name}.tmp.xlsx")          # 保存先の形は拡張子で決まる
+    wb.save(tmp)
     write_if_changed(tmp, path)
-
-
-def _formats(wb):
-    return (wb.add_format({"bold": True, "bottom": 1}), wb.add_format({"num_format": "0.0"}),
-            wb.add_format({"num_format": "0.0", "font_color": LOW_COLOR}))
-
-
-def _sheet(wb, title: str, head: list[str], head_format, frozen: int, widths: list[tuple[int, int, int]]):
-    """見出しの行と、左の frozen 列を固定したシート。"""
-    ws = wb.add_worksheet(title)
-    for a, b, w in widths:
-        ws.set_column(a, b, w)
-    ws.freeze_panes(1, frozen)
-    ws.write_row(0, 0, head, head_format)
-    return ws
 
 
 def _read(path: Path) -> dict:
@@ -203,22 +235,22 @@ def month_books(src: Path, out: Path, prefs: dict, done: dict) -> tuple[dict, in
                  "項目ごとに 1 シート。1 行が 1 地点、列が日です: "
                  + "、".join(f"{ja}（{u}）" for n, ja, u in ELEMENTS if have[n].any()),
                  ABOUT_QUALITY, *ABOUT_COMMON]
-        with book(path, about) as wb:
-            bold, one, low = _formats(wb)
-            for name, ja, unit in ELEMENTS:
-                rows = np.nonzero(have[name])[0]
-                if not len(rows):
-                    continue
-                ws = _sheet(wb, ja, ["地点番号", "府県・地方", "地点", *(f"{days[i].day}日" for i in sel)],
-                            bold, 3, [(0, 0, 9), (1, 1, 12), (2, 2, 14), (3, 2 + len(sel), 6)])
-                for r, st in enumerate(rows, 1):
-                    ws.write_number(r, 0, codes[st])
-                    ws.write_string(r, 1, prefs.get(codes[st], ""))
-                    ws.write_string(r, 2, names[st])
-                    for j, (v, bad) in enumerate(zip(*_values(d, name, st, sel)), 3):
-                        if v is not None:
-                            ws.write_number(r, j, v, low if bad else one)
-                ws.autofilter(0, 0, len(rows), 2 + len(sel))
+        tables = []
+        for name, ja, unit in ELEMENTS:
+            rows = np.nonzero(have[name])[0]
+            if not len(rows):
+                continue
+            values = [_values(d, name, st, sel) for st in rows]
+            columns = {"地点番号": ("Int32", [codes[st] for st in rows]),
+                       "府県・地方": ("String", [prefs.get(codes[st]) or None for st in rows]),
+                       "地点": ("String", [names[st] for st in rows])}
+            for j, i in enumerate(sel):
+                columns[f"{days[i].day}日"] = ("Float64", [v[j] for v, _ in values])
+            tables.append(table(ja, columns, freeze=3, widths=[11, 12, 14, *[6] * len(sel)],
+                                one=range(3, 3 + len(sel)),
+                                low=[(r, j + 3) for r, (v, bad) in enumerate(values)
+                                     for j, b in enumerate(bad) if b and v[j] is not None]))
+        write_book(path, about, tables)
         n_new += 1
     return keys, n_new
 
@@ -263,19 +295,14 @@ def station_book(src: Path, path: Path, cutoff: datetime.date, prev_key: str | N
              "1 行が 1 日。日付は年・月・日の列です。値の無い日の行はありません。",
              "観測所の移転や測器の交換で、前後の値をそのまま比べられないことがあります。",
              ABOUT_QUALITY, *ABOUT_COMMON]
-    with book(path, about) as wb:
-        bold, one, low = _formats(wb)
-        ws = _sheet(wb, "日別", ["年", "月", "日", *(c[0] for c in columns)], bold, 3,
-                    [(0, 0, 7), (1, 2, 4), (3, 2 + len(columns), 15)])
-        for r, i in enumerate(sel, 1):
-            day = days[i]
-            ws.write_number(r, 0, day.year)
-            ws.write_number(r, 1, day.month)
-            ws.write_number(r, 2, day.day)
-            for j, (_, values, bad) in enumerate(columns, 3):
-                if values[r - 1] is not None:
-                    ws.write_number(r, j, values[r - 1], low if bad[r - 1] else one)
-        ws.autofilter(0, 0, len(sel), 2 + len(columns))
+    sheet = {"年": ("Int32", [days[i].year for i in sel]), "月": ("Int32", [days[i].month for i in sel]),
+             "日": ("Int32", [days[i].day for i in sel])}
+    for label, values, _ in columns:
+        sheet[label] = ("Float64", values)
+    write_book(path, about, [table(
+        "日別", sheet, freeze=3, widths=[7, 5, 5, *[16] * len(columns)], one=range(3, 3 + len(columns)),
+        low=[(r, j + 3) for j, (_, values, bad) in enumerate(columns)
+             for r, b in enumerate(bad) if b and values[r] is not None])])
     return key, source_last
 
 
@@ -302,23 +329,19 @@ def normals_book(master: Path, path: Path) -> bool:
              "シート「年」: 気象庁が年として出した値。12 か月の合計とは少し違うことがあります。",
              "シート「日別」: 月日ごとの値。2 月 29 日は、元に値がある地点にだけあります。",
              "時刻別の平年（当サイトの推定）は入れていません。", *ABOUT_COMMON]
-    with book(path, about) as wb:
-        bold, one, _ = _formats(wb)
-        for title, keys, rows in (("月別", ["月"], monthly), ("年", [], annual), ("日別", ["月", "日"], daily)):
-            if not rows:
-                continue
-            lead = 2 + len(keys)
-            ws = _sheet(wb, title, ["地点番号", "地点", *keys, *labels], bold, lead,
-                        [(0, 0, 9), (1, 1, 14), (2, lead - 1, 4), (lead, lead + 4, 15)])
-            for r, row in enumerate(rows, 1):
-                ws.write_number(r, 0, row[0])
-                ws.write_string(r, 1, row[1])
-                for j in range(len(keys)):
-                    ws.write_number(r, 2 + j, row[2 + j])
-                for j, k in enumerate(order):
-                    if row[lead + k] is not None:
-                        ws.write_number(r, lead + j, row[lead + k], one)
-            ws.autofilter(0, 0, len(rows), lead + 4)
+    tables = []
+    for title, keys, rows in (("月別", ["月"], monthly), ("年", [], annual), ("日別", ["月", "日"], daily)):
+        if not rows:
+            continue
+        lead = 2 + len(keys)
+        columns = {"地点番号": ("Int32", [r[0] for r in rows]), "地点": ("String", [r[1] for r in rows])}
+        for j, k in enumerate(keys):
+            columns[k] = ("Int32", [r[2 + j] for r in rows])
+        for label, k in zip(labels, order):
+            columns[label] = ("Float64", [r[lead + k] for r in rows])
+        tables.append(table(title, columns, freeze=lead, widths=[11, 14, *[5] * len(keys), *[16] * 5],
+                            one=range(lead, lead + 5)))
+    write_book(path, about, tables)
     return True
 
 
@@ -330,33 +353,25 @@ def stations_book(listed: list[dict], changes: list, path: Path) -> None:
     if changes:
         about.append("シート「番号の変更」: 移転などでアメダス番号が変わった記録。")
     about += [*ABOUT_COMMON]
-    with book(path, about) as wb:
-        bold, _, _ = _formats(wb)
+    def column(values: list):
+        """○ と空欄の列（真偽）、数の列、文字の列。"""
+        got = [v for v in values if v is not None and v != ""]
+        if got and all(isinstance(v, bool) for v in got):
+            return "String", ["○" if v else None for v in values]
+        if got and all(isinstance(v, (int, float)) for v in got):
+            kind = "Int64" if all(isinstance(v, int) for v in got) else "Float64"
+            return kind, [None if v == "" else v for v in values]
+        return "String", [None if v is None or v == "" else str(v) for v in values]
 
-        def put(ws, r, j, v):
-            if v is None or v is False or v == "":
-                return
-            if v is True:
-                ws.write_string(r, j, "○")
-            elif isinstance(v, (int, float)):
-                ws.write_number(r, j, v)
-            else:
-                ws.write_string(r, j, str(v))
-
-        ws = _sheet(wb, "観測所", [STATION_HEADERS.get(c, c) for c in columns], bold, 3,
-                    [(0, len(columns) - 1, 14)])
-        for r, s in enumerate(listed, 1):
-            for j, c in enumerate(columns):
-                put(ws, r, j, s.get(c))
-        ws.autofilter(0, 0, len(listed), len(columns) - 1)
-        if changes:
-            head = {"station_code": "地点番号", "amedas": "アメダス番号", "valid_from": "記録を始めた日時",
-                    "valid_to": "使われなくなった日時"}
-            names = [c["name"] for c in datasets.CHANGES_COLUMNS]
-            ws = _sheet(wb, "番号の変更", [head.get(c, c) for c in names], bold, 1, [(0, len(names) - 1, 22)])
-            for r, row in enumerate(changes, 1):
-                for j, v in enumerate(row):
-                    put(ws, r, j, v)
+    tables = [table("観測所", {STATION_HEADERS.get(c, c): column([s.get(c) for s in listed]) for c in columns},
+                    freeze=3, widths=[14] * len(columns))]
+    if changes:
+        head = {"station_code": "地点番号", "amedas": "アメダス番号", "valid_from": "記録を始めた日時",
+                "valid_to": "使われなくなった日時"}
+        names = [c["name"] for c in datasets.CHANGES_COLUMNS]
+        tables.append(table("番号の変更", {head.get(c, c): column([row[j] for row in changes])
+                                      for j, c in enumerate(names)}, freeze=1, widths=[22] * len(names)))
+    write_book(path, about, tables)
 
 
 # ---------------------------------------------------------------- まとめ
@@ -475,7 +490,7 @@ def main(argv: list[str] | None = None) -> int:
                     help="この秒数を超えたら新しい本に取りかからない")
     args = ap.parse_args(argv)
     if not available():
-        log("XlsxWriter が無いので Excel は作りません")
+        log("officework（0.23.0 以上）か polars が無いので Excel は作りません")
         return 1
     export(Path(args.base), args.budget)
     return 0

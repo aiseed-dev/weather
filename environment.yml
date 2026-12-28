@@ -50,7 +50,6 @@ dependencies:
   - platformdirs
   - httpx
   - polars  # point-forecast Parquet archive + Polars-driven climatology
-  - xlsxwriter  # WeatherStatic の配る Excel（export_excel.py）
 
   # Dev tools
   - pytest
@@ -72,6 +71,7 @@ dependencies:
   # window.
   - pip
   - pip:
+      - officework>=0.23  # WeatherStatic の配る Excel（export_excel.py）
       # 版は固定する（配布版・実行環境と手元で版がずれないように）。client/・desktop/ の pyproject.toml と
       # windows-app.yml の版もそろえる
       - flet[all]==1.2.2
