@@ -61,7 +61,8 @@
 | `/privacy/` | 1 | 免責事項・プライバシーポリシー（旧サイトは www.time-j.net の共通ページ。このサイトで実際に使っている物だけを書く） | generate（`build_privacy`） | 毎時 |
 | `/kaiseki/` `/kaiseki.js` | 1 | 自前のアクセス解析（aiai-pro の kaiseki）の知らせ（外部送信規律）とスクリプト。`WEATHER_KAISEKI_TO` があるときだけ作り、全ページの `</head>` の前にスクリプトを入れる。無ければ消す（weatherlib/kaiseki.py） | generate（`build_kaiseki`） | 毎時 |
 | `/app/develop/` | 1 | **アプリの開発マニュアル**（環境構築・構成・スキル・設計原則） | generate | 毎時 |
-| `/app/forecast/` | 1 | **数値予報の天気図をアプリで描く使い方**（描ける図・旧サイトの GFS の図との対応・入れ方・取得元の選び方・画面の操作）。旧サイトの `/Gfs/…` の行き先。画面の例は解析（T+0）だけを写す（`wwwroot/Images/App/`） | generate（`build_app`） | 毎時 |
+| `/app/forecast/` | 1 | **数値予報の天気図をアプリで描く使い方**（描ける図・旧サイトの GFS の図との対応・入れ方・取得元の選び方・画面の操作）。画面の例は解析（T+0）だけを写す（`wwwroot/Images/App/`） | generate（`build_app`） | 毎時 |
+| `/gfs-guide/` | 1 | **GFS の天気図を探す人の案内**（GFS とは・掲載終了・予報図を見られる外部サイト（NOAA MAG・Windy・NCEP の資料）・アプリは ECMWF で GFS は描かないこと）。旧サイトの `/Gfs/…` の行き先。予報図は載せない。`/gfs/` に置かないのは転送の `/gfs/*` が自分にも当たるから | generate（`build_gfs_guide`） | 毎時 |
 | `/data/daily/` | 1 ＋ 配布ファイル | **日別の観測データ**（気温・降水・日照、1880 年〜、廃止地点を含む。年ごと・地点ごとの NetCDF） | generate（書き出しは export_dist） | ストアの更新時 |
 | `/data/amedas/` | 1 ＋ 配布ファイル | **アメダス 10 分値アーカイブ**（半月ごとの NetCDF・索引・地点一覧） | generate | 10 分 |
 
@@ -178,7 +179,7 @@
   リンクで使っていた別名（`/Climate/Chart/akita`、`Tokyoold` など 61 件）もそこにある。
   **旧システムを止めたら取れないので、この JSON と `old_paths.json` は消さない**
 - 301 … 同じ中身のページが別の URL にある（入口・平年値の月・廃止地点）。旧サイトの GFS の
-  予報図（`/gfs`・`/gfs/*`）は、予報図を載せない代わりに `/app/forecast/`（アプリで描く使い方）へ
+  予報図（`/gfs`・`/gfs/*`）は、予報図を載せない代わりに `/gfs-guide/`（見られる所とアプリの案内）へ
 - 302 … 今年・今季の年のページ（`/summer/ranking/2026` → `/summer/ranking/`）
 - 200 … 日ごと・月ごとの過去のページ（上の「過去の記録のページ」）と、地点ごとの月の最高・最低気温
   （`/stations/jp/:name/{1〜12}` → `/stations/jp/:name/month/`）。月ごとに 1 行で 12 行。`*` にしないのは、
@@ -215,7 +216,7 @@ status/_submenu.html          実況ページのサブメニュー
 ### お知らせの枠（勉強会など）
 
 `generate.py` の `EVENTS`（題・日時・場所・一文・URL・`hide_after`）のうち、`hide_after` を過ぎていない
-ものを、`templates/partials/_events.html` の小さな枠で、トップ・`/app/`・`/app/forecast/` の上に出す
+ものを、`templates/partials/_events.html` の小さな枠で、トップ・`/app/`・`/app/forecast/`・`/gfs-guide/` の上に出す
 （`weatherlib/events.py` の `active_events`。生成は毎時なので、過ぎれば次の生成で消える。タイムゾーンの無い
 `hide_after` は日本時間）。新しい催しは `EVENTS` に 1 件足すだけ。トップだけ、枠の最後にアプリの紹介の 1 行が付く。
 
@@ -225,7 +226,7 @@ status/_submenu.html          実況ページのサブメニュー
 （Facebook などで URL を共有したときの絵と説明）。
 
 - 絵は `wwwroot/Images/Og/` の 1200×630 の JPEG が 2 枚。`site.jpg`（既定。左に文字、右に東京の
-  雨温図）と `app.jpg`（`/app/` 系 3 枚。アプリの地図の画面と文字）。`og:image` の URL は小文字
+  雨温図）と `app.jpg`（`/app/` 系 3 枚と `/gfs-guide/`。アプリの地図の画面と文字）。`og:image` の URL は小文字
   （`https://weather.time-j.net/images/og/site.jpg`。公開の URL はすべて小文字）
 - 絵は `make_og_images.py`（一度だけ使う道具）が作る。作り直しは `../.venv/bin/python make_og_images.py`。
   JPEG もコミットし、generate のたびには作らない。東京の雨温図は気象庁の平年値（1991–2020）

@@ -1,0 +1,98 @@
+{#
+  GFS の天気図を探している人のためのページ（/Gfs-Guide/。公開は /gfs-guide/）。
+  このサイトは予報図を載せない（気象業務法）。GFS とは何か、今どこで見られるか、その次にアプリを案内する。
+  旧サイトの /Gfs/… はここへ 301 で送る（generate.py の legacy_redirects）。/gfs/ に置かないのは、
+  転送の /gfs/* が自分にも当たって回り続けるから。
+  外部サイトの操作の説明は 2026-12-28 に実物で確かめたもの。変わりうるので一言にとどめる。
+  コンテキスト: shots（画面の例）/ win・releases_url（Windows 版のボタン）/ app_js_v
+#}
+{% extends "_layout.html" %}
+{% set og_image = "app" %}
+{% set description = "GFS はアメリカ海洋大気庁（NOAA）の全球数値予報モデル。GFS の予報図を見られる公式のページと、10日先までの天気図を自分のパソコンで描く無料アプリ AIseed Weather を案内します。" %}
+
+{% block head_extra %}
+{% include "app/_style.html" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="app-hero">
+    <h2>GFS（アメリカ海洋大気庁 NOAA）の天気図を見るには</h2>
+    <p class="lede">NOAA の天気図をお探しの方へ。GFS の予報図は、下の外部サイトで見られます。</p>
+    <p class="app-cta">
+        <a class="app-btn app-btn-main" href="#view">GFS の予報図を見られる所</a>
+        <a class="app-btn" href="#app">自分のパソコンで天気図を描く</a>
+    </p>
+</div>
+
+{% include "partials/_events.html" %}
+
+<div class="app-sec">
+    <h3>GFS とは</h3>
+    <p style="font-size:14px; line-height:1.8;">
+        GFS（Global Forecast System）は、アメリカ海洋大気庁（NOAA）の国立環境予測センター（NCEP）が運用する
+        全球の数値予報モデルです。1 日 4 回（00・06・12・18 UTC）の初期値で、16 日先（384 時間）まで計算します。
+        データは 0.25 度などの格子で公開されています。
+    </p>
+</div>
+
+<div class="app-sec">
+    <h3>このサイトの GFS の予報図は終わりました</h3>
+    <p style="font-size:14px; line-height:1.8;">
+        このサイトには以前、GFS の予報図（850 hPa 気温など）を載せていました。気象業務法のため、
+        予報図の掲載は終了しました。
+    </p>
+</div>
+
+<div class="app-sec" id="view">
+    <h3>GFS の予報図を見られる所</h3>
+    <div class="app-grid">
+        <div class="app-card">
+            <h4><a href="https://mag.ncep.noaa.gov/" rel="noopener">NOAA/NCEP Model Analyses and Guidance</a></h4>
+            <p>NOAA の公式ページ（英語）。「MODEL GUIDANCE」を開き、Model Type で「GFS」、Model Area で地域
+               （アジアは「ASIA」）を選ぶと、図の種類と時刻を選んで見られます。</p>
+        </div>
+        <div class="app-card">
+            <h4><a href="https://www.windy.com/" rel="noopener">Windy</a></h4>
+            <p>地図の上で風や気温などを見るサイト。画面右下（幅の狭い画面ではメニューの中）のモデルの選択で
+               「GFS」を選びます。</p>
+        </div>
+        <div class="app-card">
+            <h4><a href="https://www.nco.ncep.noaa.gov/pmb/products/gfs/" rel="noopener">GFS の資料（NCEP）</a></h4>
+            <p>公開されている GFS のデータファイルの一覧（英語）。</p>
+        </div>
+    </div>
+</div>
+
+<div class="app-sec" id="app">
+    <h3>10日先までの天気図を、自分のパソコンで描く</h3>
+    <p style="font-size:14px; line-height:1.8;">
+        無料・オープンソースのデスクトップアプリ AIseed Weather は、ヨーロッパ中期予報センター（ECMWF）の
+        数値予報で、次の図を10日先（00・12 UTC の初期値）まで描きます。
+    </p>
+    <ul style="font-size:14px; line-height:1.8;">
+        <li>地上の気圧配置</li>
+        <li>500 hPa 高度</li>
+        <li>850 hPa 気温</li>
+        <li>ジェット気流</li>
+        <li>降水量</li>
+    </ul>
+    <p class="app-note"><strong>AIseed Weather は GFS を描きません。</strong>使うのは ECMWF の数値予報です。
+        GFS の図が必要な方は、<a href="#view">上の外部サイト</a>をご利用ください。</p>
+</div>
+
+<div class="app-hero">
+    <p class="app-cta" style="margin-top:0 !important;">
+        {% include "app/_windows_button.html" %}
+        <a class="app-btn" href="/App/Forecast/">使い方</a>
+        <a class="app-btn" href="/App/">アプリの紹介</a>
+    </p>
+</div>
+
+{% include "app/_shots.html" %}
+
+{% endblock %}
+
+{% block add_script %}
+<script src="/js/app-pages.js?v={{ app_js_v }}" defer></script>
+{% endblock %}

@@ -1,13 +1,13 @@
 {#
   数値予報の天気図をデスクトップアプリ（AIseed Weather）で描く使い方（/App/Forecast/）。
-  このサイトは予報図を載せない（気象業務法）。旧サイトの GFS の予報図（/Gfs/…）は
-  ここへ 301 で送る（generate.py の legacy_redirects）。
+  このサイトは予報図を載せない（気象業務法）。旧サイトの GFS の予報図（/Gfs/…）の
+  行き先は /gfs-guide/（templates/gfs/guide.html）。
   内容の正本はリポジトリの README・CLAUDE.md とアプリ本体。画面の名前はアプリと同じにする。
   コンテキスト: shots（画面の例。無ければ出さない）/ app_js_v
 #}
 {% extends "_layout.html" %}
 {% set og_image = "app" %}
-{% set description = "旧 GFS（アメリカ海洋大気庁 NOAA）の予報図ページの後継。ヨーロッパ中期予報センター（ECMWF）の10日先までの数値予報の天気図（地上の気圧配置・500hPa 高度・850hPa 気温・降水量）を、無料のアプリ AIseed Weather で自分のパソコンに描けます。" ~ ("Windows 版あり。" if win else "") %}
+{% set description = "ECMWF の10日先までの数値予報の天気図を、AIseed Weather で自分のパソコンに描く方法。" %}
 
 {% block head_extra %}
 {% include "app/_style.html" %}
@@ -19,6 +19,8 @@
         font-weight: 700; text-align: center; line-height: 30px; }
     .fc-steps h4 { margin: 2px 0 4px; font-size: 15px; color: var(--accent-dark); }
     .fc-ui { font-weight: 600; color: var(--text); }
+    /* 旧サイトの URL の列が折れないと、375px で横に少しはみ出す */
+    .app-table td { overflow-wrap: anywhere; }
 </style>
 {% endblock %}
 
@@ -30,7 +32,8 @@
        ECMWF の数値予報を自分の PC に取得して、全球から日本周辺まで描きます。</p>
     <p>以前ここにあった GFS（アメリカ海洋大気庁 NOAA の数値予報）の予報図は、気象業務法のため終了しました。
        代わりに、ヨーロッパ中期予報センター（ECMWF）の数値予報で、同じ種類の図を10日先まで、
-       デスクトップアプリ AIseed Weather で自分のパソコンに描けます。</p>
+       デスクトップアプリ AIseed Weather で自分のパソコンに描けます。
+       GFS の予報図を見られる所は<a href="/Gfs-Guide/" style="color:#fff;text-decoration:underline;">GFS の天気図の案内</a>にまとめています。</p>
     <p class="app-cta">
         {% include "app/_windows_button.html" %}
         <a class="app-btn" href="#steps">使い方を見る</a>

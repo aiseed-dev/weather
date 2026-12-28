@@ -1,6 +1,6 @@
 """お知らせの催し（勉強会など）。日が過ぎたものは、次の生成で消える。
 
-催しの一覧は generate.py の EVENTS。1 件足すだけで、トップと /app/・/app/forecast/ に出る。
+催しの一覧は generate.py の EVENTS。1 件足すだけで、トップと /app/・/app/forecast/・/gfs-guide/ に出る。
 """
 from __future__ import annotations
 

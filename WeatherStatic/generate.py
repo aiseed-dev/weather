@@ -1675,13 +1675,26 @@ def build_app(env: Environment) -> None:
     write("App/Develop/index.html", env.get_template("app/develop.html").render(
         page_title="AIseed Weather 開発マニュアル",
         nav_active="app", build_year=datetime.now().year))
-    # 数値予報の使い方。旧サイトの GFS の予報図（/Gfs/…）から来た人に、予報図はアプリで
-    # 描くことを案内する（このサイトは予報図を載せない）。画面の例は解析（T+0）だけを使う
+    # 数値予報の使い方（このサイトは予報図を載せない）。GFS を探して来る人は /gfs-guide/ で
+    # 受ける（build_gfs_guide）。画面の例は解析（T+0）だけを使う
     write("App/Forecast/index.html", env.get_template("app/forecast.html").render(
-        page_title="10日先までの天気図を自分で描く — 旧 GFS（NOAA）予報図の後継｜AIseed Weather",
+        page_title="数値予報の天気図を自分で描く（ECMWF・AIseed Weather の使い方）",
         nav_active="app", build_year=datetime.now().year, app_js_v=app_js_v,
         win=win, releases_url=app_release.RELEASES_URL,
         shots=[s for s in shots if not s.get("app_only")]))
+
+
+def build_gfs_guide(env: Environment) -> None:
+    """GFS の天気図を探している人のためのページ（/gfs-guide/）。旧サイトの /Gfs/… の行き先。
+    予報図は載せない（気象業務法）。GFS とは何か、見られる外部サイト、アプリを案内する。"""
+    import hashlib
+    app_js_v = hashlib.sha256((BASE / "assets" / "js" / "app-pages.js").read_bytes()).hexdigest()[:10]
+    write("Gfs-Guide/index.html", env.get_template("gfs/guide.html").render(
+        page_title="GFS（アメリカ海洋大気庁 NOAA）の天気図を見るには — 10日先までの数値予報",
+        nav_active="app", build_year=datetime.now().year, app_js_v=app_js_v,
+        win=app_release.latest_windows_release(), releases_url=app_release.RELEASES_URL,
+        shots=[s for s in APP_SHOTS
+               if not s.get("app_only") and (WWWROOT / s["src"].lstrip("/")).is_file()]))
 
 
 def build_privacy(env: Environment) -> None:
@@ -1990,8 +2003,9 @@ def legacy_redirects(targets: list, now: datetime | None = None) -> list[str]:
         "/Temperature/ /Temperature/HighsMain/ 301",
         "/Summer/Nettaiya /Temperature/TodayLowsDec/ 301",
         # 予報図は扱わない（気象業務法）。旧サイトの GFS の予報図を見に来た人には、
-        # デスクトップアプリで数値予報を描く使い方のページを出す
-        "/Gfs /App/Forecast/ 301",
+        # GFS の予報図を見られる所とアプリを案内するページを出す（/gfs/ に置くと /gfs/* が
+        # 自分に当たるので、別の URL 名）
+        "/Gfs /Gfs-Guide/ 301",
         "/Forecast /App/Forecast/ 301",
         # 打ち間違い（2026-10-16、利用者が /app/forcast を開いて 404 だった）
         "/App/Forcast /App/Forecast/ 301",
@@ -2056,7 +2070,7 @@ def legacy_redirects(targets: list, now: datetime | None = None) -> list[str]:
     # 名前付きの置き場所（:year）は転送先で使わないと無効になり（2026-10-05、
     # 使っていなかった行がすべて効かなかった）、クエリには差し込まれない
     # （?year=:year は「:year」のまま出る）。なので * を使う
-    lines.append("/Gfs/* /App/Forecast/ 301")
+    lines.append("/Gfs/* /Gfs-Guide/ 301")
     # /Forecast（末尾の / なし）は上で送れているが、/forecast/ は本番で 404 だった（2026-10-17）
     lines.append("/Forecast/* /App/Forecast/ 301")
     # 地点ごとの月の最高・最低気温（旧サイトの /Stations/Jp/Fukusaki/7）。地点ごとの枠 1 枚に
@@ -2117,7 +2131,7 @@ def build_seo(env: Environment, stations: dict) -> None:
             "/Temperature/HighsList/", "/Temperature/LowsList/",
             "/Summer/Ranking/", "/Winter/LowestList/", "/Climate/",
             "/Stations/", "/Monthly/", "/Monthly/Latest/",
-            "/Precipitation/", "/App/", "/App/Develop/", "/App/Forecast/", "/About/", "/privacy/",
+            "/Precipitation/", "/App/", "/App/Develop/", "/App/Forecast/", "/Gfs-Guide/", "/About/", "/privacy/",
             f"/{AMEDAS_URL}/", f"/{DAILY_URL}/"]
     urls += [f"/Monthly/Heinenti{m:02d}{l}/" for m in range(1, 13) for l in ("", "l")]
     targets = climate_targets(stations)
@@ -2259,6 +2273,7 @@ def main() -> None:
         build_monthly(env, stations, hist)
         build_precipitation(env, stations)
         build_app(env)
+        build_gfs_guide(env)
         build_about(env)
         build_privacy(env)
         build_kaiseki(env)
