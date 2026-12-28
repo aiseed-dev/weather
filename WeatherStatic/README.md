@@ -39,6 +39,7 @@
 | `backfill_etrn.py` | deb2・毎月 2 日 | 前月分を etrn の確定値で置き換える |
 | `build_site.py` | deb2・10 分ごと／毎時 | 生成 → 点検 → 公開（`--publish` のときだけ） |
 | `export_dist.py` | deb2（生成から呼ばれる） | 観測ストアの日別値を年ごと・地点ごとの NetCDF に（`/data/daily/`） |
+| `export_tables.py` | deb2（生成から呼ばれる） | 上の NetCDF から年ごとの Parquet・地点ごとの CSV を作る |
 | `check_legacy_urls.py` | dev／deb2 | 旧サイトの URL（4,154 件）が生成したサイトでどこに着くかを点検する（公開前） |
 | `make_testdata.py` | dev | 作り物のデータで手元を組み立てる（公開は拒まれる） |
 | `sync_to_server.py` | dev | 作業ツリーのソースを deb2 へ送る（コミット済みなら git push → pull） |

@@ -1880,6 +1880,30 @@ def build_data_amedas(env: Environment) -> None:
 
 DAILY_DIST = BASE / "dist" / "daily"              # export_dist.py の出力
 DAILY_URL = "data/daily"
+TABLES_BUDGET = 40          # 表のファイル作りが 1 回の生成で使う秒数（export_tables.py）
+TABLES_TIMEOUT = 90         # 固まったときに打ち切る秒数
+TABLES_SCRIPT = BASE / "export_tables.py"
+
+
+def run_export_tables() -> None:
+    """Parquet・CSV を作る。どう失敗しても、NetCDF の配布と頁は止めない。"""
+    import subprocess
+    import sys
+    try:
+        import export_tables
+        if not export_tables.pending(DAILY_DIST):
+            return
+        r = subprocess.run([sys.executable, str(TABLES_SCRIPT),
+                            "--out", str(DAILY_DIST), "--budget", str(TABLES_BUDGET)],
+                           capture_output=True, text=True, timeout=TABLES_TIMEOUT)
+        lines = (r.stdout + r.stderr).strip().splitlines()
+        last = lines[-1] if lines else ""
+        if r.returncode != 0:
+            print(f"  [data] Parquet・CSV の書き出しに失敗（NetCDF はそのまま出す）: {last}")
+        else:
+            print(f"  {last}")
+    except Exception as e:          # cron の公開を止めないため、ここは何でも受ける
+        print(f"  [data] Parquet・CSV の書き出しに失敗（NetCDF はそのまま出す）: {e}")
 
 
 def build_data_daily(env: Environment) -> None:
@@ -1906,15 +1930,20 @@ def build_data_daily(env: Environment) -> None:
             manifest.touch()       # 中身が同じで置き換えなかった回も「ストアのこの版は済んだ」と記す
     if not manifest.is_file():
         return
+    run_export_tables()
 
     out = PUBLIC / DAILY_URL
     n_copied = 0
     files = [p for p in DAILY_DIST.rglob("*") if p.is_file() and not p.name.startswith(".")]
     for src in files:
         dst = out / src.relative_to(DAILY_DIST)
-        if dst.is_file() and dst.stat().st_size == src.stat().st_size \
-                and int(dst.stat().st_mtime) >= int(src.stat().st_mtime):
-            continue
+        if dst.is_file() and dst.stat().st_size == src.stat().st_size:
+            # 一覧の JSON は、export_tables.py が更新時刻を変えずに書き直すので中身で比べる
+            if src.suffix == ".json":
+                if dst.read_bytes() == src.read_bytes():
+                    continue
+            elif int(dst.stat().st_mtime) >= int(src.stat().st_mtime):
+                continue
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
         n_copied += 1
@@ -1925,17 +1954,26 @@ def build_data_daily(env: Environment) -> None:
     def fmt(n: int) -> str:
         return f"{n / 1024 / 1024:.1f} MB" if n >= 1024 * 1024 else f"{n / 1024:.0f} KB"
 
-    years = [{**y, "size": fmt(y["bytes"])} for y in reversed(man["years"])]
+    # 表のファイルは、作り終えて manifest に載ったものだけリンクする
+    tables = {t["path"]: fmt(t["bytes"]) for t in man.get("tables", [])}
+    years = [{**y, "size": fmt(y["bytes"]), "parquet": f"years/{y['year']}.parquet",
+              "parquet_size": tables.get(f"years/{y['year']}.parquet")}
+             for y in reversed(man["years"])]
     sizes = {s_["code"]: s_["bytes"] for s_ in man["stations"]}
     pref_of = {s_["prec_no"]: s_["pref"] for s_ in st if s_.get("prec_no") and s_.get("pref")}
     groups: dict[int, list] = {}
     for s_ in sorted(st, key=lambda x: (x.get("kana") or x.get("name") or "")):
         groups.setdefault(s_.get("prec_no") or 999, []).append(
-            {**s_, "size": fmt(sizes.get(s_["code"], 0))})
+            {**s_, "size": fmt(sizes.get(s_["code"], 0)),
+             "csv": f"stations/{s_['code']}.csv.gz",
+             "csv_size": tables.get(f"stations/{s_['code']}.csv.gz")})
     pref_groups_ = [{"name": pref_of.get(k, "府県の分からない地点"), "stations": v}
                     for k, v in sorted(groups.items())]
+    import export_tables            # 列の定義（頁の表とファイルで同じものを使う）
     write(f"{DAILY_URL}/index.html", env.get_template("data/daily.html").render(
-        page_title="日別の観測データ（NetCDF）", nav_active="about",
+        columns=export_tables.COLUMNS, station_columns=export_tables.STATION_COLUMN_DOCS,
+        stations_csv="stations.csv" in tables,
+        page_title="日別の観測データ（NetCDF・Parquet・CSV）", nav_active="about",
         build_year=datetime.now().year, coverage=man["coverage"], years=years,
         groups=pref_groups_, n_stations=len(st),
         n_abolished=sum(1 for s_ in st if not s_.get("active")),
@@ -2167,6 +2205,11 @@ def build_seo(env: Environment, stations: dict) -> None:
         "  Cache-Control: public, max-age=600",
         f"/{DAILY_URL}/*",
         "  Access-Control-Allow-Origin: *",
+        # Content-Encoding は付けない。付けると受け手が勝手に展開して、.gz が壊れる
+        f"/{DAILY_URL}/years/*.parquet",
+        "  Content-Type: application/vnd.apache.parquet",
+        f"/{DAILY_URL}/stations/*.csv.gz",
+        "  Content-Type: application/gzip",
         # 世界の天気(fetch_world.py が public/data/world/ に置く。www.time-j.net の
         # ブラウザが直接 fetch する)。毎時更新なので短めに持たせる
         "/data/world/*",

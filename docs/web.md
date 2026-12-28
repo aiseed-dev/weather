@@ -63,7 +63,7 @@
 | `/app/develop/` | 1 | **アプリの開発マニュアル**（環境構築・構成・スキル・設計原則） | generate | 毎時 |
 | `/app/forecast/` | 1 | **数値予報の天気図をアプリで描く使い方**（描ける図・旧サイトの GFS の図との対応・入れ方・取得元の選び方・画面の操作）。画面の例は解析（T+0）だけを写す（`wwwroot/Images/App/`） | generate（`build_app`） | 毎時 |
 | `/gfs-guide/` | 1 | **GFS の天気図を探す人の案内**（GFS とは・掲載終了・予報図を見られる外部サイト（NOAA MAG・Windy・NCEP の資料）・アプリは ECMWF で GFS は描かないこと）。旧サイトの `/Gfs/…` の行き先。予報図は載せない。`/gfs/` に置かないのは転送の `/gfs/*` が自分にも当たるから | generate（`build_gfs_guide`） | 毎時 |
-| `/data/daily/` | 1 ＋ 配布ファイル | **日別の観測データ**（気温・降水・日照、1880 年〜、廃止地点を含む。年ごと・地点ごとの NetCDF） | generate（書き出しは export_dist） | ストアの更新時 |
+| `/data/daily/` | 1 ＋ 配布ファイル | **日別の観測データ**（気温・降水・日照、1880 年〜、廃止地点を含む。年ごと・地点ごとの NetCDF・Parquet・CSV） | generate（書き出しは export_dist → export_tables） | ストアの更新時 |
 | `/data/amedas/` | 1 ＋ 配布ファイル | **アメダス 10 分値アーカイブ**（半月ごとの NetCDF・索引・地点一覧） | generate | 10 分 |
 
 ### 過去の記録のページ（枠 ＋ 月ごとのデータ）
@@ -128,6 +128,31 @@
 - 廃止地点（旧 WeatherCore のダンプにある阿蘇山・伊吹山など 56 地点）も含める
 - 全期間・全地点を 1 本にしたものは Pages の 25MiB を超えるので作らない
   （年ごとは最大 1.5MB、地点ごとは最大 0.6MB）
+
+### 表のファイル（Parquet・CSV）
+
+pandas・DuckDB・表計算ソフトの人は NetCDF をそのまま使いにくいので、`export_tables.py` が
+NetCDF から年ごとの Parquet（全地点 × 1 年、最大約 2MB）、地点ごとの `.csv.gz`
+（最大約 0.5MB）、`stations.csv` を作る。列の定義は `export_tables.py` の `COLUMNS` だけに
+書き、頁の列の表もそこから作る。ファイルの一覧は `manifest.json` の `tables`
+（path・bytes・sha256。今までの鍵は変えていない）。
+
+- 増えるのは約 1,490 ファイル・約 310MB（Pages の上限は 20,000 ファイル・1 本 25MiB）
+- `generate.py` が別のプロセスで呼ぶ。失敗しても polars が無くても、NetCDF と頁は出る
+- 1 回の生成で使うのは 40 秒まで（固まれば 90 秒で打ち切る）。残りは次の回に作る。
+  全部作ると開発機で約 55 秒なので、初回は 2 回（遅い機械ではそれ以上）。控えは
+  `dist/daily/.tables.json`
+- 呼ぶのは `manifest.json` の更新時刻が変わったときと、作り残しがあるときだけ。10 分ごとの
+  生成で 1,500 本を読むことはない
+- 毎日の蓄積の後は、観測中の地点の CSV が全部変わる（1 日 1 回、約 1,300 本を上げ直す）
+
+**配信の振る舞い（2026-12-28 に公開サイトで確かめた）。** 頁の例を変えるときは踏まえる。
+
+- Cloudflare は Python の `urllib` の標準の User-Agent を 403（error 1010）で断る。
+  pandas の例には `storage_options={"User-Agent": ...}` を付けている
+- Pages は Range を無視して全体を返し、HEAD に Content-Length が無い。DuckDB と
+  pandas は全体を取って読めるが、polars の `read_parquet(URL)` は失敗する。
+  「必要な部分だけ読める」とは書かない
 
 ## 旧サイトの URL との互換（weather.time-j.net）
 
