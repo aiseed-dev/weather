@@ -82,8 +82,9 @@
     </table>
 </div>
 {% include "partials/_data_box.html" %}
-{# 保存する CSV（この地点の月別の平年値。サーバーで作って埋める） #}
-<script type="application/json" id="normals-csv">{{ normals_csv | tojson }}</script>
+{# Excel で保存する表（この地点の月別の平年値。サーバーで作って埋める） #}
+<script type="application/json" id="normals-rows">{{ normals_rows | tojson }}</script>
+<script src="/js/xlsx-write.js?v={{ xlsx_js_v }}" defer></script>
 <p>気象庁の過去の気象データ検索のページへのリンク：<a href="{{ st.etrn_url }}" target="_blank">平年値</a></p>
 
 <div id="compare-area"></div>
@@ -169,19 +170,27 @@ function doMove() {
     var slug = document.getElementById('point-select').value;
     if (slug) location.href = '/Climate/Chart/' + slug + '/';
 }
-// この表を CSV で保存する。中身はサーバーで埋めたもの（BOM を付けて Excel でも読める形に）
+// この表を Excel（.xlsx）で保存する。中身はサーバーで埋めたもの
 (function () {
     var b = document.getElementById('normals-save');
     if (!b) return;
     b.hidden = false;
     b.addEventListener('click', function () {
-        var text = JSON.parse(document.getElementById('normals-csv').textContent);
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv' }));
-        a.download = 'normals-{{ station_code }}.csv';
-        a.click();
-        URL.revokeObjectURL(a.href);
-        try { if (window.kaiseki) window.kaiseki.event('data', { value: b.dataset.ev }); } catch (e) {}
+        if (!window.XlsxWrite) return;
+        var rows = JSON.parse(document.getElementById('normals-rows').textContent);
+        // 1 行目は見出し。先頭の 3 列（番号・地点・月）のほかは小数 1 桁で見せる
+        rows = rows.map(function (r, i) { return i ? r.map(function (v, j) { return j > 2 && v !== null ? { n: v } : v; }) : r; });
+        XlsxWrite.build([
+            { name: '月別の平年値', rows: rows, widths: [11, 14, 5, 16, 16, 16, 16, 16], bold: true, freeze: [1, 3] },
+            { name: '説明', rows: {{ normals_about | tojson }}, widths: [100] }
+        ]).then(function (blob) {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'normals-{{ station_code }}.xlsx';
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+            try { if (window.kaiseki) window.kaiseki.event('data', { value: b.dataset.ev }); } catch (e) {}
+        });
     });
 })();
 

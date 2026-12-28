@@ -1395,6 +1395,12 @@ def build_climate(env: Environment, stations: dict) -> None:
     from weatherlib.svgchart import uonzu_svg
     codes = {slug: code for code, _, _, slug in targets}
     normals_of = {slug: nml for _, _, nml, slug in targets}
+    import export_excel
+    ja = {k: f"{label}({unit})" for k, label, unit in export_excel.ELEMENTS}
+    normals_head = ["地点番号", "地点", "月", *(ja[k] for k in datasets.NORMAL_ELEMENTS)]
+    normals_about = [["平年値（1991〜2020 年の 30 年。気象庁の平年値）。降水量と日照時間は月の合計。"],
+                     *([line] for line in export_excel.ABOUT_COMMON)]
+    xlsx_js_v = hashlib.sha256((BASE / "assets" / "js" / "xlsx-write.js").read_bytes()).hexdigest()[:10]
     n = 0
     for st in charts:
         # 「最高気温、最低気温の推移」のタブは、気温のある地点なら今月の月ごとのページへ
@@ -1402,10 +1408,10 @@ def build_climate(env: Environment, stations: dict) -> None:
                      else f"/Stations/JP/{st['slug']}")
         import export_normals
         code = codes[st["slug"]]
-        csv_rows = export_normals.monthly_rows(code, st["name"], normals_of[st["slug"]])
+        normals_rows = [normals_head, *export_normals.monthly_rows(code, st["name"], normals_of[st["slug"]])]
         html = env.get_template("climate/chart.html").render(
             data_links=station_data_links(code), station_code=code,
-            normals_csv=export_normals.csv_bytes(datasets.NORMALS_MONTHLY_COLUMNS, csv_rows).decode("utf-8"),
+            normals_rows=normals_rows, normals_about=normals_about, xlsx_js_v=xlsx_js_v,
             page_title=f"{st['pref']}{st['name']}の気候（気温と降水量のグラフ（雨温図））",
             nav_active="climate", build_year=datetime.now().year, trend_url=trend_url,
             st=st, st_svg=uonzu_svg(st["name"], st["monthly"]),

@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import calendar
-import csv
 import gzip
 import hashlib
 import io
@@ -131,15 +130,6 @@ def hourly_rows(code: int, name: str, obj: dict) -> list[list]:
             if vals:            # 標本が足りない日は行を作らない
                 rows.append([code, name, m, d, *(tenth(v) for v in vals)])
     return rows
-
-
-def csv_bytes(columns, rows) -> bytes:
-    buf = io.StringIO()
-    w = csv.writer(buf, lineterminator="\n")
-    w.writerow(datasets.names(columns))
-    for r in rows:
-        w.writerow(["" if v is None else (f"{v:.1f}" if isinstance(v, float) else v) for v in r])
-    return buf.getvalue().encode("utf-8")
 
 
 def parquet_bytes(columns, rows, meta: dict[str, str]) -> bytes:

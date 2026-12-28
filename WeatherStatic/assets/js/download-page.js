@@ -53,9 +53,9 @@
             box.textContent = "";
             box.appendChild(el("h4", { text: s[1] + (s[3] ? "（" + s[3] + "）" : "") + (s[4] ? "" : "（廃止）") }));
             box.appendChild(el("p", { "class": "dlp-note", text: "地点番号 " + s[0] + "・日別値は " + s[5] + " 〜 " + s[6] }));
-            var daily = el("div", { "class": "dlp-files" });
-            if (s[8]) daily.appendChild(link("/data/daily/stations/" + s[0] + ".xlsx", "日別値の全期間 Excel", s[8], "dl_station_xlsx", "f-x"));
-            if (s[7]) daily.appendChild(link("/data/daily/stations/" + s[0] + ".nc", "日別値の全期間 NetCDF", s[7], "dl_station_nc", "f-n"));
+            var daily = el("div", { "class": "dlp-files" });     // 片方の形しか無い地点では、切り替えに関係なく出す
+            if (s[8]) daily.appendChild(link("/data/daily/stations/" + s[0] + ".xlsx", "日別値の全期間 Excel", s[8], "dl_station_xlsx", s[7] ? "f-x" : ""));
+            if (s[7]) daily.appendChild(link("/data/daily/stations/" + s[0] + ".nc", "日別値の全期間 NetCDF", s[7], "dl_station_nc", s[8] ? "f-n" : ""));
             box.appendChild(daily);
             var hours = el("div");
             box.appendChild(hours);
