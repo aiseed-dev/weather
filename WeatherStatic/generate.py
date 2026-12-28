@@ -1923,6 +1923,7 @@ DAILY_URL = "data/daily"
 TABLES_BUDGET = 40          # 表のファイル作りが 1 回の生成で使う秒数（export_tables.py）
 TABLES_TIMEOUT = 90         # 固まったときに打ち切る秒数
 TABLES_SCRIPT = BASE / "export_tables.py"
+MONTHS_SCRIPT = BASE / "export_months.py"
 
 
 def run_export_tables() -> None:
@@ -1944,6 +1945,18 @@ def run_export_tables() -> None:
             print(f"  {last}")
     except Exception as e:          # cron の公開を止めないため、ここは何でも受ける
         print(f"  [data] Parquet・CSV の書き出しに失敗（NetCDF はそのまま出す）: {e}")
+
+
+def run_export_months() -> None:
+    """月ごとの NetCDF を作る。どう失敗しても、ほかの配布と頁は止めない。"""
+    try:
+        import export_months
+        if not export_months.pending(DAILY_DIST):
+            return
+    except Exception as e:
+        print(f"  [data] 月ごとの書き出しに失敗（ほかはそのまま出す）: {e}")
+        return
+    _run_export(MONTHS_SCRIPT, ["--out", str(DAILY_DIST), "--budget", str(TABLES_BUDGET)], "月ごと")
 
 
 def build_data_daily_files() -> None:
@@ -1971,6 +1984,7 @@ def build_data_daily_files() -> None:
     if not manifest.is_file():
         return
     run_export_tables()
+    run_export_months()
 
     out = PUBLIC / DAILY_URL
     n_copied = 0
@@ -1987,6 +2001,9 @@ def build_data_daily_files() -> None:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
         n_copied += 1
+    for dst in (out / "months").glob("*.nc"):         # 作らなくなった月は、公開の側からも消す
+        if not (DAILY_DIST / "months" / dst.name).is_file():
+            dst.unlink()
     print(f"  [data] {DAILY_URL}/: 配布ファイルを写しました（今回 {n_copied}）")
 
 
@@ -2064,7 +2081,7 @@ STATIONS_DIST = BASE / "dist" / "stations"          # export_stations.py の出�
 EXPORT_TIMEOUT = 90          # 固まったときに打ち切る秒数
 
 
-def _run_export(script: str, args: list[str], label: str) -> None:
+def _run_export(script: str | Path, args: list[str], label: str) -> None:
     """配布ファイル作りを別のプロセスで走らせる。どう失敗しても公開は止めない。"""
     import subprocess
     import sys
