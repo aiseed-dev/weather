@@ -15,6 +15,7 @@ import re
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 SITE = Path(__file__).resolve().parents[1] / "WeatherStatic"
@@ -217,3 +218,45 @@ def test_hourly_index_falls_back_to_the_last_copy(tmp_path):
     os.utime(cache, (0, 0))
     assert portal.hourly_index("http://127.0.0.1:9/hourly", cache) == {"stations": {"1": {}}}
     assert portal.hourly_index("", cache) is None
+
+
+def test_normals_netcdf_has_the_same_values_as_the_csv(tree):
+    netCDF4 = pytest.importorskip("netCDF4")
+    out = tree / "dist" / "normals"
+    en.export(tree / "master", out)
+    with netCDF4.Dataset(out / "normals.nc") as ds:
+        assert list(ds["station_code"][:]) == [47662] and ds["station_name"][0] == "東京"
+        assert ds.period == "1991-2020" and "気象庁" in ds.attribution and ds.license
+        assert ds["tavg_month"].units == "degC" and ds["precip_year"].units == "mm"
+        for r in csv.DictReader((out / "monthly.csv").open(encoding="utf-8")):
+            for e in datasets.NORMAL_ELEMENTS:
+                v = ds[f"{e}_month"][0, int(r["month"]) - 1]
+                assert ("" if v is np.ma.masked else f"{v:.1f}") == r[e], (r["month"], e)
+        assert ds["tavg_year"][0] == pytest.approx(15.8) and ds["precip_year"][0] is np.ma.masked
+        assert ds["tmin_day"][0, 1, 0] == pytest.approx(2.0)
+        assert ds["tmin_day"][0, 1, 28] is np.ma.masked          # 元に値の無い 2 月 29 日
+        assert ds["tmin_day"][0, 0, 0] is np.ma.masked
+    assert not (out / "hourly.nc").exists()                      # 推定が無ければ作らない
+
+    first, stamp = (out / "normals.nc").read_bytes(), (out / "normals.nc").stat().st_mtime_ns
+    en.export(tree / "master", out)
+    assert (out / "normals.nc").stat().st_mtime_ns == stamp and (out / "normals.nc").read_bytes() == first
+    (out / "normals.nc").unlink()                                # 前の版が作った所には、足りない分を作る
+    assert en.pending(tree / "master", out)
+
+
+def test_hourly_estimate_goes_to_its_own_netcdf(tree):
+    netCDF4 = pytest.importorskip("netCDF4")
+    src = tree / "master" / "normals_hourly"
+    src.mkdir()
+    (src / "47662.json").write_text(json.dumps(
+        {"name": "東京", "daily": {"1": {"temp": [list(range(24)), []]}}}))
+    out = tree / "dist" / "normals"
+    en.export(tree / "master", out)
+    with netCDF4.Dataset(out / "hourly.nc") as ds:
+        assert "推定" in ds.title and "気象庁の平年値ではありません" in ds.note
+        assert ds["temp"].dimensions == ("station", "month", "day", "hour")
+        assert ds["temp"][0, 0, 0, 23] == pytest.approx(2.3) and ds["hour"][23] == 24
+        assert ds["temp"][0, 0, 1, 0] is np.ma.masked
+    with netCDF4.Dataset(out / "normals.nc") as ds:
+        assert "temp" not in ds.variables

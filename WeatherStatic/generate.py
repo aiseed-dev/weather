@@ -2122,7 +2122,8 @@ def build_data_normals() -> None:
         if export_normals.pending(MASTER, NORMALS_DIST):
             _run_export("export_normals.py", ["--master", str(MASTER), "--out", str(NORMALS_DIST)], "平年値")
         n = _sync_dir(NORMALS_DIST, PUBLIC / "data" / "normals",
-                      names=["monthly.csv", "annual.csv", "daily.csv.gz", "daily.parquet", "hourly.parquet"])
+                      names=["normals.nc", "hourly.nc", "monthly.csv", "annual.csv", "daily.csv.gz",
+                             "daily.parquet", "hourly.parquet"])
         print(f"  [data] data/normals/: 今回写したもの {n}")
     except Exception as e:
         print(f"  [data] 平年値を出せませんでした: {e}")
