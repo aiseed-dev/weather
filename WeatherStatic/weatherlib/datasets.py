@@ -37,10 +37,12 @@ def data_url(rel: str) -> str:
     return f"{DATA_BASE}/{rel}"
 
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 SITE_NAME = "個人開発気象統計"
 # 変更の記録（新しいものを上に）。列や URL を変えたら SCHEMA_VERSION を上げて足す
 CHANGES = (
+    ("2026-12-28", 2, "月ごとの NetCDF、平年値の NetCDF、Excel を追加。stations.csv・station_changes.csv・"
+                      "daily/stations.csv・平年値の CSV をやめた（NetCDF・JSON・Excel に替えた）"),
     ("2026-12-28", 1, "平年値（月・年・日・時刻別）、観測所の一覧、1 地点の JSON、catalog.json、llms.txt を追加"),
 )
 PROMISES = (
@@ -91,7 +93,8 @@ CONVENTIONS = {
 # 使う人が「何をしたいか」から引ける早見
 GOALS = (
     ("1 つの地点の昔の気温・降水量を調べる", "daily", "地点ごとの NetCDF（stations/{code}.nc）・Excel（{code}.xlsx）"),
-    ("ある 1 年の全国の地点を比べる", "daily", "年ごとの Parquet（years/{year}.parquet）"),
+    ("ある月の全国の地点を比べる", "daily", "月ごとの NetCDF（months/{yyyy}-{mm}.nc）・Excel"),
+    ("ある 1 年の全国の地点を比べる", "daily", "年ごとの NetCDF（years/{year}.nc）・Parquet"),
     ("1 時間ごとの値を調べる", "hourly", "地点 × 年の CSV（{code}/{year}.csv.gz）"),
     ("平年と比べる（平年差を出す）", "normals", "normals.nc・daily.parquet を station_code で結ぶ"),
     ("時刻ごとの平年（当サイトの推定）と比べる", "normals-hourly", "hourly.parquet"),
@@ -246,6 +249,20 @@ DATASETS = (
                 'open("{code}.nc", "wb").write(urllib.request.urlopen(req).read())   # 丸ごと取ってから開く\n'
                 'ds = xr.open_dataset("{code}.nc").isel(station=0)\n'
                 'print(ds[["tmax", "tmin", "precip"]].to_dataframe()[["tmax", "tmin", "precip"]].tail())'},
+            {"title": "xarray で、ある月の 1 つの府県の最高気温を読む", "lang": "python", "code":
+                'import json, urllib.request\nimport xarray as xr\n\n'
+                'def get(path):\n'
+                '    req = urllib.request.Request("{data}/" + path, headers={{"User-Agent": "my-analysis"}})\n'
+                '    name = path.rsplit("/", 1)[-1]\n'
+                '    open(name, "wb").write(urllib.request.urlopen(req).read())   # 丸ごと取ってから開く\n'
+                '    return name\n\n'
+                'ds = xr.open_dataset(get("daily/months/{month}.nc"))          # 全地点 × 1 か月\n'
+                'listed = json.load(open(get("stations.json"), encoding="utf-8"))["stations"]\n'
+                'codes = [s["station_code"] for s in listed if s["pref"] == "{pref}"]   # 府県はファイルの外にある\n'
+                'one = ds.isel(station=ds["station_code"].isin(codes).values.nonzero()[0])\n'
+                'tmax = one["tmax"].where(~(one["tmax_q"] <= 4)).max("time")      # 資料不足値は除く\n'
+                'for name, v in zip(one["station_name"].values, tmax.values):\n'
+                '    print(name, round(float(v), 1))'},
             {"title": "pandas で 1 年分（全地点）を読む（pyarrow が要ります）", "lang": "python", "code":
                 "import pandas as pd\n\n" + _UA + '\n'
                 'url = "{data}/daily/years/{year}.parquet"\n'
@@ -270,13 +287,21 @@ DATASETS = (
                 '    ORDER BY days DESC, station_code\n'
                 '    LIMIT 10\n'
                 '""").show()'},
-            {"title": "pandas で、ある年の最高気温に府県と緯度経度を付ける", "lang": "python", "code":
-                "import json, urllib.request\nimport pandas as pd\n\n" + _UA + '\n'
-                'req = urllib.request.Request("{data}/stations.json", headers=ua)\n'
-                's = pd.DataFrame(json.load(urllib.request.urlopen(req))["stations"])\n'
-                'd = pd.read_parquet("{data}/daily/years/{year}.parquet", storage_options=ua)\n'
-                'top = d.groupby("station_code", as_index=False)["tmax"].max().nlargest(10, "tmax")\n'
-                'print(top.merge(s[["station_code", "name", "pref", "lat", "lon"]], on="station_code"))'},
+            {"title": "xarray で、ある年の最高気温が高かった地点を、府県と緯度経度つきで出す", "lang": "python", "code":
+                'import json, urllib.request\nimport xarray as xr\n\n'
+                'def get(path):\n'
+                '    req = urllib.request.Request("{data}/" + path, headers={{"User-Agent": "my-analysis"}})\n'
+                '    name = path.rsplit("/", 1)[-1]\n'
+                '    open(name, "wb").write(urllib.request.urlopen(req).read())   # 丸ごと取ってから開く\n'
+                '    return name\n\n'
+                'ds = xr.open_dataset(get("daily/years/{year}.nc"))\n'
+                'listed = json.load(open(get("stations.json"), encoding="utf-8"))["stations"]\n'
+                'pref = {{s["station_code"]: s["pref"] for s in listed}}\n'
+                'ds["top"] = ds["tmax"].where(~(ds["tmax_q"] <= 4)).max("time")      # 資料不足値は除く\n'
+                'for i in ds["top"].fillna(-999).values.argsort()[::-1][:10]:\n'
+                '    s = ds.isel(station=i)\n'
+                '    code = int(s["station_code"])\n'
+                '    print(s["station_name"].item(), pref.get(code), float(s["lat"]), float(s["lon"]), round(float(s["top"]), 1))'},
             {"title": "NetCDF を読む（ファイルをダウンロードしてから）", "lang": "python", "code":
                 'import netCDF4\nfrom datetime import date, timedelta\n\n'
                 'ds = netCDF4.Dataset("{code}.nc")      # scale_factor と _FillValue は自動で適用される\n'

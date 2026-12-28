@@ -66,8 +66,8 @@
 | `/data/` | 1 ＋ `.md`・`llms.txt`・`catalog.json` | **データの入口**。データセットの一覧・早見・決まり・約束。下の「データの入口」 | generate（`build_data_portal`） | 10 分（中身が同じ説明は書き換えない） |
 | `/data/normals/` | 1 ＋ 配布ファイル | 平年値 1991–2020（月・年・日）と、時刻別の気温の平年（**当サイトの推定**） | generate（`build_data_normals`、書き出しは export_normals） | 元の平年値が変わったとき |
 | `/data/stations.json`・`.xlsx`・`/data/station/{番号}.json` | 一覧 2 ＋ 地点ごと 約 1,342 | 番号の対応と、1 地点を 1 回で読める JSON | generate（`build_data_stations`、書き出しは export_stations） | 日別値・観測所の情報が変わったとき |
-| `/data/daily/` | 1 ＋ 配布ファイル | **日別の観測データ**（気温・降水・日照、1880 年〜、廃止地点を含む。年ごと・地点ごとの NetCDF・Parquet・CSV） | generate（書き出しは export_dist → export_tables） | ストアの更新時 |
-| `/data/download/` | 1 | **気象データのダウンロード**。配っているファイルへの入口。前にこの URL にあった道具の引数（`?station=` など）が付いていれば `/data/custom/` へ送る。地点の CSV が無いサーバーでは作らない | generate（`build_data_download`） | 毎時 |
+| `/data/daily/` | 1 ＋ 配布ファイル | **日別の観測データ**（気温・降水・日照、1880 年〜、廃止地点を含む。月ごと・年ごと・地点ごとの NetCDF、年ごとの Parquet、月ごと・地点ごとの Excel） | generate（書き出しは export_dist → export_tables → export_months → export_excel） | ストアの更新時 |
+| `/data/download/` | 1 ＋ `stations.json` | **気象データのダウンロード**。配っているファイル（月ごと・半月ごと・地点ごと・平年値・観測所）をそのまま並べる。リンクは HTML に書き、スクリプトは Excel/NetCDF の切り替えと地点を探すところだけ（`weatherlib/download_page.py`・`assets/js/download-page.js`）。`#station={番号}` でその地点が開く。前にこの URL にあった道具の引数（`?station=` など）が付いていれば `/data/custom/` へ送る | generate（`build_data_download`） | 毎時 |
 | `/data/custom/` | 1 | **条件を指定して作る**。地点・期間・項目を選んで Excel を保存する（書き出しは `assets/js/xlsx-write.js`）。気象庁の「過去の気象データ・ダウンロード」の代わり。すべてブラウザの中（`assets/js/data-download.js`）で、読むのは `/data/daily/stations/{code}.csv.gz` だけ。選んだ内容は URL に入る。環境変数 `WEATHER_HOURLY_BASE` に時別の値の置き場（`index.json` と `{code}/{年}.csv.gz`）を入れると「1時間ごと」が出る | generate（`build_data_download`） | 毎時 |
 | `/data/amedas/` | 1 ＋ 配布ファイル | **アメダス 10 分値アーカイブ**（半月ごとの NetCDF・索引・地点一覧） | generate | 10 分 |
 
@@ -117,9 +117,16 @@ schema.org の JSON-LD を作る。`/data/daily/` の例と `amedas-latest.json`
   R2 へ上げる仕組みはまだ無い
 - **書き出し**（どちらも別のプロセス。失敗しても公開は止めない）
   - `export_normals.py` → `dist/normals/`。`master/normals*/` の大きさ・更新時刻が変わったときだけ。
-    polars が無ければ CSV だけ
+    polars が無ければ Parquet を作らない（NetCDF は作る）
   - `export_stations.py` → `dist/stations/`。地点の CSV（sha256）・情報・平年値が変わった地点だけ。1 回 40 秒まで、
     残りは次の回。1,342 地点を全部作るのは約 1 分（開発機の見積もり）。毎日の蓄積の後は観測中の地点が全部変わる
+  - `export_months.py` → `dist/daily/months/`（全地点 × 1 か月の NetCDF と `index.json`）。元の年の .nc が変わった
+    年だけ。変わらない月は置き換えない
+  - `export_excel.py` → 月ごと・地点ごと・平年値・観測所の `.xlsx`。**officework 0.23.0 以上**が無いサーバーでは
+    作らず、ページにもその列を出さない。地点ごとの本は前の月の終わりまで。初回は冊数が多いので何回にも分かれる
+- **配る CSV は持たない**（2026-12-28 にやめた。人が開く物は Excel、プログラムと AI 向けは NetCDF）。
+  残っている `daily/stations/{code}.csv.gz` は `/data/custom/` の道具が中で読む物で、案内に出さない。
+  1 時間ごとの値（R2）は、NetCDF と Excel ができるまで CSV を案内する
 - **記録**（`station/{番号}.json` の `records`）は配布の CSV から当サイトが計算する。品質 4 以下は除き、
   使った期間を添える。気象庁の「観測史上」ではないと明記する
 - 平年値の 2 月 29 日は、元に値があるときだけ行を作る

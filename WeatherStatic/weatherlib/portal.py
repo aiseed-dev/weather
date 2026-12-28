@@ -10,6 +10,7 @@ import csv
 import gzip
 import json
 import os
+import re
 import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -96,12 +97,16 @@ def _daily(data: Path, ctx: dict) -> dict | None:
         return None
     code = ctx["code"]
     files = [
-        _family(data, "daily/years/*.parquet", "daily/years/{year}.parquet", "年ごと（全地点 × 1 年）",
-                "Parquet", f"daily/years/{ctx['year']}.parquet"),
+        _family(data, "daily/months/*.nc", "daily/months/{yyyy}-{mm}.nc", "月ごと（全地点 × 1 か月）", "NetCDF",
+                f"daily/months/{ctx['month']}.nc"),
         _family(data, "daily/stations/*.nc", "daily/stations/{code}.nc", "地点ごと（1 地点 × 全期間）", "NetCDF",
                 f"daily/stations/{code}.nc"),
         _family(data, "daily/years/*.nc", "daily/years/{year}.nc", "年ごと（全地点 × 1 年）", "NetCDF",
                 f"daily/years/{ctx['year']}.nc"),
+        _family(data, "daily/years/*.parquet", "daily/years/{year}.parquet", "年ごと（全地点 × 1 年）",
+                "Parquet", f"daily/years/{ctx['year']}.parquet"),
+        _family(data, "daily/months/*.xlsx", "daily/months/{yyyy}-{mm}.xlsx", "月ごと（人が開く用）", "Excel",
+                f"daily/months/{ctx['month']}.xlsx"),
         _family(data, "daily/stations/*.xlsx", "daily/stations/{code}.xlsx", "地点ごと（人が開く用）", "Excel",
                 f"daily/stations/{code}.xlsx"),
         _file(data, "daily/stations.json", "日別値のある地点の一覧（平年値の有無や項目ごとの始まりは、上の階の stations.json）", "JSON"),
@@ -326,7 +331,13 @@ def context(public: Path, dist: Path, hourly_base: str) -> dict:
     am = _json(data / "amedas" / "index.json") or {}
     archive = sorted(am.get("archive", []), key=lambda a: a["start"])
     am_st = (_json(data / "amedas" / "station" / "index.json") or {}).get("stations", {})
+    # 月ごとのファイルの例: 上の年の 7 月。無ければ、あるうちでいちばん新しい月
+    months = sorted(p.stem for p in (data / "daily" / "months").glob("*.nc"))
+    month = f"{year}-07" if f"{year}-07" in months or not months else months[-1]
+    listed = (_json(data / "stations.json") or {}).get("stations", [])
+    pref = next((s.get("pref") for s in listed if s.get("station_code") == code), None) or "東京都"
     return {
+        "month": month, "pref": pref,
         "data": datasets.DATA_BASE, "code": code, "year": year,
         "year0": complete[-10:][0] if complete else year, "year1": year + 1,
         "hourly_code": ((nm or {}).get("hourly_sample") or [code])[0],
@@ -380,6 +391,9 @@ def _example_ok(code: str, public: Path, have: set) -> bool:
             elif not (public / "data" / name).is_file():
                 return False
     if ".parquet" in code and "/daily/years" in code and not any((public / "data" / "daily" / "years").glob("*.parquet")):
+        return False
+    month = re.search(r"daily/months/(\d{4}-\d{2})\.nc", code)
+    if month and not (public / "data" / "daily" / "months" / f"{month[1]}.nc").is_file():
         return False
     if "daily/stations/" in code and ".nc" in code and not any((public / "data" / "daily" / "stations").glob("*.nc")):
         return False
@@ -478,6 +492,32 @@ def index_markdown(entries: list[dict]) -> str:
 
 # ---------------------------------------------------------------- llms.txt
 
+def _url_patterns(entries: list[dict], data: Path) -> list[str]:
+    """URL の型と、実在する見本 1 つずつ（大きさつき）。一覧を読まなくても組み立てられるように。"""
+    have = {f["url_template"]: f for e in entries for f in e["files"] if f.get("url_template")}
+
+    def one(what: str, template: str) -> str | None:
+        f = have.get(datasets.data_url(template))
+        if not f:
+            return None
+        return f"- {what}: {f['url_template']}（例 {f['example']}、{size_text((data / f['path']).stat().st_size)}）"
+
+    rows = [one("全地点の日別値 × 1 か月", "daily/months/{yyyy}-{mm}.nc"),
+            one("1 地点の日別値 × 全期間", "daily/stations/{code}.nc"),
+            one("全地点の日別値 × 1 年", "daily/years/{year}.nc"),
+            one("全地点の 10 分値 × 半月（half は 1 か 2）", "amedas/archive/{year}/{month}-{half}.nc")]
+    normals = data / "normals" / "normals.nc"
+    if any(e["id"] == "normals" for e in entries) and normals.is_file():
+        rows.append(f"- 全地点の平年値: {datasets.data_url('normals/normals.nc')}（{size_text(normals.stat().st_size)}）")
+    rows = [r for r in rows if r]
+    if not rows:
+        return []
+    out = ["## URL の型（年月と番号だけで決まります）", "",
+           "コードを動かせるなら NetCDF を使ってください。単位・欠測・出典がファイルの中にあります。", *rows]
+    lite = one("URL を開くだけの AI は NetCDF を読めないので、こちら（1 地点の平年値・直近の値・記録）", "station/{code}.json")
+    return out + ([lite] if lite else []) + [""]
+
+
 def llms_txt(entries: list[dict], public: Path) -> str:
     o, by = datasets.SITE_ORIGIN, {e["id"]: e for e in entries}
     data = public / "data"
@@ -487,6 +527,8 @@ def llms_txt(entries: list[dict], public: Path) -> str:
            f"- 全部の定義（列・単位・件数・最終更新）: {o}/data/catalog.json",
            f"- 人向けの一覧: {o}/data/ （Markdown: {o}/data/index.md）",
            f"- {datasets.NOT_FOR_SAFETY}", ""]
+
+    out += _url_patterns(entries, data)
 
     out += ["## 取り方の注意", "",
             "- weather.time-j.net は、Python の標準の User-Agent（Python-urllib）を 403 で断ります。"
