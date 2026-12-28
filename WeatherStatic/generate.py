@@ -2064,6 +2064,7 @@ def build_data_download(env: Environment) -> None:
         page_title=f"気象データのダウンロード（条件を指定して作る、古い所は{man['coverage'][:4]}年〜）", nav_active="data",
         build_year=datetime.now().year,
         dl_js_v=hashlib.sha256(js.read_bytes()).hexdigest()[:10],
+        xlsx_js_v=hashlib.sha256(js.with_name("xlsx-write.js").read_bytes()).hexdigest()[:10],
         hourly_base=f"{datasets.HOURLY_BASE}/" if datasets.HOURLY_BASE else ""))
     links = [("条件を指定して作る", "/data/custom/", "地点・期間・項目を選んで CSV を保存")]
     links += [(title, href, note) for title, href, note, made in (

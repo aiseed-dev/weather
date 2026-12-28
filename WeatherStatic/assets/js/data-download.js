@@ -1,7 +1,7 @@
 /*
  * 気象データのダウンロードの「条件を指定して作る」（/data/custom/）。
  *
- * 地点・期間・項目を選ぶと、その場で表とグラフを出し、CSV を作って保存する。
+ * 地点・期間・項目を選ぶと、その場で表とグラフを出し、Excel（.xlsx。assets/js/xlsx-write.js）を作って保存する。
  * サーバーの処理は無い。読むのは配布しているファイルだけ:
  *   /data/daily/stations.json            地点の一覧
  *   /data/daily/stations/{code}.csv.gz   1 地点 × 全期間（最大 0.5MB ほど）
@@ -208,9 +208,45 @@
         }
         return { head: head, body: body };
     }
-    function csv(t) {
-        var q = function (x) { return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
-        return [t.head].concat(t.body).map(function (r) { return r.map(q).join(","); }).join("\n") + "\n";
+    // 表（見出しと文字の行）を、Excel の行にする。日付は年・月・日の列に分ける（1900 年より前を Excel は日付にできない）。
+    // 時別の「時」は 1〜24（24 時はその日の終わり）
+    function dateCells(k) {
+        if (S.unit === "month") { var m = new Date(k * DAY); return [m.getUTCFullYear(), m.getUTCMonth() + 1]; }
+        var h = null, d = k;
+        if (S.unit === "hour") { h = ((k % 24) + 24) % 24 || 24; d = Math.floor((k - 1) / 24); }
+        var t = new Date(d * DAY), out = [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()];
+        return h === null ? out : out.concat(h);
+    }
+    function sheets(b, t) {
+        var wide = S.wide && S.station.length > 1, lead = wide ? 1 : 3;
+        var dates = { month: ["年", "月"], day: ["年", "月", "日"], hour: ["年", "月", "日", "時"] }[S.unit];
+        var keys = wide ? Array.from(new Set(b.rows.map(function (r) { return r.d; }))).sort(function (x, y) { return x - y; })
+            : b.rows.map(function (r) { return r.d; });
+        var value = function (x) {
+            if (x === "") return null;
+            if (!/^-?\d+(\.\d+)?$/.test(x)) return x;
+            return x.indexOf(".") >= 0 ? { n: Number(x) } : Number(x);
+        };
+        var head = dates.concat(t.head.slice(1));
+        var rows = [head].concat(t.body.map(function (r, i) {
+            var out = dateCells(keys[i]);
+            if (!wide) out.push(Number(r[1]), r[2]);
+            return out.concat(r.slice(lead).map(value));
+        }));
+        var about = ["気象庁の観測データ（" + ({ month: "1か月ごと", day: "1日ごと", hour: "1時間ごと" })[S.unit] + "）",
+            "地点: " + S.station.map(function (c) { return name(c) + "（" + c + "）"; }).join("、"),
+            "期間: " + toStr(S.from) + " から " + toStr(S.to) + " まで",
+            "項目: " + b.els.map(function (e) { return e.ja; }).join("、"),
+            "空欄は「観測していない」か「値がない」です。0 ではありません。",
+            S.strict ? "観測の足りない値（気象庁の品質情報が 4 以下）は空欄にしています。"
+                : "観測の足りない値（気象庁の品質情報が 4 以下）も入っています。平均や順位の計算では注意してください。"];
+        if (S.unit === "month") about.push("月の値は、日の値から当サイトが計算しました。気温は平均、降水量と日照時間は合計です。「日数」は計算に使った日の数です。");
+        if (S.unit === "hour") about.push("時刻は日本時間で、その時刻「まで」です。降水量と日照時間は前 1 時間の合計です。24 時はその日の終わりです。");
+        about.push("出典: 気象庁ホームページ（https://www.jma.go.jp/）。当サイトが形式を変えて集めたもので、気象庁が作成したものではありません。",
+            "利用条件: 公共データ利用規約（第1.0版）に準拠。使うときは出典と、加工したデータであることを書いてください。");
+        var widths = head.map(function (h, i) { return i < dates.length ? (i ? 5 : 7) : Math.min(30, Math.max(9, Math.round(h.length * 1.8))); });
+        return [{ name: "説明", rows: about.map(function (x) { return [x]; }), widths: [100] },
+            { name: "データ", rows: rows, widths: widths, bold: true, filter: true, freeze: [1, dates.length + (wide ? 0 : 2)] }];
     }
 
     /* ---------- 画面 ---------- */
@@ -329,7 +365,7 @@
             el("tbody", {}, t.body.slice(0, ROWS).map(function (r) { return el("tr", {}, r.map(function (v, i) { return el("td", Object.assign({ text: v }, cls(i))); })); }))
         ]);
         box.appendChild(tb);
-        if (t.body.length > ROWS) box.appendChild(el("p", { "class": "dl-sub", style: "padding:6px 12px", text: "先頭の " + ROWS + " 行です。保存する CSV には " + t.body.length.toLocaleString() + " 行すべてが入ります。" }));
+        if (t.body.length > ROWS) box.appendChild(el("p", { "class": "dl-sub", style: "padding:6px 12px", text: "先頭の " + ROWS + " 行です。保存する Excel には " + t.body.length.toLocaleString() + " 行すべてが入ります。" }));
     }
     function code(title, body, wrap) {
         var b = el("button", { type: "button", "class": "dl-soft", text: "コピー" });
@@ -341,26 +377,28 @@
     function snippets() {
         if (S.unit === "hour") return hourSnippets();
         var o = location.origin + BASE, codes = S.station, cols = S.items, a = toStr(S.from), z = toStr(S.to),
-            names = codes.map(function (c) { return name(c); }).join("・"), one = codes.length === 1;
-        var py = "import pandas as pd\n\n" +
-            "# " + names + "（1 地点 = 1 ファイル、全期間）\n" +
-            "codes = [" + codes.join(", ") + "]\n" +
-            "url = \"" + o + "stations/{}.csv.gz\"\n" +
-            "df = pd.concat(\n    pd.read_csv(url.format(c), parse_dates=[\"date\"],\n                storage_options={\"User-Agent\": \"my-analysis\"})\n    for c in codes)\n" +
-            "df = df[df[\"date\"].between(\"" + a + "\", \"" + z + "\")]\n" +
-            "print(df[[\"date\", \"station_name\", " + cols.map(function (c) { return '"' + c + '"'; }).join(", ") + "]])\n";
-        var sql = "SELECT date, station_name, " + cols.join(", ") + "\nFROM read_csv([" + codes.map(function (c) { return "\n  '" + o + "stations/" + c + ".csv.gz'"; }).join(",") + "])\nWHERE date BETWEEN '" + a + "' AND '" + z + "'\nORDER BY station_code, date;\n";
+            names = codes.map(function (c) { return name(c); }).join("・");
+        var urls = codes.map(function (c) { return o + "stations/" + c + ".nc"; });
+        var py = "import urllib.request\nimport xarray as xr\n\n" +
+            "# " + names + "（1 地点 = 1 ファイル、全期間の NetCDF）\n" +
+            "for code in [" + codes.join(", ") + "]:\n" +
+            "    url = f\"" + o + "stations/{code}.nc\"\n" +
+            "    req = urllib.request.Request(url, headers={\"User-Agent\": \"my-analysis\"})\n" +
+            "    with urllib.request.urlopen(req) as r, open(f\"{code}.nc\", \"wb\") as f:\n" +
+            "        f.write(r.read())\n" +
+            "    ds = xr.open_dataset(f\"{code}.nc\").isel(station=0).sel(time=slice(\"" + a + "\", \"" + z + "\"))\n" +
+            "    print(ds[[" + cols.map(function (c) { return '"' + c + '"'; }).join(", ") + "]].to_dataframe())\n";
         var p2 = $("dl-p2"); p2.textContent = "";
-        p2.appendChild(code("Python（pandas）", py)); p2.appendChild(code("SQL（DuckDB）", sql));
-        p2.appendChild(code("ファイルの URL", codes.map(function (c) { return o + "stations/" + c + ".csv.gz"; }).join("\n") + "\n"));
+        p2.appendChild(code("Python（xarray）", py)); p2.appendChild(code("ファイルの URL", urls.join("\n") + "\n"));
         var ask = "気象庁の観測データを使って、次のことを調べてください。\n\n【ここに知りたいことを書く。例: 猛暑日の日数は年ごとにどう変わったか】\n\n" +
             "対象: " + names + "、" + a + " から " + z + " まで\n" +
-            "データ（gzip の CSV、UTF-8、1 行 = 1 日。1 ファイルに全期間が入っています）:\n" + codes.map(function (c) { return "- " + name(c) + ": " + o + "stations/" + c + ".csv.gz"; }).join("\n") + "\n\n" +
-            "列: date（日付）、station_code（地点番号）、station_name（地点名）、tmax・tmin・tavg（最高・最低・平均気温 ℃）、precip（日降水量 mm）、sun（日照時間）、*_q（品質情報）\n" +
-            "注意:\n- 空欄は欠測です。0 として扱わないでください。\n- *_q が 4 以下の値は観測が足りないので、平均や順位に入れないでください。\n- 値の無い期間や項目があります。使った日数も書いてください。\n- Python で URL を読むときは、User-Agent を指定してください。\n" +
+            "データ（NetCDF。1 ファイルに 1 地点の全期間。単位・欠測・出典はファイルの中にあります）:\n" + codes.map(function (c) { return "- " + name(c) + ": " + o + "stations/" + c + ".nc"; }).join("\n") + "\n\n" +
+            "変数: tmax・tmin・tavg（最高・最低・平均気温 ℃）、precip（日降水量 mm）、sun（日照時間）、*_q（品質情報）。次元は station と time\n" +
+            "注意:\n- 欠測は 0 として扱わないでください。\n- *_q が 4 以下の値は観測が足りないので、平均や順位に入れないでください。\n- 値の無い期間や項目があります。使った日数も書いてください。\n- Python で URL を読むときは、User-Agent を指定してください。ファイルは丸ごと取ってから開いてください。\n" +
+            "- ファイルを開けないときは、" + codes.map(function (c) { return location.origin + "/data/station/" + c + ".json"; }).join(" と ") + " に平年値・直近の値・記録があります。\n" +
             "- 出典は「気象庁ホームページ（weather.time-j.net が加工したデータを使用）」と書いてください。\n";
         var p3 = $("dl-p3"); p3.textContent = "";
-        p3.appendChild(el("p", { "class": "dl-note", text: "選んだ地点と期間が入った頼み方の文です。ファイルを読める AI（コードを実行できるもの）に貼ってください。URL を開けない AI には、上で保存した CSV を一緒に渡します。" }));
+        p3.appendChild(el("p", { "class": "dl-note", text: "選んだ地点と期間が入った頼み方の文です。ファイルを読める AI（コードを実行できるもの）に貼ってください。URL を開けない AI には、上で保存した Excel を一緒に渡します。" }));
         p3.appendChild(code("AI への頼み方", ask, true));
     }
     function hourSnippets() {
@@ -371,7 +409,7 @@
         var py = "import pandas as pd\n\n# " + names + "（1 地点 × 1 年 = 1 ファイル）\nbase = \"" + abs + "{}/{}.csv.gz\"\nfiles = [(code, year)\n         for code in [" + S.station.join(", ") + "]\n         for year in range(" + a + ", " + z + " + 1)]\ndf = pd.concat(\n    pd.read_csv(base.format(code, year), parse_dates=[\"time\"],\n                storage_options={\"User-Agent\": \"my-analysis\"})\n    for code, year in files)\nprint(df[[\"time\", \"station_name\", " + cols + "]])\n";
         var p2 = $("dl-p2"), p3 = $("dl-p3"); p2.textContent = p3.textContent = "";
         p2.appendChild(code("Python（pandas）", py)); p2.appendChild(code("ファイルの URL", ls.join("\n") + "\n"));
-        p3.appendChild(el("p", { "class": "dl-note", text: "選んだ地点と期間が入った頼み方の文です。ファイルを読める AI（コードを実行できるもの）に貼ってください。URL を開けない AI には、上で保存した CSV を一緒に渡します。" }));
+        p3.appendChild(el("p", { "class": "dl-note", text: "選んだ地点と期間が入った頼み方の文です。ファイルを読める AI（コードを実行できるもの）に貼ってください。URL を開けない AI には、上で保存した Excel を一緒に渡します。" }));
         p3.appendChild(code("AI への頼み方", "気象庁の観測データ（1時間ごと）を使って、次のことを調べてください。\n\n【ここに知りたいことを書く。例: 夏の夜、気温が 25 ℃を下回るのは何時ごろか】\n\n対象: " + names + "、" + f + " から " + t + " まで\nデータ（gzip の CSV、UTF-8、1 行 = 1 時間）:\n" + ls.map(function (u) { return "- " + u; }).join("\n") +
             "\n\n列: time（日本時間）、station_code、station_name、temp（気温 ℃）、precip（降水量 mm）、sun（日照 時間）、wind_speed（風速 m/s）、wind_dir（風向）、humidity（湿度 %）、*_q（品質情報）\n注意:\n- time はその時刻「まで」です。気温・風・湿度はその時刻の値、降水量と日照は前 1 時間の合計です。\n- 空欄は欠測です。0 として扱わないでください。\n- *_q が 4 以下の値は観測が足りないので、統計に入れないでください。\n- 出典は「気象庁ホームページ（weather.time-j.net が加工したデータを使用）」と書いてください。\n", true));
     }
@@ -409,7 +447,7 @@
         if (!view) $("dl-sum").textContent = "読み込んでいます…";
         Promise.all(S.station.map(load)).then(function (sets) {
             if (my !== busy) return;
-            var b = build(sets), t = table(b, S.ja, S.wide); view = { b: b, t: t, sets: sets };
+            var b = build(sets), t = table(b, true, S.wide); view = { b: b, t: t, sets: sets };
             timeline(sets); chart(b); stats(b); preview(t); snippets(); warn(sets);
             var sum = $("dl-sum"); sum.textContent = "";
             sum.appendChild(el("b", { text: t.body.length.toLocaleString() + " 行" }));
@@ -436,13 +474,13 @@
         }
         document.querySelectorAll("#dl-el input").forEach(function (i) { i.checked = S.items.indexOf(i.value) >= 0; });
         document.querySelectorAll("[name=dl-unit]").forEach(function (i) { i.checked = i.value === S.unit; });
-        $("dl-wide").checked = S.wide; $("dl-ja").checked = S.ja; $("dl-strict").checked = S.strict;
+        $("dl-wide").checked = S.wide; $("dl-strict").checked = S.strict;
         $("dl-wide-l").hidden = S.station.length < 2;
     }
     function url() {
         var q = "station=" + S.station.join(",") + "&from=" + toStr(S.from) + "&to=" + toStr(S.to) + "&items=" + S.items.join(",");
         if (S.unit !== "day") q += "&unit=" + S.unit;
-        if (S.wide) q += "&wide=1"; if (S.ja) q += "&ja=1"; if (!S.strict) q += "&all=1";
+        if (S.wide) q += "&wide=1"; if (!S.strict) q += "&all=1";
         history.replaceState(null, "", "?" + q);
     }
     function track(v) { try { if (window.kaiseki) window.kaiseki.event("data", { value: v }); } catch (e) {} }
@@ -539,7 +577,7 @@
             if (was !== (S.unit === "hour")) { view = null; S.items = S.unit === "hour" ? ["temp", "precip"] : ["tmax", "tmin", "precip"]; }
             render();
         }); });
-        [["dl-wide", "wide"], ["dl-ja", "ja"], ["dl-strict", "strict"]].forEach(function (p) { $(p[0]).addEventListener("change", function () { S[p[1]] = this.checked; render(); }); });
+        [["dl-wide", "wide"], ["dl-strict", "strict"]].forEach(function (p) { $(p[0]).addEventListener("change", function () { S[p[1]] = this.checked; render(); }); });
         var tabs = Array.from(document.querySelectorAll(".dl-tabs button"));
         var show = function (t) { tabs.forEach(function (b) { var on = b === t; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; $(b.getAttribute("aria-controls")).hidden = !on; }); if (t === tabs[0] && view) chart(view.b); };
         tabs.forEach(function (t, i) {
@@ -547,12 +585,15 @@
             t.addEventListener("keydown", function (ev) { var k = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (k) { var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); show(n); } });
         });
         $("dl-save").addEventListener("click", function () {
-            // 表計算ソフトは BOM が無い UTF-8 を文字化けさせることがある。プログラム向けには付けない
-            var blob = new Blob([(S.ja ? "\ufeff" : "") + csv(view.t)], { type: "text/csv;charset=utf-8" }), a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = S.station.slice(0, 3).map(name).join("_") + (S.station.length > 3 ? "ほか" : "") + "_" + toStr(S.from) + "_" + toStr(S.to) + (S.unit === "month" ? "_月別" : S.unit === "hour" ? "_時別" : "") + ".csv";
-            document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
-            track("save_" + S.unit);
+            var button = this, v = view, unit = S.unit;
+            var file = S.station.slice(0, 3).map(name).join("_") + (S.station.length > 3 ? "ほか" : "") + "_" + toStr(S.from) + "_" + toStr(S.to) + (unit === "month" ? "_月別" : unit === "hour" ? "_時別" : "") + ".xlsx";
+            button.disabled = true;
+            new Promise(function (ok) { ok(window.XlsxWrite.build(sheets(v.b, v.t))); }).then(function (blob) {
+                var a = document.createElement("a");
+                a.href = URL.createObjectURL(blob); a.download = file;
+                document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+                track("save_" + unit);
+            }).catch(function (err) { $("dl-warn").textContent = err.message; }).then(function () { button.disabled = false; });
         });
         wireTimeline();
         var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (view) { timeline(view.sets); chart(view.b); } }, 150); });
@@ -567,7 +608,7 @@
             unit = p.get("unit") === "hour" && hindex ? "hour" : p.get("unit") === "month" ? "month" : "day",
             ids = (unit === "hour" ? ELH : EL).map(function (e) { return e.id; });
         S = {
-            last: last, unit: unit, wide: p.has("wide"), ja: p.has("ja"), strict: !p.has("all"),
+            last: last, unit: unit, wide: p.has("wide"), strict: !p.has("all"),
             station: (p.get("station") || "47662").split(",").map(Number).filter(function (c, i, a) { return byCode[c] && a.indexOf(c) === i; }).slice(0, MAX_ST),
             items: (p.get("items") || (unit === "hour" ? "temp,precip" : "tmax,tmin,precip")).split(",").filter(function (i) { return ids.indexOf(i) >= 0; }),
             to: toDay(p.get("to")), from: toDay(p.get("from"))

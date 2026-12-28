@@ -1,5 +1,5 @@
 {#
-  「条件を指定して作る」（/data/custom/）。日別の観測データを、地点・期間・項目を選んで CSV で保存する。
+  「条件を指定して作る」（/data/custom/）。日別の観測データを、地点・期間・項目を選んで Excel で保存する。
   気象データのダウンロード（/data/download/）からつなぐ。
   気象庁の「過去の気象データ・ダウンロード」でする事を、静的なファイルだけで出来るようにする。
 
@@ -9,7 +9,7 @@
   コンテキスト: dl_js_v（スクリプトの版）/ hourly_base（時別の値の置き場。空なら「1時間ごと」を出さない）
 #}
 {% extends "_layout.html" %}
-{% set description = "気象庁の観測データ（気温・降水量・日照）を、地点と期間を選んで CSV で保存。どの年にデータがあるかを見ながら選べます。登録は要りません。" %}
+{% set description = "気象庁の観測データ（気温・降水量・日照）を、地点と期間を選んで Excel で保存。どの年にデータがあるかを見ながら選べます。登録は要りません。" %}
 {% block head_extra %}
 <style>
     .dl { margin: 0 10px 28px; --t: #c2410c; --p: #1d6fb8; --s: #a16207; }
@@ -95,7 +95,7 @@
 {% block content %}
 <div class="dl" id="dl" data-hourly="{{ hourly_base }}">
     <h2>条件を指定して作る</h2>
-    <p class="lead"><a href="/data/download/">気象データのダウンロード</a> ― 気象庁の観測データを、地点と期間を選んで CSV で保存します。登録は要りません。</p>
+    <p class="lead"><a href="/data/download/">気象データのダウンロード</a> ― 気象庁の観測データを、地点と期間を選んで Excel で保存します。登録は要りません。</p>
     <noscript><p class="dl-warn">このページの操作には JavaScript が要ります。ファイルは <a href="/data/daily/">日別の観測データ</a> から直接取れます。</p></noscript>
 
     <section class="dl-pick" aria-label="選ぶ">
@@ -145,7 +145,6 @@
                     <label class="dl-opt"><input type="radio" name="dl-unit" value="day">1日ごと</label>
                     <label class="dl-opt"><input type="radio" name="dl-unit" value="month">1か月ごと</label>
                     <label class="dl-opt" id="dl-wide-l"><input type="checkbox" id="dl-wide">地点を横に並べる</label>
-                    <label class="dl-opt"><input type="checkbox" id="dl-ja">見出しを日本語に（表計算ソフト向け）</label>
                 </div>
                 <p class="dl-sub"><label style="font-weight:400;margin:0"><input type="checkbox" id="dl-strict"> 観測の足りない値（気象庁の品質情報が4以下）は空欄にする</label></p>
             </div>
@@ -156,7 +155,7 @@
 
     <section class="dl-out" aria-label="保存">
         <p id="dl-sum" aria-live="polite">読み込んでいます…</p>
-        <button type="button" class="dl-save" id="dl-save" disabled>CSV を保存</button>
+        <button type="button" class="dl-save" id="dl-save" disabled>Excel を保存</button>
     </section>
 
     <div class="dl-tabs" role="tablist">
@@ -178,8 +177,9 @@
             記事や資料に使うときは「出典: 気象庁ホームページ（当サイトが加工したデータを使用）」のように書いてください。商用にも使えます（公共データ利用規約 第1.0版）。</p>
         <p>観測所の移転や測器の交換で、同じ地点でも前後の値がそのまま比べられないことがあります。空欄は「観測していない」か「値が足りない」で、0 ではありません。
             確定値への置き換えで、あとから値が変わることがあります。</p>
-        <p>全地点の1年分や、NetCDF・Parquet は <a href="/data/daily/">日別の観測データ</a> にあります。10分ごとの値は <a href="/data/amedas/">アメダス 10 分値アーカイブ</a> にあります。</p>
+        <p>全国の月ごとのファイルや地点ごとの全期間は <a href="/data/download/">気象データのダウンロード</a> にあります。10分ごとの値は <a href="/data/amedas/">アメダス 10 分値アーカイブ</a> にあります。</p>
     </div>
 </div>
 {% endblock %}
-{% block add_script %}<script src="/js/data-download.js?v={{ dl_js_v }}" defer></script>{% endblock %}
+{% block add_script %}<script src="/js/xlsx-write.js?v={{ xlsx_js_v }}" defer></script>
+<script src="/js/data-download.js?v={{ dl_js_v }}" defer></script>{% endblock %}

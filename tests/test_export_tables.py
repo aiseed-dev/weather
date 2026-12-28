@@ -207,8 +207,8 @@ def test_download_tool_moved_to_custom_and_old_urls_are_forwarded(site):
     generate, env, _, out = site
     generate.build_data_daily(env)          # 地点の CSV と日別の頁ができる
     (generate.BASE / "assets" / "js").mkdir(parents=True)       # 版を付けるために読むスクリプト
-    (generate.BASE / "assets" / "js" / "data-download.js").write_bytes(
-        (SITE / "assets" / "js" / "data-download.js").read_bytes())
+    for js in ("data-download.js", "xlsx-write.js"):
+        (generate.BASE / "assets" / "js" / js).write_bytes((SITE / "assets" / "js" / js).read_bytes())
     generate.build_data_download(env)
     data = out.parent
     page = (data / "download" / "index.html").read_text("utf-8")
