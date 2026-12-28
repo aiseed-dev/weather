@@ -8,8 +8,12 @@
 - **期間と地点数は、項目ごとに実物から数えて書く。** 雨だけの約 370 地点と日照は、2026-08-20 から後しか無い
   （夜間の取得で埋めている途中。jma-three-pages.md）。「1,342 地点、1880 年〜」とまとめて書かない。
 - 時別は R2（`https://data.time-j.net/hourly/`）に置く。`WEATHER_HOURLY_BASE` があるときだけ、一覧と説明に出す。
-- 気象庁の既定の Python（urllib）が 403 になる件は、本人が Cloudflare の規則で直している途中。
-  例には User-Agent を付ける書き方を残す。
+- **既定の Python（urllib）が 403 になる件は、weather.time-j.net では規則で直せない。** Pages につないだドメインは、
+  こちらのゾーンのあとに pages.dev のゾーンでもう一度調べられ、そちらは設定を変えられない
+  （https://developers.cloudflare.com/waf/tools/browser-integrity-check/ 。2026-12-28 に規則を入れて確かめた）。
+  プログラム向けのファイルは R2 の `data.time-j.net` からも出す。相対の場所は同じにする（`daily/…`、`normals/…`）。
+  ファイルの URL は 1 か所の設定（`WEATHER_DATA_BASE`）で切り替えられるように作る。
+  R2 は Range にも応じるので、DuckDB などが必要な所だけ読める。
 
 
 2026-12-28。設計: Opus（Weather アプリ開発）、実装: Sonnet。
@@ -157,6 +161,8 @@
 ---
 
 ## 本人の操作（Cloudflare）
+
+> weather.time-j.net には効かない（上の見直し）。`data.time-j.net` のための規則として残す。
 
 `/data/*` だけ、ブラウザの検査（Browser Integrity Check）を切る。
 Cloudflare の weather.time-j.net のゾーン（time-j.net）→ Rules → Configuration Rules → 作成:
