@@ -1,7 +1,7 @@
 {# 平年値の配布ページ（/data/normals/）。中身は weatherlib/datasets.py の定義と実物の数 #}
 {% extends "_layout.html" %}
 {% import "data/_dataset.html" as ds %}
-{% set description = "気象庁の平年値（1991〜2020年）を地点ごと・月ごと・日ごとの CSV と Parquet で。当サイトが推定した時刻別の平年も配っています。" %}
+{% set description = "気象庁の平年値（1991〜2020年）を地点ごと・月ごと・日ごとの Excel・NetCDF・Parquet で。当サイトが推定した時刻別の平年も配っています。" %}
 {% block head_extra %}
 {% include "data/_style.html" %}
 {% include "data/_head.html" %}

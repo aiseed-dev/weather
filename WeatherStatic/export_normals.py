@@ -4,9 +4,7 @@
     dist/normals/
       normals.nc             月・年・日（NetCDF）
       hourly.nc              地点 × 月日 × 時。当サイトの推定（NetCDF。気象庁の平年値と混ぜない）
-      monthly.csv            地点 × 月
-      annual.csv             地点
-      daily.csv.gz           地点 × 月日
+      normals.nc             月・年・日の平年値（NetCDF）
       daily.parquet          同じ（polars があるとき）
       hourly.parquet         地点 × 月日の 24 時間。当サイトが時別値から計算した推定（polars があるとき）
       meta.json              地点数などの、実物から数えた値（頁と catalog が使う）
@@ -65,7 +63,8 @@ def pending(master: Path, out: Path) -> bool:
     except (OSError, ValueError):
         return True
     return (state.get("signature") != signature(master) or state.get("parquet") != have_polars()
-            or state.get("netcdf") != NC_FORMAT or not (out / "normals.nc").is_file())
+            or state.get("netcdf") != NC_FORMAT or not (out / "normals.nc").is_file()
+            or (out / "monthly.csv").exists())                     # 2026-12-28 にやめた CSV を消す
 
 
 def have_polars() -> bool:
@@ -281,11 +280,7 @@ def export(master: Path, out: Path) -> dict:
         plan = (obj.get("sample") or {}).get("plan")
         plans["all_days" if plan in ("obs-all-days", "full") else "sample_days"] += 1
 
-    files = {"monthly.csv": csv_bytes(datasets.NORMALS_MONTHLY_COLUMNS, monthly),
-             "daily.csv.gz": gzip.compress(csv_bytes(datasets.NORMALS_DAILY_COLUMNS, daily),
-                                           compresslevel=6, mtime=0)}
-    if annual:                  # 年の値を持たない元データ（手元の見本）では、見出しだけのファイルを出さない
-        files["annual.csv"] = csv_bytes(datasets.NORMALS_ANNUAL_COLUMNS, annual)
+    files = {}
     meta = {"attribution": datasets.ATTRIBUTION, "license": datasets.LICENSE,
             "source": "気象庁の平年値 1991–2020"}
     polars = have_polars()
@@ -297,7 +292,7 @@ def export(master: Path, out: Path) -> dict:
                 "note": "気象庁の平年値ではありません。気象庁の日平均の平年値と時別値をもとに "
                         "weather.time-j.net が計算した推定です。h24 は翌日 0 時の値。単位は℃。",
                 "attribution": datasets.CITATION_ESTIMATE, "license": datasets.LICENSE})
-    for fname in ("annual.csv", "daily.parquet", "hourly.parquet"):
+    for fname in ("monthly.csv", "annual.csv", "daily.csv.gz", "daily.parquet", "hourly.parquet"):
         if fname not in files:
             (out / fname).unlink(missing_ok=True)
     for fname, data in files.items():

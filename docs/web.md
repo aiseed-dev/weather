@@ -65,10 +65,10 @@
 | `/gfs-guide/` | 1 | **GFS の天気図を探す人の案内**（GFS とは・掲載終了・予報図を見られる外部サイト（NOAA MAG・Windy・NCEP の資料）・アプリは ECMWF で GFS は描かないこと）。旧サイトの `/Gfs/…` の行き先。予報図は載せない。`/gfs/` に置かないのは転送の `/gfs/*` が自分にも当たるから | generate（`build_gfs_guide`） | 毎時 |
 | `/data/` | 1 ＋ `.md`・`llms.txt`・`catalog.json` | **データの入口**。データセットの一覧・早見・決まり・約束。下の「データの入口」 | generate（`build_data_portal`） | 10 分（中身が同じ説明は書き換えない） |
 | `/data/normals/` | 1 ＋ 配布ファイル | 平年値 1991–2020（月・年・日）と、時刻別の気温の平年（**当サイトの推定**） | generate（`build_data_normals`、書き出しは export_normals） | 元の平年値が変わったとき |
-| `/data/stations.csv`・`/data/station/{番号}.json` | 一覧 3 ＋ 地点ごと 約 1,342 | 番号の対応と、1 地点を 1 回で読める JSON | generate（`build_data_stations`、書き出しは export_stations） | 日別値・観測所の情報が変わったとき |
+| `/data/stations.json`・`.xlsx`・`/data/station/{番号}.json` | 一覧 2 ＋ 地点ごと 約 1,342 | 番号の対応と、1 地点を 1 回で読める JSON | generate（`build_data_stations`、書き出しは export_stations） | 日別値・観測所の情報が変わったとき |
 | `/data/daily/` | 1 ＋ 配布ファイル | **日別の観測データ**（気温・降水・日照、1880 年〜、廃止地点を含む。年ごと・地点ごとの NetCDF・Parquet・CSV） | generate（書き出しは export_dist → export_tables） | ストアの更新時 |
 | `/data/download/` | 1 | **気象データのダウンロード**。配っているファイルへの入口。前にこの URL にあった道具の引数（`?station=` など）が付いていれば `/data/custom/` へ送る。地点の CSV が無いサーバーでは作らない | generate（`build_data_download`） | 毎時 |
-| `/data/custom/` | 1 | **条件を指定して作る**。地点・期間・項目を選んで CSV を保存する。気象庁の「過去の気象データ・ダウンロード」の代わり。すべてブラウザの中（`assets/js/data-download.js`）で、読むのは `/data/daily/stations/{code}.csv.gz` だけ。選んだ内容は URL に入る。環境変数 `WEATHER_HOURLY_BASE` に時別の値の置き場（`index.json` と `{code}/{年}.csv.gz`）を入れると「1時間ごと」が出る | generate（`build_data_download`） | 毎時 |
+| `/data/custom/` | 1 | **条件を指定して作る**。地点・期間・項目を選んで Excel を保存する（書き出しは `assets/js/xlsx-write.js`）。気象庁の「過去の気象データ・ダウンロード」の代わり。すべてブラウザの中（`assets/js/data-download.js`）で、読むのは `/data/daily/stations/{code}.csv.gz` だけ。選んだ内容は URL に入る。環境変数 `WEATHER_HOURLY_BASE` に時別の値の置き場（`index.json` と `{code}/{年}.csv.gz`）を入れると「1時間ごと」が出る | generate（`build_data_download`） | 毎時 |
 | `/data/amedas/` | 1 ＋ 配布ファイル | **アメダス 10 分値アーカイブ**（半月ごとの NetCDF・索引・地点一覧） | generate | 10 分 |
 
 ### 過去の記録のページ（枠 ＋ 月ごとのデータ）
@@ -168,7 +168,7 @@ schema.org の JSON-LD を作る。`/data/daily/` の例と `amedas-latest.json`
 
 pandas・DuckDB・表計算ソフトの人は NetCDF をそのまま使いにくいので、`export_tables.py` が
 NetCDF から年ごとの Parquet（全地点 × 1 年、最大約 2MB）、地点ごとの `.csv.gz`
-（最大約 0.5MB）、`stations.csv` を作る。列の定義は `export_tables.py` の `COLUMNS` だけに
+（最大約 0.5MB。`/data/custom/` の道具が中で読む。案内には出さない）を作る。列の定義は `export_tables.py` の `COLUMNS` だけに
 書き、頁の列の表もそこから作る。ファイルの一覧は `manifest.json` の `tables`
 （path・bytes・sha256。今までの鍵は変えていない）。
 

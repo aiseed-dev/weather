@@ -4,7 +4,7 @@
 #}
 {% extends "_layout.html" %}
 {% import "data/_dataset.html" as ds %}
-{% set description = "気象庁の日別値（最高・最低・平均気温、降水量、日照時間）" ~ coverage[:4] ~ " 年からの分を、年ごと・地点ごとの NetCDF・Parquet・CSV で配っています。pandas・DuckDB・Excel で読めます。" %}
+{% set description = "気象庁の日別値（最高・最低・平均気温、降水量、日照時間）" ~ coverage[:4] ~ " 年からの分を、年ごと・地点ごとの NetCDF・Parquet・Excel で配っています。xarray・pandas・DuckDB・Excel で読めます。" %}
 {% block head_extra %}
 <style>
     .ab { margin: 0 10px 24px; max-width: 56em; }
@@ -50,12 +50,12 @@
     </p>
     <ul>
         <li><strong>Parquet</strong>（年ごと = 全地点 × 1 年）… プログラムで、たくさんの地点をまとめて調べる</li>
-        <li><strong>CSV</strong>（地点ごと = 1 地点 × 全期間、gzip で圧縮）… 1 つの地点を長い期間で見る。表計算ソフトでも開けます</li>
-        <li><strong>NetCDF</strong>（年ごと・地点ごと）… 気象や研究の道具で使う</li>
+        <li><strong>Excel</strong>（地点ごと = 1 地点 × 全期間）… 表計算ソフトで開く。前の月の終わりまで</li>
+        <li><strong>NetCDF</strong>（年ごと・地点ごと）… プログラム・AI・研究の道具で使う</li>
     </ul>
 
     {% if has_download %}
-    <p><strong><a href="/data/download/">気象データのダウンロード</a></strong>から、地点と期間を指定して、必要な分だけの CSV も作れます。</p>
+    <p><strong><a href="/data/download/">気象データのダウンロード</a></strong>から、地点と期間を指定して、必要な分だけの Excel も作れます。</p>
     {% endif %}
 
     <div class="ab-note">
@@ -82,10 +82,9 @@
     {% endif %}
 
     <h3>読み方</h3>
-    <p>表のファイル（Parquet・CSV）は、<strong>1 行が「1 つの地点の 1 日」</strong>です。下の例は
+    <p>表のファイル（Parquet・Excel）は、<strong>1 行が「1 つの地点の 1 日」</strong>です。下の例は
         東京（地点番号 47662）を読んでいます。ほかの地点の番号は下の一覧か
-        {% if stations_csv %}<a href="/data/daily/stations.csv">stations.csv</a>{% else %}stations.json{% endif %}
-        で調べられます。</p>
+        <a href="/data/daily/stations.json">stations.json</a> で調べられます。</p>
 
     {% if entry %}
     <p>Python の標準の名乗り（User-Agent）は、このサイトの配信元に断られます。pandas の例のように、名乗りを付けてください。
@@ -96,17 +95,8 @@
     {% endfor %}
     {% endif %}
 
-    <h4>Excel で開く</h4>
-    <ol>
-        <li>下の一覧から、地点の <code>.csv.gz</code> をダウンロードします。</li>
-        <li>圧縮を展開して <code>.csv</code> にします（7-Zip などの展開ソフトを使います）。</li>
-        <li>ファイルをそのままダブルクリックすると、日本語が文字化けすることがあります。Excel の
-            「データ」→「テキストまたは CSV から」で選び、文字コードに「UTF-8」を指定して読み込んでください。</li>
-    </ol>
-
     <h3>表のファイルの列</h3>
-    <p>Parquet と CSV は、列の名前と順番が同じです。値がないところは、CSV では空欄、
-        Parquet では null（値なし）です。その地点のその日の気温・降水量・日照がどれも
+    <p>Parquet の列です。値がないところは null（値なし）で、Excel では空欄、NetCDF では欠測値です。その地点のその日の気温・降水量・日照がどれも
         ないときは、行そのものがありません。</p>
     <div class="scroll">
     <table>
@@ -119,15 +109,6 @@
     </div>
     <p>日照時間（<code>sun</code>）と時刻の列（<code>tmax_time</code>・<code>tmin_time</code>）は、
         最近の分にしか入っていません。それより前は空欄です。</p>
-
-    <details>
-        <summary>地点の一覧（stations.csv）の列</summary>
-        <ul>
-            {% for name, meaning in station_columns %}
-            <li><code>{{ name }}</code> … {{ meaning }}</li>
-            {% endfor %}
-        </ul>
-    </details>
 
     <h3>品質情報（_q の列）の読み方</h3>
     <p>気象庁が値ごとに付けている「どのくらい頼れるか」の目印です。数が大きいほど頼れます。</p>
@@ -154,7 +135,7 @@
 
     <h3>地点ごと（1 地点 × 全期間）</h3>
     <p>府県ごとに並べています。灰色は廃止された地点です。一覧は
-        {% if stations_csv %}<a href="/data/daily/stations.csv">stations.csv</a>・{% endif %}<a href="/Data/Daily/stations.json">stations.json</a>（コード・名前・緯度経度・期間）にもあります。
+        <a href="/Data/Daily/stations.json">stations.json</a>（コード・名前・緯度経度・期間）にもあります。
         ファイルの大きさと中身の確認用の値（sha256）は <a href="/data/daily/manifest.json">manifest.json</a> にあります。</p>
     {% for g in groups %}
     <details>
@@ -165,7 +146,7 @@
             <tr{% if not s.active %} class="ended"{% endif %}>
                 <td>{{ s.name or s.code }}{% if not s.active %}（廃止）{% endif %}<br><small>{{ s.code }}</small></td>
                 <td>{{ s.first }} 〜<wbr> {{ s.last }}</td>
-                <td class="files">{% if s.csv_size %}<span><a href="/data/daily/{{ s.csv }}">CSV</a> <small>{{ s.csv_size }}</small></span>{% endif %}
+                <td class="files">{% if s.xlsx %}<span><a href="/data/daily/stations/{{ s.code }}.xlsx" download>Excel</a> <small>{{ s.xlsx }}</small></span>{% endif %}
                     <span><a href="/Data/Daily/{{ s.path }}">NetCDF</a> <small>{{ s.size }}</small></span></td>
             </tr>
             {% endfor %}

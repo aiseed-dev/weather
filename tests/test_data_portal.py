@@ -76,18 +76,24 @@ def inputs(tree):
 def test_normals_keeps_names_of_daily_and_drops_empty_feb29(tree):
     info = en.export(tree / "master", tree / "dist" / "normals")
     out = tree / "dist" / "normals"
-    rows = list(csv.DictReader((out / "monthly.csv").open(encoding="utf-8")))
-    assert list(rows[0]) == ["station_code", "station_name", "month", "tavg", "tmax", "tmin", "precip", "sun"]
-    assert rows[0]["tavg"] == "5.4" and rows[1]["tavg"] == "" and rows[0]["sun"] == ""
+    netCDF4 = pytest.importorskip("netCDF4")
+    with netCDF4.Dataset(out / "normals.nc") as ds:
+        assert ds["tavg_month"][0, 0] == pytest.approx(5.4)
+        assert ds["tavg_month"][0, 1] is np.ma.masked and ds["sun_month"][0, 0] is np.ma.masked
+    assert not list(out.glob("*.csv*"))                     # CSV は 2026-12-28 にやめた
     assert info["feb29_rows"] == 0
     assert not en.pending(tree / "master", out)          # 元が同じなら走らせない
 
 
-def test_normals_without_polars_makes_csv_only(tree, monkeypatch):
+def test_normals_without_polars_makes_netcdf_only_and_removes_old_csv(tree, monkeypatch):
     monkeypatch.setattr(en, "have_polars", lambda: False)
     out = tree / "dist" / "normals"
+    out.mkdir(parents=True)
+    for old in ("monthly.csv", "annual.csv", "daily.csv.gz"):
+        (out / old).write_text("old")
     en.export(tree / "master", out)
-    assert (out / "daily.csv.gz").is_file() and not (out / "daily.parquet").exists()
+    assert (out / "normals.nc").is_file() and not (out / "daily.parquet").exists()
+    assert not list(out.glob("*.csv*"))
 
 
 def test_records_follow_quality_rule_and_state_periods(tree):
@@ -172,7 +178,7 @@ def test_headers_do_not_repeat_the_same_header():
             rules.append(current)
         elif line.strip():
             current[1].append(line.split(":")[0].strip())
-    for path in ("/data/daily/stations/1.csv.gz", "/data/stations.csv", "/data/station/1.json",
+    for path in ("/data/daily/stations/1.csv.gz", "/data/stations.json", "/data/station/1.json",
                  "/data/world/x.json", "/data/amedas/index.json", "/data/amedas/archive/2026/08-2.nc",
                  "/data/daily/index.md", "/llms.txt"):
         got = [h for pat, hs in rules if re.fullmatch(re.escape(pat).replace(r"\*", ".*"), path) for h in hs]
@@ -180,21 +186,15 @@ def test_headers_do_not_repeat_the_same_header():
         assert "Access-Control-Allow-Origin" in got
 
 
-def test_annual_file_is_omitted_when_the_source_has_no_year(tmp_path):
-    """年の値が無い元データで、見出しだけの annual.csv を配らない（前に作ったものも消す）。"""
-    src = tmp_path / "master" / "normals"
-    src.mkdir(parents=True)
-    body = {"name": "あ", "monthly": {"tavg": [10] * 12}}
-    (src / "1.json").write_text(json.dumps(body), encoding="utf-8")
-    out = tmp_path / "out"
-    out.mkdir()
-    (out / "annual.csv").write_text("old")
-    en.export(tmp_path / "master", out)
-    assert not (out / "annual.csv").exists()
-    body["monthly"]["year"] = {"tavg": 101}
-    (src / "1.json").write_text(json.dumps(body), encoding="utf-8")
-    en.export(tmp_path / "master", out)
-    assert (out / "annual.csv").read_text(encoding="utf-8").splitlines()[1] == "1,あ,10.1,,,,"
+def test_station_list_drops_the_old_csv_and_keeps_changes_in_json(tree):
+    out = tree / "dist" / "stations"
+    out.mkdir(parents=True, exist_ok=True)
+    for old in ("stations.csv", "station_changes.csv"):
+        (out / old).write_text("old")
+    assert es.pending(inputs(tree), ORIGIN)
+    assert es.export(inputs(tree), ORIGIN, 100) == 0
+    assert not list(out.glob("*.csv"))
+    assert json.loads((out / "stations.json").read_text(encoding="utf-8"))["changes"] == []
 
 
 def test_station_list_tells_when_each_element_starts():
@@ -228,10 +228,12 @@ def test_normals_netcdf_has_the_same_values_as_the_csv(tree):
         assert list(ds["station_code"][:]) == [47662] and ds["station_name"][0] == "東京"
         assert ds.period == "1991-2020" and "気象庁" in ds.attribution and ds.license
         assert ds["tavg_month"].units == "degC" and ds["precip_year"].units == "mm"
-        for r in csv.DictReader((out / "monthly.csv").open(encoding="utf-8")):
+        nml = json.loads((tree / "master" / "normals" / "47662.json").read_text())
+        for row in en.monthly_rows(47662, "東京", nml):
+            r = dict(zip(datasets.names(datasets.NORMALS_MONTHLY_COLUMNS), row))
             for e in datasets.NORMAL_ELEMENTS:
                 v = ds[f"{e}_month"][0, int(r["month"]) - 1]
-                assert ("" if v is np.ma.masked else f"{v:.1f}") == r[e], (r["month"], e)
+                assert (None if v is np.ma.masked else round(float(v), 1)) == r[e], (r["month"], e)
         assert ds["tavg_year"][0] == pytest.approx(15.8) and ds["precip_year"][0] is np.ma.masked
         assert ds["tmin_day"][0, 1, 0] == pytest.approx(2.0)
         assert ds["tmin_day"][0, 1, 28] is np.ma.masked          # 元に値の無い 2 月 29 日

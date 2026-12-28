@@ -82,7 +82,7 @@
     </table>
 </div>
 {% include "partials/_data_box.html" %}
-{# 保存する CSV（/data/normals/monthly.csv のこの地点の行と同じ。サーバーで作って埋める） #}
+{# 保存する CSV（この地点の月別の平年値。サーバーで作って埋める） #}
 <script type="application/json" id="normals-csv">{{ normals_csv | tojson }}</script>
 <p>気象庁の過去の気象データ検索のページへのリンク：<a href="{{ st.etrn_url }}" target="_blank">平年値</a></p>
 

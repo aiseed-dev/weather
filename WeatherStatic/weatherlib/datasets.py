@@ -23,7 +23,7 @@ def _base(env: str, default: str) -> str:
 # ページの URL の元と、プログラムが読むデータファイルの URL の元は、別の設定にする。
 # weather.time-j.net（Pages の独自ドメイン）は Python の標準の User-Agent を断る設定を外せないので、
 # データファイルは後で R2（data.time-j.net）から配る見込み。そのときは WEATHER_DATA_BASE だけを変える
-# （相対パス daily/…・normals/…・stations.csv は同じ）。catalog.json・llms.txt・.md・JSON-LD・例の
+# （相対パス daily/…・normals/…・stations.json は同じ）。catalog.json・llms.txt・.md・JSON-LD・例の
 # コードに書くデータファイルの URL は、すべて DATA_BASE から作る
 SITE_ORIGIN = _base("WEATHER_SITE_ORIGIN", "https://weather.time-j.net")
 DATA_BASE = _base("WEATHER_DATA_BASE", "https://weather.time-j.net/data")
@@ -75,8 +75,9 @@ CONVENTIONS = {
     "amedas": (
         "アメダス番号（amedas）は 5 桁の別の番号です（例: 東京は station_code 47662、アメダス番号 44132）。"
         "10 分値と amedas-latest.json の鍵はこちらです。移転などで変わることがあるので、長い期間の統計には"
-        f" station_code を使います。対応は {data_url('stations.csv')} にあります。"),
-    "missing": "値がないところは、CSV では空欄、Parquet・JSON では null です。0 ではありません。",
+        f" station_code を使います。対応は {data_url('stations.json')} にあります。"),
+    "missing": ("値がないところは、NetCDF では欠測値（_FillValue）、Excel では空欄、Parquet・JSON では null です。"
+                "0 ではありません。1 時間ごとの CSV では空欄です。"),
     "quality": (
         "日別値の品質（_q の列）: 8 = 正常値、5 = 準正常値、4 = 資料不足値。4 以下は、平均や順位の計算から"
         "外します（_q が空欄の値は使えます）。10 分値の _q は意味が違い、0 が正常です。"),
@@ -89,14 +90,14 @@ CONVENTIONS = {
 
 # 使う人が「何をしたいか」から引ける早見
 GOALS = (
-    ("1 つの地点の昔の気温・降水量を調べる", "daily", "地点ごとの CSV（stations/{code}.csv.gz）"),
+    ("1 つの地点の昔の気温・降水量を調べる", "daily", "地点ごとの NetCDF（stations/{code}.nc）・Excel（{code}.xlsx）"),
     ("ある 1 年の全国の地点を比べる", "daily", "年ごとの Parquet（years/{year}.parquet）"),
     ("1 時間ごとの値を調べる", "hourly", "地点 × 年の CSV（{code}/{year}.csv.gz）"),
-    ("平年と比べる（平年差を出す）", "normals", "monthly.csv・daily.parquet を station_code で結ぶ"),
+    ("平年と比べる（平年差を出す）", "normals", "normals.nc・daily.parquet を station_code で結ぶ"),
     ("時刻ごとの平年（当サイトの推定）と比べる", "normals-hourly", "hourly.parquet"),
     ("この 9 日より前の 10 分値を見る", "amedas-10min", "半月ごとの NetCDF"),
     ("いまの値を知る", "latest", "amedas-latest.json"),
-    ("地点の番号・名前・位置を調べる", "stations", "stations.csv"),
+    ("地点の番号・名前・位置を調べる", "stations", "stations.json・stations.xlsx"),
 )
 
 # ---------------------------------------------------------------- 列の定義
@@ -238,11 +239,13 @@ DATASETS = (
             "ダウンロードしてから読んでください。",
         ),
         "examples": (
-            {"title": "pandas で 1 つの地点（東京 47662）を読む", "lang": "python", "code":
-                "import pandas as pd\n\n" + _UA + '\n'
-                'url = "{data}/daily/stations/{code}.csv.gz"\n'
-                'df = pd.read_csv(url, storage_options=ua, parse_dates=["date"], index_col="date")\n'
-                'print(df[["tmax", "tmin", "precip"]].tail())'},
+            {"title": "xarray で 1 つの地点（東京 47662）を読む", "lang": "python", "code":
+                'import urllib.request\nimport xarray as xr\n\n'
+                'req = urllib.request.Request("{data}/daily/stations/{code}.nc",\n'
+                '                             headers={{"User-Agent": "my-analysis"}})\n'
+                'open("{code}.nc", "wb").write(urllib.request.urlopen(req).read())   # 丸ごと取ってから開く\n'
+                'ds = xr.open_dataset("{code}.nc").isel(station=0)\n'
+                'print(ds[["tmax", "tmin", "precip"]].to_dataframe()[["tmax", "tmin", "precip"]].tail())'},
             {"title": "pandas で 1 年分（全地点）を読む（pyarrow が要ります）", "lang": "python", "code":
                 "import pandas as pd\n\n" + _UA + '\n'
                 'url = "{data}/daily/years/{year}.parquet"\n'
@@ -267,18 +270,13 @@ DATASETS = (
                 '    ORDER BY days DESC, station_code\n'
                 '    LIMIT 10\n'
                 '""").show()'},
-            {"title": "DuckDB で、何年分かを地点の一覧と結ぶ", "lang": "python", "code":
-                'import duckdb\n\n'
-                'base = "{data}/daily"\n'
-                'urls = [f"{{base}}/years/{{y}}.parquet" for y in range({year0}, {year1})]\n'
-                'duckdb.sql(f"""\n'
-                '    SELECT year(d.date) AS year, s.station_name, s.lat, s.lon, max(d.tmax) AS tmax\n'
-                '    FROM read_parquet({{urls}}) AS d\n'
-                "    JOIN '{{base}}/stations.csv' AS s USING (station_code)\n"
-                '    WHERE d.station_code = {code}\n'
-                '    GROUP BY ALL\n'
-                '    ORDER BY year\n'
-                '""").show()'},
+            {"title": "pandas で、ある年の最高気温に府県と緯度経度を付ける", "lang": "python", "code":
+                "import json, urllib.request\nimport pandas as pd\n\n" + _UA + '\n'
+                'req = urllib.request.Request("{data}/stations.json", headers=ua)\n'
+                's = pd.DataFrame(json.load(urllib.request.urlopen(req))["stations"])\n'
+                'd = pd.read_parquet("{data}/daily/years/{year}.parquet", storage_options=ua)\n'
+                'top = d.groupby("station_code", as_index=False)["tmax"].max().nlargest(10, "tmax")\n'
+                'print(top.merge(s[["station_code", "name", "pref", "lat", "lon"]], on="station_code"))'},
             {"title": "NetCDF を読む（ファイルをダウンロードしてから）", "lang": "python", "code":
                 'import netCDF4\nfrom datetime import date, timedelta\n\n'
                 'ds = netCDF4.Dataset("{code}.nc")      # scale_factor と _FillValue は自動で適用される\n'
@@ -301,20 +299,31 @@ DATASETS = (
             "日最高・最低気温の平年値は、時刻別の平年（当サイトの推定）の最高・最低とは一致しません。",
         ),
         "examples": (
-            {"title": "pandas で、ある地点の月別の平年値を読む", "lang": "python", "code":
-                "import pandas as pd\n\n" + _UA + '\n'
-                'nm = pd.read_csv("{data}/normals/monthly.csv", storage_options=ua)\n'
-                'print(nm[nm["station_code"] == {code}][["month", "tavg", "tmax", "tmin", "precip"]])'},
+            {"title": "xarray で、ある地点の月別の平年値を読む", "lang": "python", "code":
+                'import urllib.request\nimport xarray as xr\n\n'
+                'def get(path):\n'
+                '    req = urllib.request.Request("{data}/" + path, headers={{"User-Agent": "my-analysis"}})\n'
+                '    name = path.rsplit("/", 1)[-1]\n'
+                '    open(name, "wb").write(urllib.request.urlopen(req).read())   # 丸ごと取ってから開く\n'
+                '    return name\n\n'
+                'n = xr.open_dataset(get("normals/normals.nc"))\n'
+                'one = n.isel(station=list(n["station_code"].values).index({code}))\n'
+                'for v in ("tavg_month", "tmax_month", "tmin_month", "precip_month"):\n'
+                '    print(v, one[v].values.round(1))              # 1〜12 月'},
             {"title": "ある年の月平均気温を平年と比べる", "lang": "python", "code":
-                "import pandas as pd\n\n" + _UA + '\n'
-                'base = "{data}"\n'
-                'd = pd.read_csv(f"{{base}}/daily/stations/{code}.csv.gz", storage_options=ua,\n'
-                '                parse_dates=["date"])\n'
-                'd = d[(d["date"].dt.year == {year}) & ~(d["tavg_q"] <= 4)]   # 資料不足値を除く\n'
-                'm = d.groupby(d["date"].dt.month)["tavg"].agg(["mean", "count"])\n'
-                'n = pd.read_csv(f"{{base}}/normals/monthly.csv", storage_options=ua)\n'
-                'n = n[n["station_code"] == {code}].set_index("month")["tavg"]\n'
-                'print(m.assign(normal=n, diff=(m["mean"] - n).round(1)).round(1))   # count は使った日数'},
+                'import urllib.request\nimport xarray as xr\n\n'
+                'def get(path):\n'
+                '    req = urllib.request.Request("{data}/" + path, headers={{"User-Agent": "my-analysis"}})\n'
+                '    name = path.rsplit("/", 1)[-1]\n'
+                '    open(name, "wb").write(urllib.request.urlopen(req).read())   # 丸ごと取ってから開く\n'
+                '    return name\n\n'
+                'd = xr.open_dataset(get("daily/stations/{code}.nc")).isel(station=0).sel(time="{year}")\n'
+                't = d["tavg"].where(~(d["tavg_q"] <= 4))             # 資料不足値を除く\n'
+                'm = t.groupby("time.month")\n'
+                'n = xr.open_dataset(get("normals/normals.nc"))\n'
+                'n = n["tavg_month"].isel(station=list(n["station_code"].values).index({code}))\n'
+                'print((m.mean() - n).round(1).to_series())           # 平年差\n'
+                'print(m.count().to_series())                         # 使った日数'},
             {"title": "DuckDB で、日ごとの平年差", "lang": "python", "code":
                 'import duckdb\n\n'
                 'duckdb.sql("""\n'
@@ -424,9 +433,12 @@ DATASETS = (
         ),
         "examples": (
             {"title": "名前から番号を引く", "lang": "python", "code":
-                "import pandas as pd\n\n" + _UA + '\n'
-                's = pd.read_csv("{data}/stations.csv", storage_options=ua, dtype={{"amedas": str}})\n'
-                'print(s[s["name"] == "東京"][["station_code", "amedas", "pref", "first", "last"]])'},
+                'import json, urllib.request\n\n'
+                'req = urllib.request.Request("{data}/stations.json",\n'
+                '                             headers={{"User-Agent": "my-analysis"}})\n'
+                'for s in json.load(urllib.request.urlopen(req))["stations"]:\n'
+                '    if s["name"] == "東京":\n'
+                '        print(s["station_code"], s["amedas"], s["pref"], s["first"], s["last"])'},
             {"title": "1 地点の JSON を読む", "lang": "python", "code":
                 'import json, urllib.request\n\n'
                 'req = urllib.request.Request("{data}/station/{code}.json",\n'

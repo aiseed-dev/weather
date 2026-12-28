@@ -2004,6 +2004,7 @@ def build_data_daily_files() -> None:
     for dst in (out / "months").glob("*.nc"):         # 作らなくなった月は、公開の側からも消す
         if not (DAILY_DIST / "months" / dst.name).is_file():
             dst.unlink()
+    (out / "stations.csv").unlink(missing_ok=True)    # やめた CSV は公開の側からも消す
     print(f"  [data] {DAILY_URL}/: 配布ファイルを写しました（今回 {n_copied}）")
 
 
@@ -2017,6 +2018,9 @@ def render_data_daily(env: Environment, entry: dict | None) -> None:
     def fmt(n: int) -> str:
         return f"{n / 1024 / 1024:.1f} MB" if n >= 1024 * 1024 else f"{n / 1024:.0f} KB"
 
+    def fmt_file(p: Path) -> str | None:
+        return fmt(p.stat().st_size) if p.is_file() else None
+
     # 表のファイルは、作り終えて manifest に載ったものだけリンクする
     tables = {t["path"]: fmt(t["bytes"]) for t in man.get("tables", [])}
     years = [{**y, "size": fmt(y["bytes"]), "parquet": f"years/{y['year']}.parquet",
@@ -2028,17 +2032,15 @@ def render_data_daily(env: Environment, entry: dict | None) -> None:
     for s_ in sorted(st, key=lambda x: (x.get("kana") or x.get("name") or "")):
         groups.setdefault(s_.get("prec_no") or 999, []).append(
             {**s_, "size": fmt(sizes.get(s_["code"], 0)),
-             "csv": f"stations/{s_['code']}.csv.gz",
-             "csv_size": tables.get(f"stations/{s_['code']}.csv.gz")})
+             "xlsx": fmt_file(DAILY_DIST / "stations" / f"{s_['code']}.xlsx")})
     pref_groups_ = [{"name": pref_of.get(k, "府県の分からない地点"), "stations": v}
                     for k, v in sorted(groups.items())]
     import export_tables            # 列の定義（頁の表とファイルで同じものを使う）
     write(f"{DAILY_URL}/index.html", env.get_template("data/daily.html").render(
         entry=entry, **_page_extra([entry]),
         has_download=any((DAILY_DIST / "stations").glob("*.csv.gz")),
-        columns=export_tables.COLUMNS, station_columns=export_tables.STATION_COLUMN_DOCS,
-        stations_csv="stations.csv" in tables,
-        page_title="日別の観測データ（NetCDF・Parquet・CSV）", nav_active="data",
+        columns=export_tables.COLUMNS,
+        page_title="日別の観測データ（Excel・NetCDF・Parquet）", nav_active="data",
         element_head=portal.ELEMENT_HEAD, element_rows=portal.element_rows,
         build_year=datetime.now().year, coverage=man["coverage"], years=years,
         groups=pref_groups_, n_stations=len(st),
@@ -2071,7 +2073,7 @@ def build_data_download(env: Environment) -> None:
         ("日別の観測データ", f"/{DAILY_URL}/", "地点ごとの CSV、年ごとの Parquet・NetCDF", f"{DAILY_URL}/index.html"),
         ("アメダス 10 分値", f"/{AMEDAS_URL}/", "半月ごとの NetCDF", f"{AMEDAS_URL}/index.html"),
         ("平年値", "/data/normals/", "月・年・日", "data/normals/index.html"),
-        ("観測所の一覧", "/data/stations.csv", "CSV", "data/stations.csv"),
+        ("観測所の一覧", "/data/stations.xlsx", "Excel", "data/stations.xlsx"),
     ) if (PUBLIC / siteurl.path(made)).is_file()]
     write("data/download/index.html", env.get_template("data/download.html").render(
         page_title="気象データのダウンロード", nav_active="data", build_year=datetime.now().year, links=links))
@@ -2122,6 +2124,7 @@ def build_data_normals() -> None:
         import export_normals
         if export_normals.pending(MASTER, NORMALS_DIST):
             _run_export("export_normals.py", ["--master", str(MASTER), "--out", str(NORMALS_DIST)], "平年値")
+        # CSV の 3 本は 2026-12-28 にやめた。名前を残すのは、公開の側から消すため
         n = _sync_dir(NORMALS_DIST, PUBLIC / "data" / "normals",
                       names=["normals.nc", "hourly.nc", "monthly.csv", "annual.csv", "daily.csv.gz",
                              "daily.parquet", "hourly.parquet"])
@@ -2131,7 +2134,7 @@ def build_data_normals() -> None:
 
 
 def build_data_stations(targets: list) -> None:
-    """観測所の一覧と、地点ごとの JSON（/data/stations.csv・/data/station/{code}.json）。"""
+    """観測所の一覧と、地点ごとの JSON（/data/stations.json・/data/station/{code}.json）。"""
     try:
         import export_stations
         STATIONS_DIST.mkdir(parents=True, exist_ok=True)
@@ -2146,6 +2149,7 @@ def build_data_stations(targets: list) -> None:
             _run_export("export_stations.py", ["--origin", datasets.SITE_ORIGIN, "--out", str(STATIONS_DIST),
                                                "--budget", str(TABLES_BUDGET)], "観測所の一覧")
         out = PUBLIC / "data"
+        # CSV の 2 本は 2026-12-28 にやめた。名前を残すのは、公開の側から消すため
         n = _sync_dir(STATIONS_DIST, out, names=["stations.csv", "stations.json", "station_changes.csv"])
         n += _sync_dir(STATIONS_DIST / "station", out / "station", pattern="*.json")
         print(f"  [data] data/stations・station/: 今回写したもの {n}")

@@ -80,7 +80,7 @@ def read_csv(path: Path) -> pl.DataFrame:
 def outputs(out: Path) -> dict[str, bytes]:
     return {p: (out / p).read_bytes() for p in
             ("years/2024.parquet", "stations/47662.csv.gz", "stations/91.csv.gz",
-             "stations.csv", "manifest.json")}
+             "manifest.json")}
 
 
 def test_values_types_and_csv_equals_parquet(tmp_path):
@@ -109,14 +109,12 @@ def test_values_types_and_csv_equals_parquet(tmp_path):
     both = pl.concat([read_csv(tmp_path / f"stations/{c}.csv.gz") for c in (47662, 91)])
     assert both.sort("date", "station_code").equals(df.sort("date", "station_code"))
 
-    lines = (tmp_path / "stations.csv").read_text("utf-8").splitlines()
-    assert lines[0] == ",".join(et.STATION_COLUMNS)
-    assert lines[1].startswith('91,"歌, 登",,,,44,35.5,139.5,,false,')
+    assert not (tmp_path / "stations.csv").exists()
 
     man = json.loads((tmp_path / "manifest.json").read_text("utf-8"))
     assert man["years"][0]["path"] == "years/2024.nc"          # 今の鍵はそのまま
     assert [t["path"] for t in man["tables"]] == [
-        "stations.csv", "years/2024.parquet", "stations/91.csv.gz", "stations/47662.csv.gz"]
+        "years/2024.parquet", "stations/91.csv.gz", "stations/47662.csv.gz"]
     for t in man["tables"]:
         assert t == et.entry_of(t["path"], (tmp_path / t["path"]).read_bytes())
 
@@ -169,10 +167,14 @@ def site(tmp_path, monkeypatch):
 
 def test_page_links_tables_and_updates_manifest_copy(site):
     generate, env, dist, out = site
+    (dist / "stations" / "91.xlsx").write_bytes(b"PK")
+    out.mkdir(parents=True)
+    (out / "stations.csv").write_text("old")           # 2026-12-28 にやめた一覧は、公開の側からも消す
     generate.build_data_daily(env)
     html = (out / "index.html").read_text("utf-8")
     assert 'href="/data/daily/years/2024.parquet"' in html
-    assert 'href="/data/daily/stations/91.csv.gz"' in html
+    assert 'href="/data/daily/stations/91.xlsx"' in html and ".csv" not in html
+    assert not (out / "stations.csv").exists()
     # 大きさと更新時刻が同じでも、中身が違う manifest は写し直す
     copy = out / "manifest.json"
     st = copy.stat()

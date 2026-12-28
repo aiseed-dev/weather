@@ -4,7 +4,6 @@
     dist/daily/
       years/{yyyy}.parquet     全地点 × 1 年（1 行 = 1 地点 1 日）
       stations/{code}.csv.gz   1 地点 × 全期間
-      stations.csv             地点の一覧
 
 NetCDF はそのまま残し、pandas・DuckDB・Excel などの人がすぐ読める形を足す。
 観測ストアではなく export_dist.py が書いた NetCDF から作るのは、値の決まり
@@ -50,7 +49,7 @@ Q = "気象庁の品質情報。8 = 正常値、5 = 準正常値、4 = 資料不
 # 食い違う）。missing は「空欄（Parquet では null）が何を意味するか」
 COLUMNS = (
     {"name": "date", "type": "date", "unit": "", "missing": "なし",
-     "meaning": "観測の日（日本時間）。CSV では YYYY-MM-DD"},
+     "meaning": "観測の日（日本時間）"},
     {"name": "station_code", "type": "int32", "unit": "", "missing": "なし",
      "meaning": "気象庁の地点番号（官署は 5 桁、アメダスは 4 桁以下の数）"},
     {"name": "station_name", "type": "string", "unit": "", "missing": "なし",
@@ -85,17 +84,6 @@ COLUMNS = (
 )
 KEY_COLUMNS = ("date", "station_code", "station_name")
 VALUES = ("tmax", "tmin", "tavg", "precip", "sun")     # 全部欠測の行は落とす
-
-# stations.csv の列（中身は stations.json と同じ）
-STATION_COLUMN_DOCS = (
-    ("station_code", "地点番号（日別の表と結ぶ鍵）"), ("station_name", "地点の名前"),
-    ("kana", "読み"), ("amedas", "アメダスの地点番号"), ("pref", "府県・地方"),
-    ("prec_no", "気象庁の府県番号"), ("lat", "緯度（度）"), ("lon", "経度（度）"),
-    ("alt", "標高（m）"), ("active", "いまも観測していれば true"),
-    ("first", "データのある最初の日"), ("last", "データのある最後の日"),
-    ("path", "同じ地点の NetCDF の場所（/data/daily/ から）"),
-)
-STATION_COLUMNS = tuple(n for n, _ in STATION_COLUMN_DOCS)
 
 
 def log(msg: str) -> None:
@@ -162,19 +150,6 @@ def csv_gz_bytes(df) -> bytes:
     return gzip.compress(text.encode("utf-8"), compresslevel=6, mtime=0)
 
 
-def stations_csv_bytes(stations: list[dict]) -> bytes:
-    import csv
-    buf = io.StringIO()
-    w = csv.writer(buf, lineterminator="\n")
-    w.writerow(STATION_COLUMNS)
-    for s in stations:
-        row = {**s, "station_code": s.get("code"), "station_name": s.get("name")}
-        if "active" in row:
-            row["active"] = "true" if row["active"] else "false"
-        w.writerow(["" if row.get(k) is None else row[k] for k in STATION_COLUMNS])
-    return buf.getvalue().encode("utf-8")
-
-
 def write_atomic(path: Path, data: bytes) -> None:
     tmp = path.with_name(f".{path.name}.tmp")
     tmp.write_bytes(data)
@@ -202,7 +177,8 @@ def pending(out: Path) -> bool:
     更新時刻が変わる。このスクリプトは manifest を書き直しても更新時刻を変えない。
     """
     try:
-        return load_state(out).get("done_for") != (out / "manifest.json").stat().st_mtime_ns
+        stamp = (out / "manifest.json").stat().st_mtime_ns
+        return (out / "stations.csv").exists() or load_state(out).get("done_for") != stamp    # 前の一覧は消す
     except OSError:
         return False        # manifest が無ければ、作る元も無い
 
@@ -244,7 +220,7 @@ def export(out: Path, budget: float) -> int:
         jobs.append((y["path"], y["path"].removesuffix(".nc") + ".parquet"))
     for s in man["stations"]:
         jobs.append((s["path"], s["path"].removesuffix(".nc") + ".csv.gz"))
-    order = ["stations.csv"] + [t for _, t in jobs]
+    order = [t for _, t in jobs]
 
     state = load_state(out)
     state["done_for"] = None
@@ -252,11 +228,7 @@ def export(out: Path, budget: float) -> int:
     for p in set(files) - set(order):
         del files[p]
 
-    data = stations_csv_bytes(st_json["stations"])
-    target = out / "stations.csv"
-    if not target.is_file() or target.read_bytes() != data:
-        write_atomic(target, data)
-    files["stations.csv"] = entry_of("stations.csv", data)
+    (out / "stations.csv").unlink(missing_ok=True)     # 2026-12-28 にやめた（stations.json がある）
 
     # まだ 1 度も作っていないものから（途中の回でも、選べるファイルが早くそろう）
     jobs.sort(key=lambda j: j[1] in files)

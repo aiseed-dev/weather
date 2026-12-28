@@ -96,14 +96,15 @@ def _daily(data: Path, ctx: dict) -> dict | None:
         return None
     code = ctx["code"]
     files = [
-        _family(data, "daily/stations/*.csv.gz", "daily/stations/{code}.csv.gz", "地点ごと（1 地点 × 全期間）",
-                "CSV（gzip）", f"daily/stations/{code}.csv.gz"),
         _family(data, "daily/years/*.parquet", "daily/years/{year}.parquet", "年ごと（全地点 × 1 年）",
                 "Parquet", f"daily/years/{ctx['year']}.parquet"),
-        _family(data, "daily/stations/*.nc", "daily/stations/{code}.nc", "地点ごと", "NetCDF"),
-        _family(data, "daily/years/*.nc", "daily/years/{year}.nc", "年ごと", "NetCDF"),
-        _file(data, "daily/stations.csv", "日別値のある地点の一覧（平年値の有無や項目ごとの始まりは、上の階の stations.csv）", "CSV"),
-        _file(data, "daily/stations.json", "日別値のある地点の一覧（平年値の有無や項目ごとの始まりは、上の階の stations.csv）", "JSON"),
+        _family(data, "daily/stations/*.nc", "daily/stations/{code}.nc", "地点ごと（1 地点 × 全期間）", "NetCDF",
+                f"daily/stations/{code}.nc"),
+        _family(data, "daily/years/*.nc", "daily/years/{year}.nc", "年ごと（全地点 × 1 年）", "NetCDF",
+                f"daily/years/{ctx['year']}.nc"),
+        _family(data, "daily/stations/*.xlsx", "daily/stations/{code}.xlsx", "地点ごと（人が開く用）", "Excel",
+                f"daily/stations/{code}.xlsx"),
+        _file(data, "daily/stations.json", "日別値のある地点の一覧（平年値の有無や項目ごとの始まりは、上の階の stations.json）", "JSON"),
         _file(data, "daily/manifest.json", "ファイルの一覧（大きさ・sha256）", "JSON"),
     ]
     first, _, last = man["coverage"].partition("..")
@@ -121,12 +122,27 @@ def _daily(data: Path, ctx: dict) -> dict | None:
     }
 
 
+def _normals_sample(path: Path, code: int):
+    """normals.nc の月別の値を、見本の表にする（地点が無ければ最初の地点）。"""
+    if not path.is_file():
+        return None
+    import netCDF4
+    with netCDF4.Dataset(path) as ds:
+        codes = ds["station_code"][:].tolist()
+        i = codes.index(code) if code in codes else 0
+        names = ["tavg", "tmax", "tmin", "precip"]
+        values = {n: ds[f"{n}_month"][i].tolist() for n in names}      # 欠測は None
+        rows = [[str(codes[i]), str(ds["station_name"][i]), str(m + 1),
+                 *("" if values[n][m] is None else f"{values[n][m]:.1f}" for n in names)]
+                for m in range(SAMPLE_ROWS)]
+    return {"columns": ["station_code", "station_name", "month", *names], "rows": rows}
+
+
 def _normals(data: Path, ctx: dict) -> dict | None:
     meta = ctx["normals_meta"]
     files = [
-        _file(data, "normals/monthly.csv", "月別（地点 × 月）", "CSV"),
-        _file(data, "normals/annual.csv", "年（地点）", "CSV"),
-        _file(data, "normals/daily.csv.gz", "日別（地点 × 月日）", "CSV（gzip）"),
+        _file(data, "normals/normals.nc", "月・年・日別（地点ごと）", "NetCDF"),
+        _file(data, "normals/normals.xlsx", "月・年・日別（人が開く用）", "Excel"),
         _file(data, "normals/daily.parquet", "日別（地点 × 月日）", "Parquet"),
     ]
     files = [f for f in files if f]
@@ -139,9 +155,7 @@ def _normals(data: Path, ctx: dict) -> dict | None:
         "facts": [("統計期間", "1991〜2020 年の 30 年"), ("地点数", f"{meta['stations']:,}"),
                   ("項目ごとの地点数", "、".join(f"{ELEMENT_JA[k]} {v:,}" for k, v in meta["elements"].items()))],
         "extra_notes": [feb],
-        "sample": _csv_head(data / "normals" / "monthly.csv",
-                            keep=lambda r: r["station_code"] == str(ctx["code"]))
-                  or _csv_head(data / "normals" / "monthly.csv"),
+        "sample": _normals_sample(data / "normals" / "normals.nc", ctx["code"]),
     }
 
 
@@ -159,7 +173,8 @@ def _normals_hourly(data: Path, ctx: dict) -> dict | None:
         cols = datasets.names(datasets.NORMALS_HOURLY_COLUMNS)
         pick = ["station_code", "station_name", "month", "day", "h06", "h09", "h12", "h15", "h18"]
         sample = _trim({"columns": cols, "rows": [["" if v is None else str(v) for v in row]]}, pick)
-    return {"files": [f], "period": "1991-01-01/2020-12-31", "stations": meta["hourly_stations"],
+    nc = _file(data, "normals/hourly.nc", "同じ内容の NetCDF", "NetCDF")
+    return {"files": [x for x in (nc, f) if x], "period": "1991-01-01/2020-12-31", "stations": meta["hourly_stations"],
             "facts": [("もとの期間", "1991〜2020 年"), ("地点数", f"{meta['hourly_stations']:,}"),
                       ("求め方の内訳", "、".join(how))],
             "sample": sample}
@@ -207,13 +222,20 @@ def _latest(data: Path, ctx: dict) -> dict | None:
             "sample": {"columns": cols, "rows": rows}}
 
 
+def _station_sample(path: Path):
+    stations = (_json(path) or {}).get("stations") or []
+    cols = ["station_code", "amedas", "name", "pref", "first", "last", "has_normals"]
+    rows = [["" if s.get(c) is None else str(s[c]).lower() if isinstance(s[c], bool) else str(s[c])
+             for c in cols] for s in stations[:SAMPLE_ROWS]]
+    return {"columns": cols, "rows": rows} if rows else None
+
+
 def _stations(data: Path, ctx: dict) -> dict | None:
     meta = ctx["stations_meta"]
-    f = _file(data, "stations.csv", "観測所の一覧（番号の対応、データの有無、項目ごとの最初の日）", "CSV")
+    f = _file(data, "stations.json", "観測所の一覧（番号の対応、データの有無、項目ごとの最初の日、番号が変わった記録）", "JSON")
     if not f or not meta:
         return None
-    files = [f, _file(data, "stations.json", "同じ内容の JSON（列の説明つき）", "JSON"),
-             _file(data, "station_changes.csv", "アメダス番号が変わった記録", "CSV"),
+    files = [f, _file(data, "stations.xlsx", "観測所の一覧（人が開く用）", "Excel"),
              _family(data, "station/*.json", "station/{code}.json",
                      "1 地点の情報・月別の平年値・直近 30 日・日別の記録", "JSON",
                      f"station/{ctx['code']}.json")]
@@ -221,8 +243,7 @@ def _stations(data: Path, ctx: dict) -> dict | None:
             "facts": [("地点数", f"{meta['stations']:,}（観測中 {meta['active']:,}）"),
                       ("日別値のある地点", f"{meta['with_daily']:,}"),
                       ("平年値のある地点", f"{meta['with_normals']:,}")],
-            "sample": _trim(_csv_head(data / "stations.csv"),
-                            ["station_code", "amedas", "name", "pref", "first", "last", "has_normals"])}
+            "sample": _station_sample(data / "stations.json")}
 
 
 HOURLY_JA = {"temp": "気温", "precip": "降水量", "sun": "日照時間", "wind_speed": "風速", "wind_dir": "風向",
@@ -350,8 +371,8 @@ def collect(public: Path, dist: Path, hourly_base: str = "") -> list[dict]:
 
 
 def _example_ok(code: str, public: Path, have: set) -> bool:
-    for name in ("normals/hourly.parquet", "normals/daily.parquet", "normals/monthly.csv",
-                 "stations.csv", "station/", "amedas-latest.json", "daily/stations.csv"):
+    for name in ("normals/hourly.parquet", "normals/daily.parquet", "normals/normals.nc",
+                 "stations.json", "station/", "amedas-latest.json"):
         if f"{datasets.DATA_BASE}/{name}" in code or f"{{base}}/{name}" in code:
             if name == "station/":
                 if not any((public / "data" / "station").glob("*.json")):
@@ -360,7 +381,7 @@ def _example_ok(code: str, public: Path, have: set) -> bool:
                 return False
     if ".parquet" in code and "/daily/years" in code and not any((public / "data" / "daily" / "years").glob("*.parquet")):
         return False
-    if "/daily/stations/" in code and ".csv.gz" in code and not any((public / "data" / "daily" / "stations").glob("*.csv.gz")):
+    if "daily/stations/" in code and ".nc" in code and not any((public / "data" / "daily" / "stations").glob("*.nc")):
         return False
     return True
 
@@ -472,7 +493,8 @@ def llms_txt(entries: list[dict], public: Path) -> str:
             "`pandas.read_csv(url)` はそのままでは失敗するので、"
             '`storage_options={"User-Agent": "my-analysis"}` を付けてください（urllib は headers に指定）。',
             "- weather.time-j.net は Range（部分取得）に対応していません。ファイルは丸ごと取ります。",
-            "- .gz は gzip 圧縮の CSV（UTF-8）です。", ""]
+            "- NetCDF は丸ごと取ってから、xarray などで開きます。単位・欠測・出典はファイルの中にあります。",
+            "- 1 時間ごとの値の .csv.gz は、gzip 圧縮の CSV（UTF-8）です。", ""]
 
     if "stations" in by:
         ex = []
@@ -481,7 +503,7 @@ def llms_txt(entries: list[dict], public: Path) -> str:
             if j:
                 ex.append(f"{j['name']} {c}（アメダス番号 {j['amedas']}）")
         out += ["## 地点を選ぶ", "",
-                f"- 名前から番号を引く: {datasets.data_url('stations.csv')}（name の列で探し、station_code を使う）"]
+                f"- 名前から番号を引く: {datasets.data_url('stations.json')}（stations の中を name で探し、station_code を使う）"]
         if ex:
             out.append(f"- 番号の例: {'、'.join(ex)}")
         if any(f.get("url_template", "").endswith("station/{code}.json") for f in by["stations"]["files"]):
@@ -507,23 +529,23 @@ def llms_txt(entries: list[dict], public: Path) -> str:
                             for x in e["elements"] if x["recent_only"])
             if late:
                 out.append(f"- 注意: 次の項目は、最近の値しか無い地点があります: {late}。")
-            out.append("- 列: date, station_code, station_name, tmax, tmin, tavg, precip, sun, *_q（品質）")
+            out.append("- 変数（NetCDF）: tmax, tmin, tavg, precip, sun, *_q（品質）。次元は station と time。Parquet の列も同じ名前")
         if e["id"] == "normals":
-            out.append("- 列: station_code, station_name, month(, day), tavg, tmax, tmin, precip, sun")
+            out.append("- 変数（NetCDF）: tavg・tmax・tmin・precip・sun に _month・_year・_day を付けた名前（tavg_month など）")
         out.append("")
 
     tasks = []
     if "daily" in by:
-        tasks.append("ある地点の日ごとの値・日数を数える → daily/stations/{code}.csv.gz を読み、date で絞る。"
+        tasks.append("ある地点の日ごとの値・日数を数える → daily/stations/{code}.nc を読み、time で絞る。"
                      "「35℃を超えた」は tmax > 35、猛暑日（35℃以上）は tmax >= 35")
     if "hourly" in by:
         tasks.append("ある地点の 1 時間ごとの気温を見る → hourly/{code}/{year}.csv.gz（URL は「1 時間ごとの観測値」の項）。"
                      "年の範囲は index.json で確かめる")
     if "daily" in by and "normals" in by:
-        tasks.append("ある年の月平均を平年と比べる → daily の tavg を月ごとに平均し、normals/monthly.csv の"
-                     "同じ station_code・month の tavg と引き算する")
+        tasks.append("ある年の月平均を平年と比べる → daily の tavg を月ごとに平均し、normals/normals.nc の"
+                     "同じ地点の tavg_month と引き算する")
     if "normals" in by and "stations" in by:
-        tasks.append("平年値を 1 地点だけ知る → station/{code}.json の normals_monthly、または normals/monthly.csv")
+        tasks.append("平年値を 1 地点だけ知る → station/{code}.json の normals_monthly、または normals/normals.nc")
     if tasks:
         out += ["## よくある調べ方", "", *(f"- {t}" for t in tasks), ""]
 
@@ -542,7 +564,8 @@ def llms_txt(entries: list[dict], public: Path) -> str:
 def jsonld_dataset(e: dict) -> dict:
     o = datasets.SITE_ORIGIN
     fmt = {"CSV": "text/csv", "CSV（gzip）": "application/gzip", "JSON": "application/json",
-           "Parquet": "application/vnd.apache.parquet", "NetCDF": "application/x-netcdf"}
+           "Parquet": "application/vnd.apache.parquet", "NetCDF": "application/x-netcdf",
+           "Excel": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
     dist = []
     for f in e["files"]:
         url = f.get("url") or f.get("example")          # {code} を含む URL は置けないので、実例を

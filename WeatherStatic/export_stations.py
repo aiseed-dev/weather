@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""観測所の一覧と、1 地点を 1 回で読める JSON を作る（/data/stations.csv・/data/station/{code}.json）。
+"""観測所の一覧と、1 地点を 1 回で読める JSON を作る（/data/stations.json・/data/station/{code}.json）。
 
     dist/stations/
-      stations.csv / stations.json    番号の対応・名前・位置・どのデータがあるか
-      station_changes.csv             アメダス番号が変わった記録（amedas_log）
+      stations.json                   番号の対応・名前・位置・どのデータがあるか。番号が変わった記録（changes）も
       station/{code}.json             観測所の情報・月別の平年値・直近 30 日・日別の記録・URL
       meta.json                       項目ごとの期間と地点数（実物から数えた値。catalog が使う）
 
@@ -103,7 +102,7 @@ def pending(inp: Inputs, origin: str) -> bool:
     if not (inp.master / "stations.json").is_file():
         return False
     state = _read_json(inp.out / STATE_NAME) or {}
-    return state.get("done_for") != signature(inp, origin)
+    return (inp.out / "stations.csv").exists() or state.get("done_for") != signature(inp, origin)
 
 
 # ---------------------------------------------------------------- 地点の一覧
@@ -170,25 +169,6 @@ def station_list(inp: Inputs, origin: str) -> list[dict]:
 def element_firsts(elements: dict | None) -> dict:
     """項目ごとの、値がある最初の日。気温だけ古くからあり、雨・日照は最近からの地点が多い。"""
     return {f"{e}_first": ((elements or {}).get(e) or {}).get("first") for e in ("tmax", "precip", "sun")}
-
-
-def stations_csv(rows: list[dict]) -> bytes:
-    names = datasets.names(datasets.STATIONS_COLUMNS)
-    buf = io.StringIO()
-    w = csv.writer(buf, lineterminator="\n")
-    w.writerow(names)
-    for s in rows:
-        w.writerow(["" if s.get(k) is None else
-                    ("true" if s[k] else "false") if isinstance(s[k], bool) else s[k] for k in names])
-    return buf.getvalue().encode("utf-8")
-
-
-def changes_csv(rows: list[tuple]) -> bytes:
-    buf = io.StringIO()
-    w = csv.writer(buf, lineterminator="\n")
-    w.writerow(datasets.names(datasets.CHANGES_COLUMNS))
-    w.writerows([["" if v is None else v for v in r] for r in rows])
-    return buf.getvalue().encode("utf-8")
 
 
 # ---------------------------------------------------------------- 1 地点の日別値
@@ -324,7 +304,8 @@ def export(inp: Inputs, origin: str, budget: float) -> int:
     manifest = _read_json(inp.daily / "manifest.json") or {}
     sha = {t["path"]: t["sha256"] for t in manifest.get("tables", [])}
     changes = amedas_log(inp.sqlite)
-    en.write_if_changed(out / "station_changes.csv", changes_csv(changes))
+    for old in ("stations.csv", "station_changes.csv"):     # 2026-12-28 にやめた CSV
+        (out / old).unlink(missing_ok=True)
 
     keys = {}
     for s in rows:
@@ -366,11 +347,12 @@ def export(inp: Inputs, origin: str, budget: float) -> int:
     # 一覧は最後に書く。項目ごとの始まりは、地点の JSON を作るときに数えた値を使う
     # （まだ数えていない地点は空欄。最初の公開の直後の 1〜2 回だけ）
     listed = [{**s, **element_firsts(done.get(str(s["station_code"]), {}).get("elements"))} for s in rows]
-    en.write_if_changed(out / "stations.csv", stations_csv(listed))
     en.write_if_changed(out / "stations.json", json.dumps(
         {"attribution": datasets.ATTRIBUTION, "license": datasets.LICENSE,
          "columns": [{k: c[k] for k in ("name", "unit", "meaning")} for c in datasets.STATIONS_COLUMNS],
-         "stations": listed}, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+         "stations": listed,
+         "changes": [dict(zip(datasets.names(datasets.CHANGES_COLUMNS), r)) for r in changes]},
+        ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
     remaining = len(todo) - n
     with_daily = [s for s in rows if s["first"]]
