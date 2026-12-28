@@ -1,0 +1,16 @@
+{# 地点のページ・雨温図の「この地点のデータ」。data_links はファイルがあるものだけ（generate.py の station_data_links） #}
+{% if data_links %}
+<style>
+    .st-data { margin: 14px 10px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); text-align: left; }
+    .st-data h4 { margin: 0 0 6px; font-size: 15px; }
+    .st-data ul { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; }
+    .st-data button { font: inherit; font-size: 13.5px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: inherit; cursor: pointer; }
+</style>
+<div class="st-data">
+    <h4>この地点のデータ</h4>
+    <ul>
+        {% for label, href, kind in data_links %}<li><a href="{{ href }}" data-ev="{{ kind }}">{{ label }}</a></li>{% endfor %}
+        {% if normals_csv is defined %}<li><button type="button" id="normals-save" data-ev="station_normals_save" hidden>この表を CSV で保存</button></li>{% endif %}
+    </ul>
+</div>
+{% endif %}

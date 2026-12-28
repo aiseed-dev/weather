@@ -81,6 +81,9 @@
         </tbody>
     </table>
 </div>
+{% include "partials/_data_box.html" %}
+{# 保存する CSV（/data/normals/monthly.csv のこの地点の行と同じ。サーバーで作って埋める） #}
+<script type="application/json" id="normals-csv">{{ normals_csv | tojson }}</script>
 <p>気象庁の過去の気象データ検索のページへのリンク：<a href="{{ st.etrn_url }}" target="_blank">平年値</a></p>
 
 <div id="compare-area"></div>
@@ -166,6 +169,22 @@ function doMove() {
     var slug = document.getElementById('point-select').value;
     if (slug) location.href = '/Climate/Chart/' + slug + '/';
 }
+// この表を CSV で保存する。中身はサーバーで埋めたもの（BOM を付けて Excel でも読める形に）
+(function () {
+    var b = document.getElementById('normals-save');
+    if (!b) return;
+    b.hidden = false;
+    b.addEventListener('click', function () {
+        var text = JSON.parse(document.getElementById('normals-csv').textContent);
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv' }));
+        a.download = 'normals-{{ station_code }}.csv';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        try { if (window.kaiseki) window.kaiseki.event('data', { value: b.dataset.ev }); } catch (e) {}
+    });
+})();
+
 document.addEventListener('DOMContentLoaded', function () {
     var m = location.search.match(/[?&]compare=([A-Za-z0-9_-]+)/);
     if (m) loadCompare(m[1].toLowerCase());
