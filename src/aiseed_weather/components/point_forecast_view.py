@@ -68,7 +68,8 @@ from aiseed_weather.services.open_meteo_forecast import (
     fetch_forecast,
 )
 from aiseed_weather.services.jma_amedas_service import (
-    AmedasStation, JmaAmedasService, haversine_km, nearest_stations,
+    AmedasStation, JmaAmedasService, haversine_km, is_rain_only,
+    nearest_stations, nearest_temperature_stations,
 )
 from aiseed_weather.services.jma_forecast_service import (
     JmaForecastService,
@@ -365,8 +366,26 @@ def _location_zoneinfo(location: Location) -> ZoneInfo:
         return ZoneInfo("UTC")
 
 
+_CARD_WIDTH = 92
+_CARD_SPACING = 6
+_VIEW_PADDING = 16
+
+
+def _timezone_note(location: Location) -> str:
+    """Appended to a forecast heading. Japan time needs no saying."""
+    if location.timezone == "Asia/Tokyo":
+        return ""
+    return f"（現地時刻 {location.timezone}）"
+
+
+def _station_name(station: AmedasStation, observation: dict[str, float]) -> str:
+    name = station.name_kanji or station.station_id
+    return f"{name}（雨量のみ）" if is_rain_only(observation) else name
+
+
 def _forecast_summary_strip(
-    forecast_df: pl.DataFrame, location: Location, days: int = 7,
+    forecast_df: pl.DataFrame, location: Location, width: float,
+    days: int = 7,
 ) -> ft.Control:
     """Classic horizontal forecast-summary strip: one card per day
     with weather icon, Japanese condition label, high/low
@@ -483,17 +502,25 @@ def _forecast_summary_strip(
             padding=ft.Padding.all(8),
             border=ft.Border.all(width=1, color=ft.Colors.BLACK_26),
             border_radius=6,
-            width=92,
+            width=_CARD_WIDTH,
         ))
+
+    # Share the width evenly when every card gets at least its minimum;
+    # otherwise keep the minimum and scroll sideways.
+    fits = width >= len(cards) * (_CARD_WIDTH + _CARD_SPACING) - _CARD_SPACING
+    if fits:
+        for card in cards:
+            card.width = None
+            card.expand = True
 
     return ft.Column(controls=[
         ft.Text(
-            f"週間天気予報 ({location.timezone})",
+            f"週間天気予報{_timezone_note(location)}",
             size=14, weight=ft.FontWeight.BOLD,
         ),
         ft.Row(
-            controls=cards, spacing=6, wrap=False,
-            scroll=ft.ScrollMode.AUTO,
+            controls=cards, spacing=_CARD_SPACING, wrap=False,
+            scroll=None if fits else ft.ScrollMode.AUTO,
         ),
     ])
 
@@ -630,7 +657,7 @@ def _hourly_forecast_strip(
 
     return ft.Column(controls=[
         ft.Text(
-            f"時間別予報 ({hours}時間)",
+            f"時間別予報 ({hours}時間){_timezone_note(location)}",
             size=14, weight=ft.FontWeight.BOLD,
         ),
         ft.Row(
@@ -664,7 +691,7 @@ def _amedas_card(
     """
     rows: list[ft.Control] = []
     header = ft.Row(controls=[
-        ft.Text("観測所", weight=ft.FontWeight.BOLD, width=140),
+        ft.Text("観測所", weight=ft.FontWeight.BOLD, width=170),
         ft.Text("距離", weight=ft.FontWeight.BOLD, width=60),
         ft.Text("気温", weight=ft.FontWeight.BOLD, width=70),
         ft.Text("湿度", weight=ft.FontWeight.BOLD, width=60),
@@ -691,8 +718,7 @@ def _amedas_card(
             dir_label = _WIND_DIR_JP[idx] if 0 <= idx < len(_WIND_DIR_JP) else "—"
             wind_text = f"{wind_spd:.1f} m/s {dir_label}"
         rows.append(ft.Row(controls=[
-            ft.Text(station.name_kanji or station.station_id, width=140,
-                    size=12),
+            ft.Text(_station_name(station, obs), width=170, size=12),
             ft.Text(f"{dist:.1f} km", width=60, size=12,
                     color=ft.Colors.GREY),
             ft.Text(
@@ -1111,6 +1137,7 @@ def PointForecastView(settings: UserSettings):
 @ft.component
 def _PointForecasts(settings: UserSettings):
     data_dir = resolved_data_dir(settings)
+    view_width = ft.use_page_size(lambda size: size.width) - 2 * _VIEW_PADDING
 
     # Loaded once per mount; refreshed in-place when the user adds a
     # new location.
@@ -1352,8 +1379,9 @@ def _PointForecasts(settings: UserSettings):
         # AMeDAS station list — saved IDs if any, else nearest 3.
         station_ids = list(loc.amedas_station_ids)
         if not station_ids:
-            near = nearest_stations(
-                stations_dict, loc.latitude, loc.longitude, limit=3,
+            near = nearest_temperature_stations(
+                stations_dict, snapshot.observations,
+                loc.latitude, loc.longitude,
             )
             station_ids = [s.station_id for s, _ in near]
         amedas_picked: list[tuple[AmedasStation, dict[str, float]]] = []
@@ -1469,6 +1497,7 @@ def _PointForecasts(settings: UserSettings):
             near = nearest_stations(
                 stations_dict, loc.latitude, loc.longitude, limit=30,
             )
+            observations = (await amedas_svc.fetch()).observations
             area_table = await jma_svc.area_table()
             auto_res = await jma_svc.resolve_area(
                 loc.latitude, loc.longitude, stations_dict,
@@ -1486,6 +1515,7 @@ def _PointForecasts(settings: UserSettings):
             data = {
                 "offices": offices,
                 "near_stations": near,
+                "observations": observations,
                 "auto_office": (
                     auto_res.office_code if auto_res else ""
                 ),
@@ -1500,7 +1530,13 @@ def _PointForecasts(settings: UserSettings):
                 or (auto_res.office_code if auto_res else ""),
             )
             saved_ids = list(loc.amedas_station_ids)
-            near_ids = [s.station_id for s, _ in near]
+            # The prefilled stations are the automatic pick too: saving the
+            # dialog only to change the timezone must not swap them.
+            near_ids = [
+                s.station_id for s, _ in nearest_temperature_stations(
+                    stations_dict, observations, loc.latitude, loc.longitude,
+                )
+            ]
             set_settings_a1(
                 saved_ids[0] if len(saved_ids) > 0
                 else (near_ids[0] if len(near_ids) > 0 else ""),
@@ -1693,7 +1729,8 @@ def _PointForecasts(settings: UserSettings):
         # cards in the overview gracefully degrade when a chosen
         # station doesn't publish a given variable.
         type_tag = f" [{s.station_type}]" if s.station_type else ""
-        return f"{s.name_kanji}{type_tag} ({dist_km:.1f} km)"
+        name = _station_name(s, settings_data["observations"].get(s.station_id, {}))
+        return f"{name}{type_tag} ({dist_km:.1f} km)"
 
     settings_dialog: ft.Control | None = None
     if settings_target is not None:
@@ -1830,7 +1867,7 @@ def _PointForecasts(settings: UserSettings):
     if not locations:
         return ft.Container(
             expand=True,
-            padding=16,
+            padding=_VIEW_PADDING,
             alignment=ft.Alignment.CENTER,
             content=ft.Column(
                 tight=True, spacing=12,
@@ -1900,11 +1937,10 @@ def _PointForecasts(settings: UserSettings):
             ),
             ft.IconButton(
                 icon=ft.Icons.DOWNLOAD,
-                tooltip="PNG ダウンロード (matplotlib)",
+                tooltip="図を PNG で保存",
                 on_click=on_download_click,
-                disabled=(
-                    forecast_data is None or variable == _OVERVIEW_KEY
-                ),
+                visible=variable != _OVERVIEW_KEY,
+                disabled=forecast_data is None,
             ),
             ft.IconButton(
                 icon=ft.Icons.SETTINGS,
@@ -1960,7 +1996,7 @@ def _PointForecasts(settings: UserSettings):
         # clock, not UTC.
         if selected_location is not None:
             rows.append(_forecast_summary_strip(
-                forecast_data.hres_df, selected_location,
+                forecast_data.hres_df, selected_location, view_width,
             ))
             rows.append(ft.Divider())
             rows.append(_hourly_forecast_strip(
@@ -2208,7 +2244,7 @@ def _PointForecasts(settings: UserSettings):
 
     return ft.Container(
         expand=True,
-        padding=16,
+        padding=_VIEW_PADDING,
         content=ft.Column(
             controls=rows,
             scroll=ft.ScrollMode.AUTO,

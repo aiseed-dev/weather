@@ -311,3 +311,29 @@ def nearest_stations(
         scored.append((st, d))
     scored.sort(key=lambda pair: pair[1])
     return scored[:limit]
+
+
+def nearest_temperature_stations(
+    stations: dict[str, AmedasStation],
+    observations: dict[str, dict[str, float]],
+    latitude: float,
+    longitude: float,
+    *,
+    limit: int = 3,
+) -> list[tuple[AmedasStation, float]]:
+    """The automatic pick for a location: the nearest stations whose current
+    reading has a temperature, so a rain gauge next door does not fill the
+    card. With no temperature anywhere, the nearest of all."""
+    near = nearest_stations(stations, latitude, longitude, limit=len(stations))
+    measuring = [
+        pair for pair in near
+        if "temp" in observations.get(pair[0].station_id, {})
+    ]
+    return (measuring or near)[:limit]
+
+
+def is_rain_only(observation: dict[str, float]) -> bool:
+    """A station reporting rain but no temperature, humidity or wind."""
+    return "prcp_1h" in observation and not any(
+        key in observation for key in ("temp", "humidity", "wind_speed")
+    )

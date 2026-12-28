@@ -205,57 +205,28 @@ def AppShell(settings, fetch: FetchController, usage_notice: bool = False):
     stop_fetch = fetch.stop
 
     # ──────────────────────────────────────────────────────────
-    # VS Code-style tabbed bottom panel.
+    # Bottom bar above the NavigationBar.
     #
-    # The header row (tabs + chevron) is always visible above the
-    # NavigationBar. The panel body expands below when the user
-    # clicks a tab or the chevron. Fetch progress + Stop sit in the
-    # header so they're reachable even when the panel is collapsed
-    # OR when the user is on a different tab.
-    #
-    # Tabs:
-    #   - 取得状況   GPV download status, stop button,
-    #                per-frame log
-    #   - ターミナル  Python REPL for ad-hoc workflows
-    #                (ERA5 anomaly composites etc.) —
-    #                placeholder for now
-    #   - ログ       tail of recent app log lines
-    #                (placeholder)
+    # 「このアプリについて」 is always there. 取得状況 (GPV download
+    # status, per-frame log) and its chevron appear once there is a
+    # fetch to show. Progress + Stop sit in the bar so they're
+    # reachable even when the panel is collapsed OR when the user is
+    # on a different tab.
     # ──────────────────────────────────────────────────────────
     bottom_panel_open, set_bottom_panel_open = ft.use_state(False)
-    bottom_panel_tab, set_bottom_panel_tab = ft.use_state(0)
 
-    # Auto-open the panel + switch to the Fetch tab the moment a
-    # background download starts, so the user sees what's happening
-    # without having to hunt for it.
+    # Auto-open the panel the moment a background download starts, so the
+    # user sees what's happening without having to hunt for it.
     def _autoopen_on_fetch_start():
         if fetch_running:
-            set_bottom_panel_tab(0)
             set_bottom_panel_open(True)
     ft.use_effect(_autoopen_on_fetch_start, [fetch_running])
 
     done = fetch_progress.get("done", 0)
     total = fetch_progress.get("total", 0)
 
-    def _tab_button(label: str, idx: int) -> ft.Control:
-        is_active = bottom_panel_tab == idx
-        return ft.Container(
-            padding=ft.Padding.symmetric(horizontal=10, vertical=4),
-            border_radius=4,
-            bgcolor=(
-                ft.Colors.SURFACE_CONTAINER_HIGHEST if is_active
-                else None
-            ),
-            on_click=lambda _, i=idx: (
-                set_bottom_panel_tab(i),
-                set_bottom_panel_open(True),
-            ),
-            content=ft.Text(
-                label,
-                size=12,
-                weight=ft.FontWeight.BOLD if is_active else ft.FontWeight.NORMAL,
-            ),
-        )
+    has_fetch_items = bool(fetch_items)
+    panel_open = bottom_panel_open and has_fetch_items
 
     fetch_tab_label = (
         f"取得状況 ({done}/{total})"
@@ -267,16 +238,13 @@ def AppShell(settings, fetch: FetchController, usage_notice: bool = False):
         bgcolor=ft.Colors.SURFACE_CONTAINER,
         padding=ft.Padding.symmetric(horizontal=8, vertical=2),
         content=ft.Row(
-            alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
             controls=[
-                ft.Row(
-                    spacing=4,
-                    controls=[
-                        _tab_button(fetch_tab_label, 0),
-                        _tab_button("ターミナル", 1),
-                        _tab_button("ログ", 2),
-                    ],
+                ft.TextButton(
+                    fetch_tab_label,
+                    visible=has_fetch_items,
+                    on_click=lambda _: set_bottom_panel_open(True),
                 ),
+                ft.Container(expand=True),
                 ft.Row(
                     spacing=4,
                     controls=[
@@ -294,13 +262,14 @@ def AppShell(settings, fetch: FetchController, usage_notice: bool = False):
                         ft.IconButton(
                             icon=(
                                 ft.Icons.KEYBOARD_ARROW_DOWN
-                                if bottom_panel_open
+                                if panel_open
                                 else ft.Icons.KEYBOARD_ARROW_UP
                             ),
                             icon_size=18,
+                            visible=has_fetch_items,
                             tooltip=(
                                 "下部パネルを閉じる"
-                                if bottom_panel_open
+                                if panel_open
                                 else "下部パネルを開く"
                             ),
                             on_click=lambda _: set_bottom_panel_open(
@@ -423,11 +392,7 @@ def AppShell(settings, fetch: FetchController, usage_notice: bool = False):
                         ft.Text(
                             (
                                 "GPV 取得中" if fetch_running
-                                else (
-                                    "現在の取得タスクなし"
-                                    if n_total == 0
-                                    else f"取得完了 ({n_done}/{n_total})"
-                                )
+                                else f"取得完了 ({n_done}/{n_total})"
                             ),
                             size=13, weight=ft.FontWeight.BOLD,
                         ),
@@ -465,115 +430,21 @@ def AppShell(settings, fetch: FetchController, usage_notice: bool = False):
                 ft.ListView(
                     expand=True,
                     spacing=1,
-                    controls=(
-                        [_item_row(it) for it in items]
-                        if items
-                        else [
-                            ft.Text(
-                                "GPV データ取得を開始すると、ここに 1 フレームごとの"
-                                "状態（待機中 → 取得中 → 完了）と "
-                                "サイズ・所要時間が表示されます。",
-                                size=11, color=ft.Colors.GREY, italic=True,
-                            ),
-                        ]
-                    ),
+                    controls=[_item_row(it) for it in items],
                 ),
             ],
         ),
     )
-
-    # ── Tab body: ターミナル (placeholder) ──
-    terminal_tab_body = ft.Container(
-        padding=ft.Padding.all(12),
-        content=ft.Column(
-            spacing=8,
-            controls=[
-                ft.Text(
-                    "ターミナル（準備中）",
-                    size=13, weight=ft.FontWeight.BOLD,
-                ),
-                ft.Text(
-                    "ERA5 や Copernicus CDS のように「データセットを"
-                    "自分で定義する」必要がある場合に使う Python REPL。"
-                    "HRES のような「base time + step」モデルでは不要だが、"
-                    "再解析の解析ワークフローは標準化できないのでここで"
-                    "ad-hoc に組み立てる。",
-                    size=12,
-                ),
-                ft.Text(
-                    "重要: ERA5 アーカイブ全体は ~10 TB 規模。"
-                    "「データセット定義」と「計算実行」を分離し、"
-                    "実行前に必ず ① 取得・処理されるバイト数の見積もり、"
-                    "② 確認ダイアログ、③ キャンセル可能なバックグラウンド"
-                    "実行 の 3 段構えにする。pip install 風の per-chunk"
-                    "進捗もそのまま再利用する想定。",
-                    size=11, color=ft.Colors.AMBER_900,
-                ),
-                ft.Container(
-                    bgcolor=ft.Colors.BLACK,
-                    padding=ft.Padding.all(12),
-                    border_radius=4,
-                    content=ft.Text(
-                        "$ # 1) データセット定義 (lazy; この時点では 0 byte)\n"
-                        "$ era5 = open_era5(\n"
-                        "      vars=['t2m','msl'],\n"
-                        "      time=slice('2024-01','2024-12'),\n"
-                        "      bbox=[120, 150, 22, 50],  # Japan 周辺\n"
-                        "      level=None,\n"
-                        "  )\n"
-                        "  → 推定 1.2 GB · 8760 time steps · 4 chunks\n"
-                        "\n"
-                        "$ # 2) 解析定義 (まだ実行されない)\n"
-                        "$ anom = era5.t2m - climo_t2m_dec\n"
-                        "\n"
-                        "$ # 3) 実行 (確認ダイアログ → bg 取得 → 描画)\n"
-                        "$ render(anom.mean('time'), region=JAPAN, cmap='RdBu_r')\n"
-                        "  → 取得が必要: 1.2 GB / 推定 4 分  [実行] [キャンセル]",
-                        color=ft.Colors.GREEN_300,
-                        size=11,
-                        font_family="monospace",
-                    ),
-                ),
-                ft.Text(
-                    "実装はまだ。ERA5 接続 + 評価環境 (xarray, regions, "
-                    "render helpers をプリロード) + サイズ見積もり層 と"
-                    "一緒に着手予定。",
-                    size=10, color=ft.Colors.GREY, italic=True,
-                ),
-            ],
-        ),
-    )
-
-    # ── Tab body: ログ (placeholder) ──
-    log_tab_body = ft.Container(
-        padding=ft.Padding.all(12),
-        content=ft.Column(
-            spacing=8,
-            controls=[
-                ft.Text(
-                    "ログ（準備中）",
-                    size=13, weight=ft.FontWeight.BOLD,
-                ),
-                ft.Text(
-                    "logger.* 出力の末尾 N 行をここに表示する予定。"
-                    "現状はターミナル (stderr) を見る必要があります。",
-                    size=12, color=ft.Colors.GREY,
-                ),
-            ],
-        ),
-    )
-
-    tab_bodies = [fetch_tab_body, terminal_tab_body, log_tab_body]
 
     bottom_panel = ft.Column(
         spacing=0,
         controls=[
             bottom_panel_header,
             ft.Container(
-                visible=bottom_panel_open,
+                visible=panel_open,
                 height=280,
                 bgcolor=ft.Colors.SURFACE_CONTAINER_LOW,
-                content=tab_bodies[bottom_panel_tab],
+                content=fetch_tab_body,
             ),
         ],
     )
