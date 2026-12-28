@@ -489,8 +489,11 @@ rsync -a deb2:dev/weather/WeatherStatic/data/hourly_obs/ WeatherStatic/data/hour
   `Content-Encoding` は付けない（`r2.py` の `put_object`。拡張子の推定の圧縮の側は捨てる）。
   付けないままにする。付けるとブラウザや CDN が展開して、`.csv.gz` が gzip で
   なくなる（頁は先頭のバイトで見分けるので読めるが、pandas などは拡張子で展開して失敗する）。
-- 頁に出すには、サイトを作る環境に `WEATHER_HOURLY_BASE=https://…/hourly/`
-  （末尾の `/` が要る）を設定する。
+- バケットは `weather-data`、公開の URL は `https://data.time-j.net/hourly/`（2026-12-28 に上げた）。
+  サイトはこの URL を既定で使う（`weatherlib/datasets.py` の `HOURLY_BASE`）。頁の項目・年・地点数は、
+  R2 の `index.json` を 6 時間ごとに読んで数えるので、**足したら上げるだけで頁に出る**。
+  読めないときは前の控え（`dist/hourly_index.json`）を使う。出したくないときは
+  `WEATHER_HOURLY_BASE=` を空で設定する。
 
 ## 資格情報の置き場所（値は書かない）
 
@@ -728,7 +731,7 @@ cron は本人が足す（deb2）:
 dev で実行:
 
 ```bash
-d=~/backup/weather/$(date +%Y%m%d)
+d=/mnt/hdd2/weather-backup/$(date +%Y%m%d)     # 控えは HDD に置く（使うデータは ~/dev/weather の中）
 mkdir -p "$d"
 ssh deb2 'flock ~/dev/weather/WeatherStatic/store.lock \
     tar -C ~/dev/weather/WeatherStatic -cf - store data master public_amedas' \

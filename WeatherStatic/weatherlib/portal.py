@@ -9,6 +9,9 @@ from __future__ import annotations
 import csv
 import gzip
 import json
+import os
+import time
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -222,6 +225,50 @@ def _stations(data: Path, ctx: dict) -> dict | None:
                             ["station_code", "amedas", "name", "pref", "first", "last", "has_normals"])}
 
 
+HOURLY_JA = {"temp": "気温", "precip": "降水量", "sun": "日照時間", "wind_speed": "風速", "wind_dir": "風向",
+             "humidity": "湿度", "pressure": "気圧"}
+HOURLY_INDEX_AGE = 6 * 3600      # R2 の index.json を読み直す間隔（秒）
+
+
+def hourly_index(base: str, cache: Path) -> dict | None:
+    """R2 に置いた index.json。読めないときは前の控え、それも無ければ None（頁は出す）。
+
+    作る機械と上げる機械が違うので、手元のファイルではなく、実際に配っているものを読む。"""
+    if not base:
+        return None
+    if not cache.is_file() or time.time() - cache.stat().st_mtime > HOURLY_INDEX_AGE:
+        try:
+            req = urllib.request.Request(f"{base}/index.json", headers={"User-Agent": "weather-site-build"})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                raw = r.read()
+            json.loads(raw)["stations"]
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            tmp = cache.with_name(f".{cache.name}.tmp")
+            tmp.write_bytes(raw)
+            os.replace(tmp, cache)
+        except (OSError, ValueError, KeyError) as e:
+            print(f"  [data] 時別の一覧を読めませんでした（前の控えを使います）: {e!r}")
+    return _json(cache)
+
+
+def hourly_facts(index: dict | None) -> list[tuple[str, str]]:
+    """項目ごとの、年の範囲と地点数。"""
+    got: dict[str, list] = {}
+    for years in ((index or {}).get("stations") or {}).values():
+        for e, spans in years.items():
+            if spans:
+                got.setdefault(e, []).append((spans[0][0], spans[-1][1]))
+    if not got:
+        return [("期間・地点数", "地点と項目で違います（index.json）")]
+    # いちばん多い範囲を書く。1 地点だけ長く取れているときに、全体がそうだと読まれないため
+    out = []
+    for e, v in got.items():
+        (y0, y1), n = max(((s, v.count(s)) for s in set(v)), key=lambda x: (x[1], x[0]))
+        more = f"、ほか {len(v) - n:,} 地点は年が違う" if n < len(v) else ""
+        out.append((HOURLY_JA.get(e, e), f"{y0}〜{y1} 年 {n:,} 地点{more}"))
+    return out
+
+
 def _hourly(data: Path, ctx: dict) -> dict | None:
     base = ctx["hourly_base"]
     if not base:
@@ -235,7 +282,7 @@ def _hourly(data: Path, ctx: dict) -> dict | None:
         {"description": "地点・項目ごとの、値がある年の範囲", "url": f"{base}/index.json", "format": "JSON", "size": ""},
         {"description": "1 地点 × 1 年", "url_template": f"{base}/{{code}}/{{year}}.csv.gz", "format": "CSV（gzip）",
          "size": ""}],
-        "facts": [("期間・地点数", "地点と項目で違います（index.json）")],
+        "facts": hourly_facts(ctx["hourly_index"]),
         "columns": [{**c, "type": ""} for c in columns], "sample": None}
 
 
@@ -254,6 +301,7 @@ def context(public: Path, dist: Path, hourly_base: str) -> dict:
     year = max((y for y in years if y < end_year), default=years[-1] if years else end_year - 1)
     complete = [y for y in years if y <= year]
     nm = _json(dist / "normals" / "meta.json")
+    index = hourly_index(hourly_base.rstrip("/"), dist / "hourly_index.json")
     am = _json(data / "amedas" / "index.json") or {}
     archive = sorted(am.get("archive", []), key=lambda a: a["start"])
     am_st = (_json(data / "amedas" / "station" / "index.json") or {}).get("stations", {})
@@ -264,7 +312,9 @@ def context(public: Path, dist: Path, hourly_base: str) -> dict:
         "amedas_path": f"amedas/{archive[-1]['path']}" if archive else "",
         "amedas_no": "44132" if "44132" in am_st or not am_st else sorted(am_st)[0],
         "normals_meta": nm, "stations_meta": _json(dist / "stations" / "meta.json"),
-        "hourly_base": hourly_base.rstrip("/"),
+        "hourly_base": hourly_base.rstrip("/"), "hourly_index": index,
+        "hourly_year": next((spans[-1][1] for spans in ((index or {}).get("stations", {})
+                             .get(str(code)) or {}).values() if spans), 2020),
     }
 
 
@@ -421,7 +471,7 @@ def llms_txt(entries: list[dict], public: Path) -> str:
             "- weather.time-j.net は、Python の標準の User-Agent（Python-urllib）を 403 で断ります。"
             "`pandas.read_csv(url)` はそのままでは失敗するので、"
             '`storage_options={"User-Agent": "my-analysis"}` を付けてください（urllib は headers に指定）。',
-            "- Range（部分取得）には対応していません。ファイルは丸ごと取ります。",
+            "- weather.time-j.net は Range（部分取得）に対応していません。ファイルは丸ごと取ります。",
             "- .gz は gzip 圧縮の CSV（UTF-8）です。", ""]
 
     if "stations" in by:
@@ -466,6 +516,9 @@ def llms_txt(entries: list[dict], public: Path) -> str:
     if "daily" in by:
         tasks.append("ある地点の日ごとの値・日数を数える → daily/stations/{code}.csv.gz を読み、date で絞る。"
                      "「35℃を超えた」は tmax > 35、猛暑日（35℃以上）は tmax >= 35")
+    if "hourly" in by:
+        tasks.append("ある地点の 1 時間ごとの気温を見る → hourly/{code}/{year}.csv.gz（URL は「1 時間ごとの観測値」の項）。"
+                     "年の範囲は index.json で確かめる")
     if "daily" in by and "normals" in by:
         tasks.append("ある年の月平均を平年と比べる → daily の tavg を月ごとに平均し、normals/monthly.csv の"
                      "同じ station_code・month の tavg と引き算する")

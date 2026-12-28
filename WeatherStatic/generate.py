@@ -2046,7 +2046,7 @@ def build_data_download(env: Environment) -> None:
         page_title=f"観測データのダウンロード（気温・降水量・日照、古い所は{man['coverage'][:4]}年〜）", nav_active="data",
         build_year=datetime.now().year,
         dl_js_v=hashlib.sha256(js.read_bytes()).hexdigest()[:10],
-        hourly_base=_os.environ.get("WEATHER_HOURLY_BASE", "")))
+        hourly_base=f"{datasets.HOURLY_BASE}/" if datasets.HOURLY_BASE else ""))
 
 
 NORMALS_DIST = BASE / "dist" / "normals"            # export_normals.py の出力
@@ -2136,7 +2136,7 @@ def build_data_portal(env: Environment) -> dict:
     """/data/・各データの .md・llms.txt・catalog.json（定義は weatherlib/datasets.py）。
 
     ファイル作りの後に呼ぶ。数は public/ の実物から数える。戻り値は id → 中身。"""
-    entries = portal.collect(PUBLIC, BASE / "dist", _os.environ.get("WEATHER_HOURLY_BASE", ""))
+    entries = portal.collect(PUBLIC, BASE / "dist", datasets.HOURLY_BASE)
     by_id = {e["id"]: e for e in entries}
     data = PUBLIC / "data"
     data.mkdir(parents=True, exist_ok=True)

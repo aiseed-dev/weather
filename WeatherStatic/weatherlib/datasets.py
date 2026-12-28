@@ -27,6 +27,9 @@ def _base(env: str, default: str) -> str:
 # コードに書くデータファイルの URL は、すべて DATA_BASE から作る
 SITE_ORIGIN = _base("WEATHER_SITE_ORIGIN", "https://weather.time-j.net")
 DATA_BASE = _base("WEATHER_DATA_BASE", "https://weather.time-j.net/data")
+# 1 時間ごとの値は本数が多く Pages に入らないので、R2 に置く（export_hourly.py → cf-publish r2）。
+# WEATHER_HOURLY_BASE を空の文字で設定すると、一覧とダウンロードの頁に出さない
+HOURLY_BASE = os.environ.get("WEATHER_HOURLY_BASE", "https://data.time-j.net/hourly").strip().rstrip("/")
 
 
 def data_url(rel: str) -> str:
@@ -88,6 +91,7 @@ CONVENTIONS = {
 GOALS = (
     ("1 つの地点の昔の気温・降水量を調べる", "daily", "地点ごとの CSV（stations/{code}.csv.gz）"),
     ("ある 1 年の全国の地点を比べる", "daily", "年ごとの Parquet（years/{year}.parquet）"),
+    ("1 時間ごとの値を調べる", "hourly", "地点 × 年の CSV（{code}/{year}.csv.gz）"),
     ("平年と比べる（平年差を出す）", "normals", "monthly.csv・daily.parquet を station_code で結ぶ"),
     ("時刻ごとの平年（当サイトの推定）と比べる", "normals-hourly", "hourly.parquet"),
     ("この 9 日より前の 10 分値を見る", "amedas-10min", "半月ごとの NetCDF"),
@@ -434,9 +438,9 @@ DATASETS = (
         ),
     },
     {
-        # 時別値は R2 にある。置き場（WEATHER_HOURLY_BASE）があるときだけ出す
+        # 時別値は R2 にある（HOURLY_BASE）。項目ごとの年と地点数は、置いた index.json から数える（portal.py）
         "id": "hourly", "title": "1 時間ごとの観測値", "page": "data/download/", "md": "data/hourly.md",
-        "summary": "気温・降水量・日照などの 1 時間ごとの値（地点 × 年の CSV）。地点と項目で、ある年が違う。",
+        "summary": "気象庁の 1 時間ごとの値（地点 × 年の CSV）。項目と年は順に増やしている途中で、まだ無い項目の列は空欄。",
         "update": "取り込みが進むたび",
         "source": "気象庁「過去の気象データ・ダウンロード」の時別値",
         "processing": "形式の変換と、地点 × 年の分割。",
@@ -447,7 +451,13 @@ DATASETS = (
             "time はその時刻「まで」です。降水量と日照は前 1 時間の合計です。",
             "品質（_q）が 4 以下の値は統計に使わないでください。",
         ),
-        "examples": (),
+        "examples": (
+            {"title": "pandas で 1 地点の 1 年を読む", "lang": "python", "code":
+                'import pandas as pd\n\n'
+                '# このドメインは User-Agent の指定が要らない\n'
+                'df = pd.read_csv("{hourly_base}/{code}/{hourly_year}.csv.gz", parse_dates=["time"])\n'
+                'print(df[["time", "temp", "temp_q"]].head())'},
+        ),
     },
 )
 

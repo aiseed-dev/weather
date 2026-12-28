@@ -10,6 +10,7 @@ import csv
 import gzip
 import io
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -199,3 +200,20 @@ def test_station_list_tells_when_each_element_starts():
     got = es.element_firsts({"tmax": {"first": "1907-01-01"}, "sun": None})
     assert got == {"tmax_first": "1907-01-01", "precip_first": None, "sun_first": None}
     assert set(got) <= {c["name"] for c in datasets.STATIONS_COLUMNS}
+
+
+def test_hourly_facts_count_the_common_range_and_mention_the_rest():
+    index = {"stations": {"1": {"temp": [[1991, 2020]]}, "2": {"temp": [[1991, 2020]]},
+                          "3": {"temp": [[1991, 2026]]}, "4": {}}}
+    assert portal.hourly_facts(index) == [("気温", "1991〜2020 年 2 地点、ほか 1 地点は年が違う")]
+    assert portal.hourly_facts(None) == [("期間・地点数", "地点と項目で違います（index.json）")]
+
+
+def test_hourly_index_falls_back_to_the_last_copy(tmp_path):
+    """R2 を読めない日も頁は出す。前の控えがあればそれを使う。"""
+    cache = tmp_path / "hourly_index.json"
+    assert portal.hourly_index("http://127.0.0.1:9/hourly", cache) is None
+    cache.write_text('{"stations": {"1": {}}}')
+    os.utime(cache, (0, 0))
+    assert portal.hourly_index("http://127.0.0.1:9/hourly", cache) == {"stations": {"1": {}}}
+    assert portal.hourly_index("", cache) is None
