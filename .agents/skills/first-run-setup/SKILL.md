@@ -32,7 +32,8 @@ restart. This is the standard Linux pattern: dotfile, not wizard.
 
 The template is in Japanese and short (Windows users read it first). It
 states facts about each source (speed from Japan, size, what it needs)
-and never says which is better. A view whose source is `"none"` explains
+and never says which is better. Nothing uses `historical_source` yet: the
+template says so and the first-run panel does not mention it. A view whose source is `"none"` explains
 that, offers 「設定ファイルを開く」 and sends nothing (see
 `user-action-fetch`).
 

@@ -503,7 +503,7 @@ def ConfigStatusPanel(result: LoadResult):
         title_color = ft.Colors.AMBER
         lines = [
             "どこからデータを取るかは、この設定ファイルで選びます。アプリが勝手に決めることはありません。",
-            "ファイルを開き、forecast_source（数値予報）・historical_source（気候値）・"
+            "ファイルを開き、forecast_source（数値予報）・"
             "point_source（地点予報）を書き換えて保存し、アプリを起動し直してください。"
             "選べる値は、ファイルの中の説明にあります。",
             '気象庁のレーダー（ナウキャスト）とアメダスは、すべて "none" のままでも使えます。',

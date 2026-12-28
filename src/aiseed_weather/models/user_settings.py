@@ -142,6 +142,7 @@ forecast_source = "none"
 # mirror_url = "https://<your-mirror-host>/forecast"
 
 # ---- 過去の格子データ（ERA5）----
+# 今はまだ、使う機能がありません。
 #   "none"     : 使わない
 #   "era5_aws" : 登録なし。約 5 日遅れ
 #   "era5_cds" : Copernicus CDS（無料の登録が必要）。まだ使えません
