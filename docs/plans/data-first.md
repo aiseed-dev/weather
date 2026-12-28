@@ -1,5 +1,17 @@
 # データの提供を中心にする: 平年値、/data/ の入口、AI から使いやすくする（設計）
 
+## 2026-12-28 の見直し（先に読む。下の本文より優先）
+
+- `/data/view/`（J-4）は作らない。同じ日に作った `/data/download/` が、選ぶ・見る・保存するを受け持つ。
+  地点のページと雨温図の「この地点のデータ」は、`/data/download/?station={番号}` へつなぐ。
+- 列の定義は `export_tables.py` の `COLUMNS` と `STATION_COLUMN_DOCS` にもうある。`weatherlib/datasets.py` はそれを使う（書き写さない）。
+- **期間と地点数は、項目ごとに実物から数えて書く。** 雨だけの約 370 地点と日照は、2026-08-20 から後しか無い
+  （夜間の取得で埋めている途中。jma-three-pages.md）。「1,342 地点、1880 年〜」とまとめて書かない。
+- 時別は R2（`https://data.time-j.net/hourly/`）に置く。`WEATHER_HOURLY_BASE` があるときだけ、一覧と説明に出す。
+- 気象庁の既定の Python（urllib）が 403 になる件は、本人が Cloudflare の規則で直している途中。
+  例には User-Agent を付ける書き方を残す。
+
+
 2026-12-28。設計: Opus（Weather アプリ開発）、実装: Sonnet。
 
 ## 方針（利用者の決定、2026-12-28）
