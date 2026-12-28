@@ -16,7 +16,12 @@
         AI に頼むときは、このサイトの URL を渡してください（AI 向けの説明は <a href="/llms.txt">llms.txt</a>、
         全部の定義は <a href="/data/catalog.json">catalog.json</a>）。</p>
 
-    <h3>何をしたいですか</h3>
+    {% if "daily" in by_id %}
+    <p class="cta"><a href="/data/download/">地点と期間を選んで CSV を保存する</a>
+        <span>グラフと表で中身を見てから、必要な分だけ取り出せます。</span></p>
+    {% endif %}
+
+    <h3>目的からファイルを選ぶ</h3>
     <div class="scroll">
     <table>
         <tr><th>したいこと</th><th>使うデータ</th></tr>
@@ -25,10 +30,6 @@
         {% endfor %}
     </table>
     </div>
-    {% if "daily" in by_id %}
-    <p><strong><a href="/data/download/">地点と期間を選んで、CSV を保存する</a></strong>こともできます（ファイルを開かずに済みます）。</p>
-    {% endif %}
-
     <h3>データの一覧</h3>
     {% for e in entries %}
     <section class="card" id="{{ e.id }}">

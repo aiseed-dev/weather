@@ -2,6 +2,10 @@
 <style>
     .ds { margin: 0 10px 24px; max-width: 60em; min-width: 0; }
     .ds h2 { font-size: 22px; margin: 6px 0 12px; }
+    .ds .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 16px 0; }
+    .ds .cta a { background: var(--accent-dark, #0d47a1); color: #fff; font-weight: 700; font-size: 15.5px; padding: 11px 22px; border-radius: 9px; }
+    :root[data-theme="dark"] .ds .cta a { background: var(--accent); color: #0b1622; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds .cta a { background: var(--accent); color: #0b1622; } }
     .ds h3 { font-size: 17px; border-left: 4px solid var(--accent); padding-left: 9px; margin: 28px 0 10px; }
     .ds h4 { font-size: 15px; margin: 16px 0 6px; }
     .ds p, .ds li { font-size: 14px; line-height: 1.85; }
