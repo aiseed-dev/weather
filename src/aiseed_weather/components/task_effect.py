@@ -3,13 +3,11 @@
 
 """An effect that runs one asyncio task while its dependencies hold.
 
-Flet 1.0.4's ``use_effect`` sets the hook's cleanup from its ``cleanup``
-argument on every render, so a cleanup *returned* by the setup is dropped
-at the next render and never runs. A task started that way outlives a
-dependency change and the component itself: a loader for the old layer
-keeps adding frames, a play loop keeps stepping after 止める, and each
-restart adds another loop. Passing the cleanup as the argument, with the
-task in a ref, is what Flet does call.
+A task that outlives its effect does visible damage: a loader for the old
+layer keeps adding frames, a play loop keeps stepping after 止める, and each
+restart adds another loop. Flet 1.0.4 dropped a cleanup *returned* by the
+setup at the next render (fixed in 1.1.0), which is why the task is kept in
+a ref and cancelled through the ``cleanup`` argument.
 """
 
 from __future__ import annotations

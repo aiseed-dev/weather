@@ -3,7 +3,7 @@
 
 """動く地図（GPU 描画）の部品。地図画面の「動く地図」で、画像の代わりに出す。
 
-色の場・風の粒子・等値線を Flutter 側（flet-gpufield）が GPU で描く。拡大・移動・粒子の
+色の場・風の粒子・等値線を Flutter 側（flet-gpumap）が GPU で描く。拡大・移動・粒子の
 動きは部品の中で完結し、Python は時刻ごとのデータを 1 回ずつ渡すだけ。時刻の切り替えは
 番号（step）を変えるだけなので、再生しても描き直しの待ちが無い。
 
@@ -74,10 +74,10 @@ def GpuMapPanel(settings, plan: tuple, region, layer_key: str, step_hours: int,
                 msl_overlay: bool, attribution: str):
     """plan は地図画面と同じ (表示の時刻, 元の周期, 元の時刻) の並び。"""
     try:
-        from flet_gpufield import GpuField, GpuFrame
+        from flet_gpumap import GpuField, GpuFrame
     except ImportError:
-        return _message("動く地図の部品（flet-gpufield）が入っていません。\n"
-                        "pip install -e packages/flet-gpufield を実行してください。",
+        return _message("動く地図の部品（flet-gpumap）が入っていません。\n"
+                        "pip install flet-gpumap を実行してください。",
                         icon=ft.Icons.ERROR_OUTLINE)
 
     layer = ft.use_memo(lambda: gpu_frames.layer_for(layer_key), [layer_key])

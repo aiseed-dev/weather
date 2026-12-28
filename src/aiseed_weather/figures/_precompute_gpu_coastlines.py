@@ -3,7 +3,7 @@
 
 """One-time generator for the coastlines the GPU map view draws.
 
-The GPU view (flet-gpufield) draws coastlines as vector polylines on top
+The GPU view (flet-gpumap) draws coastlines as vector polylines on top
 of the shaded field, re-projected every frame, so it needs (lon, lat)
 vertices rather than the raster masks in ``_coastline_masks.npz``.
 

@@ -2,9 +2,9 @@
 # Copyright (c) 2026 Yasuhiro / AIseed
 """Effects that start work must stop it.
 
-Flet 1.0.4's ``use_effect`` resets the hook's cleanup from its ``cleanup``
-argument on every render, so a cleanup returned by the setup never runs: a
-play loop kept stepping after 止める, and every restart added a loop.
+In Flet 1.0.4 a cleanup returned by the setup never ran: a play loop kept
+stepping after 止める, and every restart added a loop. 1.1.0 fixed that; the
+project still passes cleanups as the argument, one way only.
 """
 
 import ast

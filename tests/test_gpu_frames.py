@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""services/gpu_frames: data for the GPU map view (flet-gpufield)."""
+"""services/gpu_frames: data for the GPU map view (flet-gpumap)."""
 from __future__ import annotations
 
 import numpy as np
