@@ -500,7 +500,7 @@ def _url_patterns(entries: list[dict], data: Path) -> list[str]:
         f = have.get(datasets.data_url(template))
         if not f:
             return None
-        return f"- {what}: {f['url_template']}（例 {f['example']}、{size_text((data / f['path']).stat().st_size)}）"
+        return f"- {what}: {f['url_template']} （例 {f['example']} 、{size_text((data / f['path']).stat().st_size)}）"
 
     rows = [one("全地点の日別値 × 1 か月", "daily/months/{yyyy}-{mm}.nc"),
             one("1 地点の日別値 × 全期間", "daily/stations/{code}.nc"),
@@ -508,7 +508,7 @@ def _url_patterns(entries: list[dict], data: Path) -> list[str]:
             one("全地点の 10 分値 × 半月（half は 1 か 2）", "amedas/archive/{year}/{month}-{half}.nc")]
     normals = data / "normals" / "normals.nc"
     if any(e["id"] == "normals" for e in entries) and normals.is_file():
-        rows.append(f"- 全地点の平年値: {datasets.data_url('normals/normals.nc')}（{size_text(normals.stat().st_size)}）")
+        rows.append(f"- 全地点の平年値: {datasets.data_url('normals/normals.nc')} （{size_text(normals.stat().st_size)}）")
     rows = [r for r in rows if r]
     if not rows:
         return []
@@ -545,7 +545,7 @@ def llms_txt(entries: list[dict], public: Path) -> str:
             if j:
                 ex.append(f"{j['name']} {c}（アメダス番号 {j['amedas']}）")
         out += ["## 地点を選ぶ", "",
-                f"- 名前から番号を引く: {datasets.data_url('stations.json')}（stations の中を name で探し、station_code を使う）"]
+                f"- 名前から番号を引く: {datasets.data_url('stations.json')} （stations の中を name で探し、station_code を使う）"]
         if ex:
             out.append(f"- 番号の例: {'、'.join(ex)}")
         if any(f.get("url_template", "").endswith("station/{code}.json") for f in by["stations"]["files"]):

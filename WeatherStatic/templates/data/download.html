@@ -26,13 +26,14 @@
     .dlp-lab { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
     .ds[data-fmt] .dlp-lab { display: none; }
     .ds[data-fmt="xlsx"] .f-n, .ds[data-fmt="nc"] .f-x { display: none !important; }
-    #dlp-fmt { position: sticky; top: 0; z-index: 2; background: var(--bg, var(--card)); padding: 6px 0; display: flex; gap: 0; }
+    #dlp-fmt { position: sticky; top: 0; z-index: 2; background: var(--card); padding: 6px 0; display: flex; gap: 0; }
     #dlp-fmt[hidden] { display: none; }
     #dlp-fmt button, #dlp-found button { font: inherit; font-size: 14px; min-height: 40px; padding: 6px 18px; cursor: pointer;
         border: 1px solid var(--border); background: var(--card); color: inherit; }
     #dlp-fmt button:first-child { border-radius: 8px 0 0 8px; }
     #dlp-fmt button:last-child { border-radius: 0 8px 8px 0; }
-    #dlp-fmt button[aria-pressed="true"] { background: var(--accent-dark, #0d47a1); color: #fff; font-weight: 700; }
+    #dlp-fmt button[aria-pressed="true"] { background: #0d47a1; color: #fff; font-weight: 700; }   /* どちらの配色でも読める濃さに固定 */
+    #dlp-places { scroll-margin-top: 64px; }   /* 上に残る切り替えの帯に隠れないように */
     #dlp-search { font: inherit; font-size: 16px; width: 100%; max-width: 24em; box-sizing: border-box; min-height: 42px;
         padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: inherit; }
     #dlp-found { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; font-size: 13.5px; }
