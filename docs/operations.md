@@ -457,6 +457,41 @@ R2 未有効で止まった）。
 deb2 → Worker は `*.workers.dev` で足りる。ドメインが要るのは、ブラウザや
 Flet が HTTP で読みに行くときだけ。
 
+## 時別値のファイル（Cloudflare R2）
+
+`/data/download/` の「1時間ごと」が読む `{地点}/{年}.csv.gz` と `index.json` は、
+`export_hourly.py` が手元の時別値から作る。約 4 万 5 千本で Pages の上限
+（2 万ファイル）に入らないので R2 に置く。気象庁へは取りに行かない。
+cron には入れていない（作って上げるのは手で）。
+
+入力は 2 つあり、**別の機械にある**。1991〜2020 年の気温（`data/hourly_obs/`）は
+deb2、ほかの年（`data/obsdl/`）は `weather-obsdl` が動いている dev。
+dev へそろえてから作る（無いほうは、その年が出ないだけで、失敗にはならない）。
+
+```bash
+cd ~/dev/weather
+rsync -a deb2:dev/weather/WeatherStatic/data/hourly_obs/ WeatherStatic/data/hourly_obs/
+.venv/bin/python WeatherStatic/export_hourly.py        # → WeatherStatic/dist/hourly/
+# 上げる。まず下見（下見でもバケットの一覧を読むので、R2 の鍵が要る）
+.venv/bin/cf-publish r2 sync WeatherStatic/dist/hourly BUCKET/hourly --dry-run
+.venv/bin/cf-publish r2 sync WeatherStatic/dist/hourly BUCKET/hourly
+```
+
+- `BUCKET` は実際のバケット名に置き換える。バケットを作る・ドメインをつなぐ・
+  CORS を開けるのはダッシュボードで（運用者）。鍵は `pages.env` の
+  `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY`。
+- 入力の変わった地点だけを作り直し、中身の変わったファイルだけを書き換える。
+  cf-publish も MD5 が違うものだけを上げる。全部を作り直すには
+  `WeatherStatic/dist/.hourly.state.json` を消す。
+- 訂正などで値が無くなった年は手元から消える。R2 からも消すには `--delete` を足す
+  （先に `--dry-run` で確かめる。片方の入力が欠けたまま作ると、消える対象が大きくなる）。
+- **ヘッダー**: cf-publish 0.3.1 は `.csv.gz` を `Content-Type: text/csv` で上げ、
+  `Content-Encoding` は付けない（`r2.py` の `put_object`。拡張子の推定の圧縮の側は捨てる）。
+  付けないままにする。付けるとブラウザや CDN が展開して、`.csv.gz` が gzip で
+  なくなる（頁は先頭のバイトで見分けるので読めるが、pandas などは拡張子で展開して失敗する）。
+- 頁に出すには、サイトを作る環境に `WEATHER_HOURLY_BASE=https://…/hourly/`
+  （末尾の `/` が要る）を設定する。
+
 ## 資格情報の置き場所（値は書かない）
 
 **分ける軸はサービスではなくマシン。** トークンが漏れる単位はマシンなので、
