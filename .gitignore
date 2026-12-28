@@ -238,6 +238,9 @@ WeatherStatic/preview/
 WeatherStatic/release/
 WeatherStatic/store.lock
 WeatherStatic/public.lock
+# 控え用の写し（snapshot_store.py が毎晩作り直す）
+WeatherStatic/hikae/
+WeatherStatic/hikae.lock
 
 # 旧 WeatherCore の PostgreSQL ダンプ（157MB）。backfill_daily.py の入力で、
 # 一度取り込めば再取得の必要がない。git に入れる大きさではない

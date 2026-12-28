@@ -622,6 +622,50 @@ tgsvr は main PC に転用する予定なので、転用後は観測データ�
 量は小さい（store 83MB ＋ data ＋ master ＋ public_amedas ≒ 170MB）ので、
 日付つきの世代で丸ごと取る。
 
+### 控え用の写し（`WeatherStatic/hikae/`）
+
+控えの機械は毎晩 3 時に deb2 を読むだけで写す（rsnapshot。deb2 では何も動かせない）。
+`store/` をそのまま写すと、書込の最中の半端な `weather.sqlite`（本体と `-wal` が別の瞬間）や、
+`observations.nc` と `ingest_log` のずれを拾う。そこで 3 時より前に
+`snapshot_store.py` がロックを取ってそろった写しを作り、**控えの機械は `store/` の
+代わりに `hikae/` を写す**。`data/`・`master/`・`public_amedas/` は書込が
+写して rename なので、そのまま写してよい。
+
+| `hikae/` の中身 | |
+|---|---|
+| `observations.nc` | 観測値 |
+| `weather.sqlite` | 帳簿。`-wal` の要らない 1 ファイル |
+| `SNAPSHOT.json` | 写した時刻（UTC・JST）、2 つの大きさと sha256、`ingest_log` の最新の `fetched_at` |
+
+世代は残さない（毎回上書き）。世代は控えの機械が持つ。失敗した回は前の写しに
+手を付けずに終了コード 1 で終わるので、**`logs/snapshot.log` に `✗` があるか、
+`SNAPSHOT.json` の時刻が古ければ、写しは止まっている**。
+
+cron は本人が足す（deb2）:
+
+```cron
+# 日次 2:40: 控え用の写し（3 時の控えの前。毎時 52 分の公開とも重ならない）
+40 2 * * * cd $HOME/dev/weather/WeatherStatic && ../.venv/bin/python snapshot_store.py >> $HOME/dev/weather/logs/snapshot.log 2>&1
+```
+
+**戻し方。**
+
+1. deb2 の cron の収集の行を止める（本人の操作）。
+2. 控えから取り出した `hikae/` が、そろっているかを確かめる。
+   合わなければ（2 回の rename の間で止まった写し）、控えの前の世代を使う。
+   ```bash
+   cd WeatherStatic && ../.venv/bin/python snapshot_store.py --check <取り出した hikae>
+   ```
+3. `observations.nc` と `weather.sqlite` を `store/` へ置き、
+   **`store/weather.sqlite-wal` と `store/weather.sqlite-shm` は消す**
+   （残っていると、戻した本体に混ぜられて壊れる）。
+4. `SNAPSHOT.json` の時刻より後の分を取り戻す。
+   - 日別: `backfill_etrn.py`（取得済みの印がある月は `--force`）
+   - 10 分値: 気象庁に残っている間なら、ミラーの取得で戻る
+5. cron を戻す。
+
+### 手で丸ごと取る（dev へ）
+
 dev で実行:
 
 ```bash
