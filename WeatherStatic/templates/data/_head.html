@@ -1,0 +1,7 @@
+{# Markdown 版への指し示しと、schema.org の Dataset（検索や AI が読む） #}
+{% for a in alternates %}
+<link rel="alternate" type="text/markdown" href="/{{ a }}">
+{% endfor %}
+{% if jsonld %}
+<script type="application/ld+json">{{ jsonld | safe }}</script>
+{% endif %}

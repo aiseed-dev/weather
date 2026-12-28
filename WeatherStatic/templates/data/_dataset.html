@@ -1,0 +1,60 @@
+{# 1 つのデータセットの部品。中身は weatherlib/portal.py（定義は weatherlib/datasets.py） #}
+{% macro facts(e) %}
+<dl>
+    {% for k, v in e.facts %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+    <dt>更新</dt><dd>{{ e["update"] }}</dd>
+</dl>
+{% endmacro %}
+
+{% macro files(e) %}
+<ul>
+    {% for f in e.files %}
+    {% set link = f.get("url") or f.get("example") %}
+    <li>
+        {% if link %}<a href="{{ link }}" data-ev="{{ e.id }}">{{ link.rsplit("/", 1)[-1] }}</a> … {% endif %}{{ f.description }}（{{ f.format }}{% if f.get("size") %}、{{ f.size }}{% endif %}）
+        {% if f.get("url_template") %}<br><code>{{ f.url_template }}</code>{% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro sample(e) %}
+{% if e.sample %}
+<h4>中身の見本</h4>
+<div class="scroll">
+<table class="sample">
+    <tr>{% for c in e.sample.columns %}<th>{{ c }}</th>{% endfor %}</tr>
+    {% for r in e.sample.rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+</table>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro elements(e, head, rows) %}
+{% if e and e.elements %}
+<div class="scroll">
+<table>
+    <tr>{% for h in head %}<th>{{ h }}</th>{% endfor %}</tr>
+    {% for r in rows(e) %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+</table>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro columns(e) %}
+<div class="scroll">
+<table>
+    <tr><th>列</th><th>意味</th><th>単位</th><th>値がないとき</th></tr>
+    {% for c in e.columns %}
+    <tr><td><code>{{ c.name }}</code></td><td>{{ c.meaning }}</td><td>{{ c.unit }}</td><td>{{ c.missing }}</td></tr>
+    {% endfor %}
+</table>
+</div>
+{% endmacro %}
+
+{% macro examples(e) %}
+{% for x in e.examples %}
+<h4>{{ x.title }}</h4>
+<pre>{{ x.code }}</pre>
+{% endfor %}
+{% endmacro %}

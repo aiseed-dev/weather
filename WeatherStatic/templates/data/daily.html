@@ -3,7 +3,8 @@
   ファイルの一覧は export_dist.py の manifest.json / stations.json から作る。
 #}
 {% extends "_layout.html" %}
-{% set description = "1880 年からの気象庁の日別値（最高・最低・平均気温、降水量、日照時間）を、年ごと・地点ごとの NetCDF・Parquet・CSV で配っています。pandas・DuckDB・Excel で読めます。" %}
+{% import "data/_dataset.html" as ds %}
+{% set description = "気象庁の日別値（最高・最低・平均気温、降水量、日照時間）" ~ coverage[:4] ~ " 年からの分を、年ごと・地点ごとの NetCDF・Parquet・CSV で配っています。pandas・DuckDB・Excel で読めます。" %}
 {% block head_extra %}
 <style>
     .ab { margin: 0 10px 24px; max-width: 56em; }
@@ -35,6 +36,7 @@
     .ab td code { overflow-wrap: normal; white-space: nowrap; }
     .ab .files span { display: inline-block; margin-right: 10px; white-space: nowrap; }
 </style>
+{% include "data/_head.html" %}
 {% endblock %}
 {% block content %}
 <div class="ab">
@@ -43,7 +45,7 @@
     <p>
         気象庁の観測所 {{ "{:,}".format(n_stations) }} 地点（うち廃止された地点 {{ n_abolished }}）の
         日別の最高・最低・平均気温、降水量、日照時間です。期間は {{ coverage.replace("..", " 〜 ") }}
-        （地点によって異なります）。毎日更新します。同じ値を 3 つの形のファイルで配っています。
+        （地点と項目で違います。下の表）。毎日更新します。同じ値を 3 つの形のファイルで配っています。
         登録もキーも要りません。
     </p>
     <ul>
@@ -66,73 +68,33 @@
         </p>
     </div>
 
+    <p><a href="/data/">データの一覧</a>{% if entry %}・<a href="/data/daily/index.md">この説明の文章だけの版</a>{% endif %}</p>
+
+    {% if entry and entry.elements %}
+    <h3>項目ごとの期間</h3>
+    <p>項目と地点で、値が始まる日が大きく違います。品質が 4 以下の値は数えていません。</p>
+    <div class="scroll">
+    <table>
+        <tr>{% for h in element_head %}<th>{{ h }}</th>{% endfor %}</tr>
+        {% for r in element_rows(entry) %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+    </table>
+    </div>
+    {% endif %}
+
     <h3>読み方</h3>
     <p>表のファイル（Parquet・CSV）は、<strong>1 行が「1 つの地点の 1 日」</strong>です。下の例は
         東京（地点番号 47662）を読んでいます。ほかの地点の番号は下の一覧か
         {% if stations_csv %}<a href="/data/daily/stations.csv">stations.csv</a>{% else %}stations.json{% endif %}
         で調べられます。</p>
 
-    <h4>pandas（Python）で 1 つの地点を読む</h4>
-    <p>圧縮（.gz）したまま、URL を渡すだけで読めます。</p>
-<pre>import pandas as pd
-
-# 名乗り（User-Agent）を付ける。Python の標準の名乗りは、配信元で断られることがあるため
-ua = {"User-Agent": "my-analysis"}
-
-url = "https://weather.time-j.net/data/daily/stations/47662.csv.gz"
-df = pd.read_csv(url, storage_options=ua, parse_dates=["date"], index_col="date")
-print(df.loc["2026-08-01", ["tmax", "tmin", "precip"]])</pre>
-
-    <h4>pandas で 1 年分（全地点）を読む</h4>
-    <p>Parquet を読むには pandas のほかに pyarrow が要ります（<code>pip install pandas pyarrow</code>）。</p>
-<pre>import pandas as pd
-
-ua = {"User-Agent": "my-analysis"}   # 名乗りを付ける（上の例と同じ理由）
-url = "https://weather.time-j.net/data/daily/years/2024.parquet"
-df = pd.read_parquet(url, storage_options=ua)
-print(df[df["station_code"] == 47662]["tmax"].max())   # 2024 年の東京でいちばん高い気温</pre>
-
-    <h4>年をまたいで読む</h4>
-    <p>年ごとのファイルを順に読んで、つなぎます。どの年も列は同じです。</p>
-<pre>import pandas as pd
-
-ua = {"User-Agent": "my-analysis"}
-base = "https://weather.time-j.net/data/daily/years"
-df = pd.concat(
-    pd.read_parquet(f"{base}/{y}.parquet", storage_options=ua,
-                    filters=[("station_code", "==", 47662)])
-    for y in range(2015, 2025))
-print((df["tmax"] >= 35).groupby(pd.to_datetime(df["date"]).dt.year).sum())   # 猛暑日の日数</pre>
-
-    <p>polars の <code>read_parquet</code> に URL を直接渡すと、このサイトの配信では失敗します
-        （ファイルの一部だけを取り寄せる方式に対応していないためです）。ファイルをダウンロードしてから読んでください。</p>
-
-    <h4>DuckDB（SQL）で調べる</h4>
-    <p>URL をそのまま表として扱えます。2024 年の猛暑日（最高気温 35℃以上）が多かった地点の例です。</p>
-<pre>import duckdb
-
-duckdb.sql("""
-    SELECT station_code, station_name, count(*) AS days
-    FROM 'https://weather.time-j.net/data/daily/years/2024.parquet'
-    WHERE tmax >= 35
-    GROUP BY ALL
-    ORDER BY days DESC, station_code
-    LIMIT 10
-""").show()</pre>
-    <p>何年分もまとめるときは、URL の一覧を渡します。地点の緯度・経度などは stations.csv を
-        <code>station_code</code> で結び付けます。</p>
-<pre>import duckdb
-
-base = "https://weather.time-j.net/data/daily"
-urls = [f"{base}/years/{y}.parquet" for y in range(2015, 2025)]
-duckdb.sql(f"""
-    SELECT year(d.date) AS year, s.station_name, s.lat, s.lon, max(d.tmax) AS tmax
-    FROM read_parquet({urls}) AS d
-    JOIN '{base}/stations.csv' AS s USING (station_code)
-    WHERE d.station_code = 47662
-    GROUP BY ALL
-    ORDER BY year
-""").show()</pre>
+    {% if entry %}
+    <p>Python の標準の名乗り（User-Agent）は、このサイトの配信元に断られます。pandas の例のように、名乗りを付けてください。
+        polars の <code>read_parquet</code> に URL を直接渡すと失敗するので、ダウンロードしてから読んでください。</p>
+    {% for x in entry.examples %}
+    <h4>{{ x.title }}</h4>
+<pre>{{ x.code }}</pre>
+    {% endfor %}
+    {% endif %}
 
     <h4>Excel で開く</h4>
     <ol>
@@ -141,16 +103,6 @@ duckdb.sql(f"""
         <li>ファイルをそのままダブルクリックすると、日本語が文字化けすることがあります。Excel の
             「データ」→「テキストまたは CSV から」で選び、文字コードに「UTF-8」を指定して読み込んでください。</li>
     </ol>
-
-    <h4>NetCDF を Python で読む</h4>
-    <p>ファイルを手元にダウンロードしてから読みます。</p>
-<pre>import netCDF4
-from datetime import date, timedelta
-
-ds = netCDF4.Dataset("47662.nc")                # 東京。scale_factor と _FillValue は自動で適用される
-days = [date(1870, 1, 1) + timedelta(days=int(t)) for t in ds["time"][:]]
-tmax = ds["tmax"][0, :]                          # ℃。欠測はマスクされる
-print(days[-1], tmax[-1], ds["precip"][0, -1])</pre>
 
     <h3>表のファイルの列</h3>
     <p>Parquet と CSV は、列の名前と順番が同じです。値がないところは、CSV では空欄、
@@ -166,7 +118,7 @@ print(days[-1], tmax[-1], ds["precip"][0, -1])</pre>
     </table>
     </div>
     <p>日照時間（<code>sun</code>）と時刻の列（<code>tmax_time</code>・<code>tmin_time</code>）は、
-        いまのところ最近の分にしか入っていません（東京では 2026 年 8 月から）。それより前は空欄です。</p>
+        最近の分にしか入っていません。それより前は空欄です。</p>
 
     <details>
         <summary>地点の一覧（stations.csv）の列</summary>

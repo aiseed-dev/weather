@@ -27,8 +27,10 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from weatherlib.filters import ANOM_ANCHORS, CLOTHES_BANDS, FILTERS, TEMP_ANCHORS, bcolor
 from weatherlib.hourly_normals import HourlyNormals
 from weatherlib import app_release
+from weatherlib import datasets
 from weatherlib import events as site_events
 from weatherlib import kaiseki
+from weatherlib import portal
 from weatherlib import siteurl
 from weatherlib.season import is_season, is_summer, winter_start
 from weatherlib.stations import MAIN_STATIONS
@@ -286,6 +288,8 @@ def make_env() -> Environment:
         if p.exists():
             h.update(p.read_bytes())
     env.globals["css_version"] = h.hexdigest()[:10]
+    # 「データ」の入口があるか（無ければメニューからリンクしない）。generate は入口を作った後で直す
+    env.globals["has_data"] = (PUBLIC / "data" / "index.html").is_file()
     # 「日毎の真夏日等の地点数」「日毎の真冬日等の地点数」のリンク先（今の月の表）
     summer_url, winter_url = month_table_urls(datetime.now())
     env.globals["summer_month_url"] = summer_url
@@ -1389,12 +1393,19 @@ def build_climate(env: Environment, stations: dict) -> None:
     kennai_map = {p: [{"slug": s["slug"], "name": s["name"], "is_kansho": s["k"]}
                       for s in by_prec[p]] for p in by_prec}
     from weatherlib.svgchart import uonzu_svg
+    codes = {slug: code for code, _, _, slug in targets}
+    normals_of = {slug: nml for _, _, nml, slug in targets}
     n = 0
     for st in charts:
         # 「最高気温、最低気温の推移」のタブは、気温のある地点なら今月の月ごとのページへ
         trend_url = (f"/Stations/JP/{st['slug']}/{this_month}" if st["slug"] in temp_slugs
                      else f"/Stations/JP/{st['slug']}")
+        import export_normals
+        code = codes[st["slug"]]
+        csv_rows = export_normals.monthly_rows(code, st["name"], normals_of[st["slug"]])
         html = env.get_template("climate/chart.html").render(
+            data_links=station_data_links(code), station_code=code,
+            normals_csv=export_normals.csv_bytes(datasets.NORMALS_MONTHLY_COLUMNS, csv_rows).decode("utf-8"),
             page_title=f"{st['pref']}{st['name']}の気候（気温と降水量のグラフ（雨温図））",
             nav_active="climate", build_year=datetime.now().year, trend_url=trend_url,
             st=st, st_svg=uonzu_svg(st["name"], st["monthly"]),
@@ -1513,6 +1524,7 @@ def build_stations(env: Environment, stations: dict, hist: History) -> None:
                 for m in range(12)],
         }
         html = env.get_template("stations/jp.html").render(
+            data_links=station_data_links(code),
             page_title=f"{st['pref']} {st['name']}の気温、降水量、観測所情報",
             nav_active="station", build_year=datetime.now().year,
             st=st, st_svg=svg, has_obs=has_obs, cur_month=end.month,
@@ -1741,7 +1753,7 @@ def _half_month(d: date) -> tuple[date, date]:
     return d.replace(day=16), nxt - timedelta(days=1)
 
 
-def build_data_amedas(env: Environment) -> None:
+def build_data_amedas() -> dict:
     """アメダス 10 分値アーカイブ（半月ごとの NetCDF）を配る。
 
     気象庁の 10 分値は約 9 日で消える。fetch_amedas_mirror.py が半月ごとに
@@ -1848,6 +1860,9 @@ def build_data_amedas(env: Environment) -> None:
                 variables.append({"name": name, "units": getattr(v, "units", ""),
                                   "scale": f"{float(getattr(v, 'scale_factor', 1.0)):g}"})
 
+    sample = None
+    if archive and (AMEDAS_SRC / archive[-1]["path"]).is_file():
+        sample = _amedas_sample(AMEDAS_SRC / archive[-1]["path"])
     index = {
         "dataset": "JMA AMeDAS 10-minute observations — half-month archive (NetCDF-4)",
         "attribution": meta.get("attribution_archive", "出典: 気象庁ホームページ"),
@@ -1857,6 +1872,10 @@ def build_data_amedas(env: Environment) -> None:
         "slot_minutes": meta.get("slot_minutes", 10),
         "elements": meta.get("elements", []),
         "generated_at": meta.get("generated_at"),
+        # 地点数・変数の表・見本は、最新の半月ファイルから（/data/ の一覧と catalog.json が使う）
+        "stations": n_stations or None,
+        "variables": variables,
+        "sample": sample,
         "archive": [{**a, "url": f"/{AMEDAS_URL}/{a['path']}"} for a in archive],
         "hourly": [{**h, "url": f"/{AMEDAS_URL}/{h['path']}"}
                    for h in sorted(hourly.values(), key=lambda h: h["start"])],
@@ -1868,14 +1887,35 @@ def build_data_amedas(env: Environment) -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1),
                                     encoding="utf-8")
-    write(f"{AMEDAS_URL}/index.html", env.get_template("data/amedas.html").render(
-        page_title="アメダス 10 分値アーカイブ（NetCDF）", nav_active="about",
-        build_year=datetime.now().year, periods=periods, variables=variables,
-        daily=daily, daily_vars=daily_vars,
-        n_stations=f"{n_stations:,}" if n_stations else "1,290", example_file=example))
     print(f"  [data] {AMEDAS_URL}/: 半月 {len(archive)} 本・日別 {len(daily)} か月（今回写したもの {n_copied}）"
           f" / 欠け {sum(1 for p in periods if not p['path'] and not p['pending'])} 期間"
           f" / まとめる前 {sum(1 for p in periods if p.get('pending'))} 期間")
+    return {"periods": periods, "variables": variables, "daily": daily, "daily_vars": daily_vars,
+            "n_stations": f"{n_stations:,}" if n_stations else "1,290", "example_file": example}
+
+
+def _amedas_sample(path: Path) -> dict | None:
+    """最新の半月ファイルから、東京（44132。無ければ最初の地点）の最後の 5 時刻を見本にする。"""
+    import netCDF4
+    try:
+        with netCDF4.Dataset(path) as ds:
+            ids = [str(x) for x in ds["station_id"][:]]
+            i = ids.index("44132") if "44132" in ids else 0
+            times = netCDF4.num2date(ds["time"][-5:], ds["time"].units)
+            names = [n for n in ("temp", "humidity", "wind", "precipitation10m") if n in ds.variables]
+            cols = {n: ds[n][i, -5:] for n in names}
+            rows = [[ids[i], t.strftime("%Y-%m-%d %H:%M"),
+                     *("" if cols[n][k] is None or str(cols[n][k]) == "--" else f"{float(cols[n][k]):g}"
+                       for n in names)] for k, t in enumerate(times)]
+    except Exception:
+        return None
+    return {"columns": ["station_id", "time", *names], "rows": rows}
+
+
+def render_data_amedas(env: Environment, ctx: dict, entry: dict | None) -> None:
+    write(f"{AMEDAS_URL}/index.html", env.get_template("data/amedas.html").render(
+        page_title="アメダス 10 分値アーカイブ（NetCDF）", nav_active="data",
+        build_year=datetime.now().year, entry=entry, **_page_extra([entry]), **ctx))
 
 
 DAILY_DIST = BASE / "dist" / "daily"              # export_dist.py の出力
@@ -1906,7 +1946,7 @@ def run_export_tables() -> None:
         print(f"  [data] Parquet・CSV の書き出しに失敗（NetCDF はそのまま出す）: {e}")
 
 
-def build_data_daily(env: Environment) -> None:
+def build_data_daily_files() -> None:
     """観測ストアの日別値（気温・降水・日照。1880 年〜）を /Data/Daily/ で配る。
 
     日別値は一番よく使われるデータ。export_dist.py が年ごと・地点ごとの NetCDF を
@@ -1947,7 +1987,13 @@ def build_data_daily(env: Environment) -> None:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
         n_copied += 1
+    print(f"  [data] {DAILY_URL}/: 配布ファイルを写しました（今回 {n_copied}）")
 
+
+def render_data_daily(env: Environment, entry: dict | None) -> None:
+    manifest = DAILY_DIST / "manifest.json"
+    if not manifest.is_file():
+        return
     man = json.loads(manifest.read_text(encoding="utf-8"))
     st = json.loads((DAILY_DIST / "stations.json").read_text(encoding="utf-8"))["stations"]
 
@@ -1971,15 +2017,17 @@ def build_data_daily(env: Environment) -> None:
                     for k, v in sorted(groups.items())]
     import export_tables            # 列の定義（頁の表とファイルで同じものを使う）
     write(f"{DAILY_URL}/index.html", env.get_template("data/daily.html").render(
+        entry=entry, **_page_extra([entry]),
         has_download=any((DAILY_DIST / "stations").glob("*.csv.gz")),
         columns=export_tables.COLUMNS, station_columns=export_tables.STATION_COLUMN_DOCS,
         stations_csv="stations.csv" in tables,
-        page_title="日別の観測データ（NetCDF・Parquet・CSV）", nav_active="about",
+        page_title="日別の観測データ（NetCDF・Parquet・CSV）", nav_active="data",
+        element_head=portal.ELEMENT_HEAD, element_rows=portal.element_rows,
         build_year=datetime.now().year, coverage=man["coverage"], years=years,
         groups=pref_groups_, n_stations=len(st),
         n_abolished=sum(1 for s_ in st if not s_.get("active")),
         total=fmt(sum(y["bytes"] for y in man["years"]))))
-    print(f"  [data] {DAILY_URL}/: 年 {len(years)} 本・地点 {len(st)} 本（今回写したもの {n_copied}）")
+    print(f"  [data] {DAILY_URL}/: 頁（年 {len(years)} 本・地点 {len(st)}）")
 
 
 def build_data_download(env: Environment) -> None:
@@ -1992,11 +2040,169 @@ def build_data_download(env: Environment) -> None:
         print("  [data] data/download/: 地点ごとの CSV がまだ無いので作りません")
         return
     js = BASE / "assets" / "js" / "data-download.js"
+    # 始まりの年は実物から（項目や地点で違うので、頁では「いちばん古い年」として出す）
+    man = json.loads((DAILY_DIST / "manifest.json").read_text(encoding="utf-8"))
     write("data/download/index.html", env.get_template("data/download.html").render(
-        page_title="観測データのダウンロード（気温・降水量・日照、1880年〜）", nav_active="data",
+        page_title=f"観測データのダウンロード（気温・降水量・日照、古い所は{man['coverage'][:4]}年〜）", nav_active="data",
         build_year=datetime.now().year,
         dl_js_v=hashlib.sha256(js.read_bytes()).hexdigest()[:10],
         hourly_base=_os.environ.get("WEATHER_HOURLY_BASE", "")))
+
+
+NORMALS_DIST = BASE / "dist" / "normals"            # export_normals.py の出力
+STATIONS_DIST = BASE / "dist" / "stations"          # export_stations.py の出力
+EXPORT_TIMEOUT = 90          # 固まったときに打ち切る秒数
+
+
+def _run_export(script: str, args: list[str], label: str) -> None:
+    """配布ファイル作りを別のプロセスで走らせる。どう失敗しても公開は止めない。"""
+    import subprocess
+    import sys
+    try:
+        r = subprocess.run([sys.executable, str(BASE / script), *args],
+                           capture_output=True, text=True, timeout=EXPORT_TIMEOUT)
+        lines = (r.stdout + r.stderr).strip().splitlines()
+        last = lines[-1] if lines else ""
+        print(f"  {last}" if r.returncode == 0 else f"  [data] {label}の書き出しに失敗（前回の分で続ける）: {last}")
+    except Exception as e:          # cron の公開を止めないため、ここは何でも受ける
+        print(f"  [data] {label}の書き出しに失敗（前回の分で続ける）: {e}")
+
+
+def _sync_dir(src: Path, dst: Path, names: list[str] | None = None, pattern: str = "*") -> int:
+    """src のファイルを dst へ写し（大きさ・時刻が同じなら写さない）、src に無いものは dst から消す。"""
+    files = ([src / n for n in names] if names is not None else list(src.glob(pattern)))
+    files = [f for f in files if f.is_file() and not f.name.startswith(".")]
+    keep = {f.name for f in files}
+    n = 0
+    for f in files:
+        d = dst / f.name
+        st = f.stat()
+        if d.is_file() and d.stat().st_size == st.st_size and int(d.stat().st_mtime) == int(st.st_mtime):
+            continue
+        d.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, d)
+        n += 1
+    for d in ([dst / x for x in names] if names is not None else dst.glob(pattern)):
+        if d.name not in keep:
+            d.unlink(missing_ok=True)
+    return n
+
+
+def build_data_normals() -> None:
+    """平年値の表（/data/normals/）。元の平年値が変わったときだけ作り直す。"""
+    try:
+        import export_normals
+        if export_normals.pending(MASTER, NORMALS_DIST):
+            _run_export("export_normals.py", ["--master", str(MASTER), "--out", str(NORMALS_DIST)], "平年値")
+        n = _sync_dir(NORMALS_DIST, PUBLIC / "data" / "normals",
+                      names=["monthly.csv", "annual.csv", "daily.csv.gz", "daily.parquet", "hourly.parquet"])
+        print(f"  [data] data/normals/: 今回写したもの {n}")
+    except Exception as e:
+        print(f"  [data] 平年値を出せませんでした: {e}")
+
+
+def build_data_stations(targets: list) -> None:
+    """観測所の一覧と、地点ごとの JSON（/data/stations.csv・/data/station/{code}.json）。"""
+    try:
+        import export_stations
+        STATIONS_DIST.mkdir(parents=True, exist_ok=True)
+        # 地点のページがある地点（build_stations と同じ条件）。一覧の page の列に使う
+        pages = json.dumps({str(c): siteurl.path(f"stations/jp/{s}/") for c, r, _, s in targets
+                            if r["elements"].get("temp")}, sort_keys=True)
+        pages_file = STATIONS_DIST / export_stations.PAGES_NAME
+        if not pages_file.is_file() or pages_file.read_text(encoding="utf-8") != pages:
+            pages_file.write_text(pages, encoding="utf-8")
+        inp = export_stations.Inputs(BASE, STATIONS_DIST)
+        if export_stations.pending(inp, datasets.SITE_ORIGIN):
+            _run_export("export_stations.py", ["--origin", datasets.SITE_ORIGIN, "--out", str(STATIONS_DIST),
+                                               "--budget", str(TABLES_BUDGET)], "観測所の一覧")
+        out = PUBLIC / "data"
+        n = _sync_dir(STATIONS_DIST, out, names=["stations.csv", "stations.json", "station_changes.csv"])
+        n += _sync_dir(STATIONS_DIST / "station", out / "station", pattern="*.json")
+        print(f"  [data] data/stations・station/: 今回写したもの {n}")
+    except Exception as e:
+        print(f"  [data] 観測所の一覧を出せませんでした: {e}")
+
+
+def _page_extra(entries: list) -> dict:
+    """データの頁の <head> に入れるもの: Markdown 版への指し示しと JSON-LD。"""
+    entries = [e for e in entries if e]
+    ld = [portal.jsonld_dataset(e) for e in entries]
+    return {"alternates": [e["md_path"] for e in entries],
+            "jsonld": portal.jsonld_text(ld[0] if len(ld) == 1 else ld) if ld else ""}
+
+
+def build_data_portal(env: Environment) -> dict:
+    """/data/・各データの .md・llms.txt・catalog.json（定義は weatherlib/datasets.py）。
+
+    ファイル作りの後に呼ぶ。数は public/ の実物から数える。戻り値は id → 中身。"""
+    entries = portal.collect(PUBLIC, BASE / "dist", _os.environ.get("WEATHER_HOURLY_BASE", ""))
+    by_id = {e["id"]: e for e in entries}
+    data = PUBLIC / "data"
+    data.mkdir(parents=True, exist_ok=True)
+
+    def put(rel: str, text: str) -> None:
+        p = PUBLIC / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        if not p.is_file() or p.read_text(encoding="utf-8") != text:
+            p.write_text(text, encoding="utf-8")
+
+    for d in datasets.DATASETS:                       # 出せなくなった説明は消す
+        if d["id"] not in by_id:
+            (PUBLIC / d["md"]).unlink(missing_ok=True)
+    if not entries:
+        for rel in ("llms.txt", "data/index.md", "data/index.html", "data/catalog.json",
+                    "data/normals/index.html"):
+            (PUBLIC / rel).unlink(missing_ok=True)
+        env.globals["has_data"] = False
+        return by_id
+    for e in entries:
+        put(e["md_path"], portal.markdown(e))
+    put("data/index.md", portal.index_markdown(entries))
+    put("data/catalog.json", json.dumps(portal.catalog(entries), ensure_ascii=False, indent=1))
+    put("llms.txt", portal.llms_txt(entries, PUBLIC))
+    env.globals["has_data"] = True
+    common = {"nav_active": "data", "build_year": datetime.now().year, "element_head": portal.ELEMENT_HEAD,
+              "element_rows": portal.element_rows}
+
+    normals = [by_id.get(i) for i in ("normals", "normals-hourly")]
+    if any(normals):
+        write("data/normals/index.html", env.get_template("data/normals.html").render(
+            page_title="平年値（1991〜2020年）のダウンロード", entries=[e for e in normals if e],
+            **common, **_page_extra(normals)))
+    else:
+        (data / "normals" / "index.html").unlink(missing_ok=True)
+    write("data/index.html", env.get_template("data/index.html").render(
+        page_title="気象データの一覧（気温・降水量・平年値・観測所）", entries=entries,
+        by_id=by_id, goals=datasets.GOALS, conventions=datasets.CONVENTIONS,
+        promises=datasets.PROMISES, changes=datasets.CHANGES, citation=datasets.CITATION,
+        terms_url=datasets.TERMS_URL, licence=datasets.LICENSE, safety=datasets.NOT_FOR_SAFETY,
+        alternates=["data/index.md"], jsonld=portal.jsonld_text(portal.jsonld_catalog(entries)),
+        element_head=portal.ELEMENT_HEAD,
+        element_rows=portal.element_rows, nav_active="data", build_year=datetime.now().year))
+    print(f"  [data] data/: データセット {len(entries)} 件（llms.txt・catalog.json・.md）")
+    return by_id
+
+
+def station_data_links(code: int) -> list[tuple[str, str, str]]:
+    """地点のページ・雨温図の「この地点のデータ」（表示, URL, 解析の種類）。ファイルがあるものだけ。"""
+    data = PUBLIC / "data"
+    links = []
+    if (data / "download" / "index.html").is_file() and (data / "daily" / "stations" / f"{code}.csv.gz").is_file():
+        links.append(("期間と項目を選んで保存", f"/data/download/?station={code}", "station_download"))
+    if (data / "daily" / "stations" / f"{code}.csv.gz").is_file():
+        links.append(("日別値の全期間（CSV、gzip 圧縮）", f"/data/daily/stations/{code}.csv.gz", "station_daily_csv"))
+    if (data / "normals" / "index.html").is_file():
+        links.append(("平年値のファイル", "/data/normals/", "station_normals"))
+    if (data / "station" / f"{code}.json").is_file():
+        links.append(("この地点の情報・平年値・記録（JSON）", f"/data/station/{code}.json", "station_json"))
+    return links
+
+
+def build_data_daily(env: Environment) -> None:
+    """日別値の書き出し・写し・頁をまとめて（入口の説明なしで）。全体の生成は build_data を使う。"""
+    build_data_daily_files()
+    render_data_daily(env, None)
 
 
 def prune_station_pages(targets: list, stations: dict) -> None:
@@ -2177,6 +2383,40 @@ def legacy_redirects(targets: list, now: datetime | None = None) -> list[str]:
     return lines
 
 
+# 配布ファイルのヘッダ。Pages は当てはまる規則を全部重ね、同じヘッダはカンマでつないでしまうので、
+# 1 つのファイルに同じヘッダを 2 回付けない（CORS は /data/* の 1 か所だけ、Content-Type は拡張子ごとに 1 つ）。
+# Content-Encoding は付けない。付けると受け手が勝手に展開して、.gz が壊れる
+HEADERS = (
+    # 他所のページやツールからも読めるように CORS を開ける（catalog.json・.md も含む）
+    "/data/*",
+    "  Access-Control-Allow-Origin: *",
+    "/data/*.json",
+    "  Content-Type: application/json; charset=utf-8",
+    "/data/*.csv",
+    "  Content-Type: text/csv; charset=utf-8",
+    "/data/*.md",
+    "  Content-Type: text/markdown; charset=utf-8",
+    "/data/*.csv.gz",
+    "  Content-Type: application/gzip",
+    "/data/*.parquet",
+    "  Content-Type: application/vnd.apache.parquet",
+    "/llms.txt",
+    "  Content-Type: text/plain; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    # NetCDF は形式を明示し、封入済みの半月分は変わらないので長めに持たせる
+    f"/{AMEDAS_URL}/archive/*",
+    "  Content-Type: application/x-netcdf",
+    "  Cache-Control: public, max-age=86400",
+    f"/{AMEDAS_URL}/index.json",
+    "  Cache-Control: public, max-age=600",
+    # 世界の天気(fetch_world.py が public/data/world/ に置く。www.time-j.net の
+    # ブラウザが直接 fetch する)。毎時更新なので短めに持たせる
+    "/data/world/*",
+    "  Cache-Control: public, max-age=600",
+    "",
+)
+
+
 def build_seo(env: Environment, stations: dict) -> None:
     """sitemap.xml・_redirects（旧URL誘導）・404.html。Pages 移行のサイトインフラ。"""
     import os
@@ -2189,6 +2429,7 @@ def build_seo(env: Environment, stations: dict) -> None:
             "/Stations/", "/Monthly/", "/Monthly/Latest/",
             "/Precipitation/", "/App/", "/App/Develop/", "/App/Forecast/", "/Gfs-Guide/", "/About/", "/privacy/",
             f"/{AMEDAS_URL}/", f"/{DAILY_URL}/", "/data/download/"]
+    urls += [f"/{d}/" for d in ("data", "data/normals") if (PUBLIC / d / "index.html").is_file()]
     urls += [f"/Monthly/Heinenti{m:02d}{l}/" for m in range(1, 13) for l in ("", "l")]
     targets = climate_targets(stations)
     urls += [f"/Climate/Chart/{s}/" for _, _, _, s in targets]
@@ -2211,30 +2452,7 @@ def build_seo(env: Environment, stations: dict) -> None:
     }, ensure_ascii=False, sort_keys=True), encoding="utf-8")
     (PUBLIC / "_redirects").write_text("\n".join(legacy_redirects(targets)), encoding="utf-8")
 
-    # 配布ファイルのヘッダ。NetCDF は形式を明示し、他所のページやツールからも
-    # 読めるよう CORS を開ける。封入済みの半月分は変わらないので長めに持たせる
-    (PUBLIC / "_headers").write_text("\n".join([
-        f"/{AMEDAS_URL}/*",
-        "  Access-Control-Allow-Origin: *",
-        f"/{AMEDAS_URL}/archive/*",
-        "  Content-Type: application/x-netcdf",
-        "  Cache-Control: public, max-age=86400",
-        f"/{AMEDAS_URL}/index.json",
-        "  Cache-Control: public, max-age=600",
-        f"/{DAILY_URL}/*",
-        "  Access-Control-Allow-Origin: *",
-        # Content-Encoding は付けない。付けると受け手が勝手に展開して、.gz が壊れる
-        f"/{DAILY_URL}/years/*.parquet",
-        "  Content-Type: application/vnd.apache.parquet",
-        f"/{DAILY_URL}/stations/*.csv.gz",
-        "  Content-Type: application/gzip",
-        # 世界の天気(fetch_world.py が public/data/world/ に置く。www.time-j.net の
-        # ブラウザが直接 fetch する)。毎時更新なので短めに持たせる
-        "/data/world/*",
-        "  Access-Control-Allow-Origin: *",
-        "  Cache-Control: public, max-age=600",
-        "",
-    ]), encoding="utf-8")
+    (PUBLIC / "_headers").write_text("\n".join(HEADERS), encoding="utf-8")
 
     # 大文字を含む URL は小文字へ（URL は小文字にそろえている。weatherlib.siteurl）。
     # 本番は Cloudflare の転送ルールが先に 301 で送るので、ここに来るのはルールの無い
@@ -2288,6 +2506,25 @@ def sweep_uppercase() -> None:
         print(f"  [seo] 大文字を含む古いパス {n} 件を片付けました（URL は小文字）")
 
 
+def build_data(env: Environment, targets: list) -> None:
+    """配布ファイル → ダウンロードの頁 → 入口（/data/・llms.txt など） → 各データの頁、の順に作る。
+
+    入口の部分が失敗しても、サイトのほかの頁と配布ファイルは出す。"""
+    amedas = build_data_amedas()
+    build_data_daily_files()
+    build_data_normals()
+    build_data_stations(targets)
+    build_data_download(env)
+    try:
+        entries = build_data_portal(env)
+    except Exception as e:
+        print(f"  [data] データの入口を作れませんでした（ほかの頁はそのまま出します）: {e!r}")
+        entries = {}
+        env.globals["has_data"] = (PUBLIC / "data" / "index.html").is_file()
+    render_data_amedas(env, amedas, entries.get("amedas-10min"))
+    render_data_daily(env, entries.get("daily"))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--clean", action="store_true", help="public/ を作り直す")
@@ -2317,7 +2554,7 @@ def main() -> None:
     today, meta = load_today()
     fc = load_forecast()
     stations = load_stations()
-    climate_targets(stations)   # slug 表を先に確定（station_slug が全ページで使う）
+    targets = climate_targets(stations)   # slug 表を先に確定（station_slug が全ページで使う）
     # テンプレートで固定の地点へリンクするとき用（国際地点番号 → 今の URL 名）。
     # URL 名を直書きすると、slug の決め方を変えたときにリンクが切れる
     by_intl = {r.get("intl"): r for r in stations["stations"].values() if r.get("intl")}
@@ -2329,6 +2566,8 @@ def main() -> None:
         build_lists(env, today, meta, stations, hist)
         build_rankings(env, today, meta, stations)
         build_season_pages(env, meta, stations, hist)
+        # データのファイルと入口を先に作る。地点のページと雨温図は、できたファイルにだけリンクするため
+        build_data(env, targets)
         build_climate(env, stations)
         build_stations(env, stations, hist)
         build_monthly(env, stations, hist)
@@ -2338,9 +2577,6 @@ def main() -> None:
         build_about(env)
         build_privacy(env)
         build_kaiseki(env)
-        build_data_amedas(env)
-        build_data_daily(env)
-        build_data_download(env)
         build_seo(env, stations)
         build_history(env, meta, stations, hist)
         build_home(env, today, meta, fc, stations, hist)

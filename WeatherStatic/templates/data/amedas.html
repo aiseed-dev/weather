@@ -5,6 +5,7 @@
 #}
 {% extends "_layout.html" %}
 {% block head_extra %}
+{% include "data/_head.html" %}
 <style>
     .ab { margin: 0 10px 24px; max-width: 52em; }
     .ab h2 { font-size: 22px; margin: 6px 0 14px; }
@@ -36,6 +37,8 @@
         半月ごとに NetCDF-4 ファイルへまとめ、保持期間を過ぎた後も取得できるようにしています。
         日別の気温・降水量・日照（1880 年〜）は<a href="/Data/Daily/">日別の観測データ</a>にあります。
     </p>
+
+    <p><a href="/data/">データの一覧</a>{% if entry %}・<a href="/data/amedas/index.md">この説明の文章だけの版</a>{% endif %}</p>
 
     <div class="ab-note">
         <p style="margin:0">

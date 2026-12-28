@@ -201,7 +201,8 @@ select:focus, input[type="text"]:focus { outline: 2px solid var(--accent); outli
 .navbar-nav { display: flex; flex-wrap: wrap; align-items: center; }
 .navbar-nav > li > a {
     display: block;
-    padding: 6px 8px;
+    /* 9 項目が 1181px では 1 行（ロゴ・検索・切替と並ぶ）、961px では 2 段目に検索と並んで収まる幅 */
+    padding: 6px 5px;
     border-radius: 8px;
     white-space: nowrap;
 }
