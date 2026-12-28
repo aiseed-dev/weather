@@ -37,6 +37,18 @@ Implications:
 - Verify endpoint URLs at the start of any JMA-related task; the layout
   documented here may have shifted since this skill was written.
 
+## Forecast areas (府県天気予報)
+
+- `bosai/common/const/area.json`: names and hierarchy of the areas
+- `bosai/forecast/const/forecast_area.json`: `{office: [{"class10",
+  "amedas": [station id], "class20"}]}`, the representative AMeDAS stations
+  of each class10 area (58 offices, 173 stations; checked 2026-12-28)
+- Both are cached for 30 days in `<data_dir>/jma/forecast/`
+- A point is resolved by `JmaForecastService.resolve_area`: the nearest
+  AMeDAS station's first two digits (the prefecture; the region in Hokkaido),
+  then the nearest representative with those digits, else the nearest of all.
+  class20 codes (7 digits) are not AMeDAS station ids (5 digits)
+
 ## Attribution (mandatory)
 
 Every figure or display that uses JMA data must show:

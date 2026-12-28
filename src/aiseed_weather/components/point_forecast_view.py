@@ -1392,25 +1392,25 @@ def _PointForecasts(settings: UserSettings):
             obs = snapshot.observations.get(sid, {})
             amedas_picked.append((station, obs))
 
-        # Forecast area resolution — saved office code if any, else
-        # auto-derived. ``class10`` is the per-area key inside the
-        # forecast payload; we need it both for the saved-office case
-        # and the auto case.
+        # Forecast area: the saved office if any, else the resolved one.
+        # ``class10`` is the per-area key inside the forecast payload. The
+        # settings dialog saves only the office, so when that is also the
+        # resolved one, keep the resolved class10 (徳島県南部 must not turn
+        # into 北部 just because the dialog was saved).
+        resolved = await jma_svc.resolve_area(
+            loc.latitude, loc.longitude, stations_dict,
+        )
         office_code = loc.jma_area_code
         class10_code = ""
-        if office_code:
+        if resolved is not None and office_code in ("", resolved.office_code):
+            office_code = resolved.office_code
+            class10_code = resolved.class10_code
+        elif office_code:
             area_table = await jma_svc.area_table()
             for code, info in (area_table.get("class10s") or {}).items():
                 if str(info.get("parent")) == office_code:
                     class10_code = str(code)
                     break
-        else:
-            resolved = await jma_svc.resolve_area(
-                loc.latitude, loc.longitude, stations_dict,
-            )
-            if resolved is not None:
-                office_code = resolved.office_code
-                class10_code = resolved.class10_code
 
         forecast = None
         if office_code and class10_code:

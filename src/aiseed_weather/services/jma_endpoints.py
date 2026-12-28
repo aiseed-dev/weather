@@ -56,6 +56,9 @@ AMEDAS_POINT_SERIES = (
 # (6-digit, e.g. '130000' Tokyo). The class10 layer (e.g. '130010'
 # 東京地方) is what the forecast JSON's per-area arrays index on.
 AREA_TABLE = "https://www.jma.go.jp/bosai/common/const/area.json"
+# FORECAST_AREA: {office: [{class10, amedas: [station id], class20}]}, the
+# representative AMeDAS stations of each forecast area.
+FORECAST_AREA = "https://www.jma.go.jp/bosai/forecast/const/forecast_area.json"
 FORECAST_OFFICE = (
     "https://www.jma.go.jp/bosai/forecast/data/forecast/{office_code}.json"
 )

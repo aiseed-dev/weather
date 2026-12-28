@@ -20,9 +20,10 @@ The JMA hierarchy is::
                   └── class15
                         └── class20 (AMeDAS-level point granularity)
 
-We resolve a (lat, lon) → office_code by looking up the nearest
-class10 area (whose representative AMeDAS station has known lat/lon
-via the AMeDAS station table) and walking up to its parent office.
+A (lat, lon) is resolved with JMA's ``forecast_area.json``, which names the
+representative AMeDAS stations of each class10 area:
+``{office: [{"class10", "amedas": [station id, …], "class20"}, …]}``.
+See ``resolve_area``.
 
 Cache window is 1 hour: JMA's official update cadence is 05:00 /
 11:00 / 17:00 JST so a short cache window is enough to dedupe a
@@ -105,19 +106,20 @@ class JmaForecastService:
         self._cache_dir = data_dir / "jma" / "forecast"
         self._cache_dir.mkdir(parents=True, exist_ok=True)
         self._area_table_path = self._cache_dir / "area.json"
+        self._forecast_area_path = self._cache_dir / "forecast_area.json"
         self._fetch_lock = asyncio.Lock()
 
     # ── public API ───────────────────────────────────────────────
 
     async def area_table(self) -> dict[str, Any]:
-        if self._area_table_is_fresh():
-            try:
-                return json.loads(self._area_table_path.read_text("utf-8"))
-            except (OSError, json.JSONDecodeError):
-                logger.exception(
-                    "Area table cache unreadable; re-downloading",
-                )
-        return await self._download_area_table()
+        """Names and hierarchy of the areas (``area.json``)."""
+        return await self._table(self._area_table_path, jma_endpoints.AREA_TABLE)
+
+    async def forecast_area(self) -> dict[str, Any]:
+        """Representative AMeDAS stations of each class10 area, by office."""
+        return await self._table(
+            self._forecast_area_path, jma_endpoints.FORECAST_AREA,
+        )
 
     async def resolve_area(
         self,
@@ -125,53 +127,53 @@ class JmaForecastService:
         longitude: float,
         amedas_stations: dict[str, AmedasStation] | None = None,
     ) -> AreaResolution | None:
-        """Look up the JMA forecast area that contains (lat, lon).
+        """The forecast area for (lat, lon).
 
-        Strategy: find the nearest class20 entry whose ID matches an
-        AMeDAS station (so we have geographic ground truth), then walk
-        up its parent chain → class10 → office. AMeDAS coordinates are
-        good enough as a proxy; the alternative (shape-file polygon
-        containment) would pull in a heavy geo dependency for marginal
-        gain on a coast-vs-inland boundary the user can override.
+        Take the AMeDAS station nearest to the point; among the
+        representative stations whose id starts with the same two digits,
+        the nearest one gives the class10 area and its office. Those digits
+        are the prefecture (the region in Hokkaido), so a representative
+        just across a border does not win. With none of that prefix, all
+        representatives compete. Representatives missing from the station
+        table are skipped. ``distance_km`` is to the chosen representative.
+        A point near a border can still fall on the wrong side; the
+        location settings let the user override the office.
         """
-        if amedas_stations is None:
+        if not amedas_stations:
             return None
-        area_table = await self.area_table()
-        class20s = area_table.get("class20s") or {}
-        class15s = area_table.get("class15s") or {}
-        class10s = area_table.get("class10s") or {}
-        offices = area_table.get("offices") or {}
 
-        # Score every class20 whose code is also an AMeDAS station id.
-        best: tuple[str, float] | None = None
-        for code in class20s.keys():
-            station = amedas_stations.get(str(code))
-            if station is None:
-                continue
-            d = haversine_km(
+        def distance(station: AmedasStation) -> float:
+            return haversine_km(
                 latitude, longitude, station.latitude, station.longitude,
             )
-            if best is None or d < best[1]:
-                best = (str(code), d)
-        if best is None:
-            return None
 
-        class20_code, dist_km = best
-        c15_code = class20s.get(class20_code, {}).get("parent")
-        c10_code = class15s.get(str(c15_code), {}).get("parent") if c15_code else None
-        office_code = (
-            class10s.get(str(c10_code), {}).get("parent")
-            if c10_code else None
+        forecast_area = await self.forecast_area()
+        representatives = [
+            (str(office), str(entry["class10"]), amedas_stations[str(station_id)])
+            for office, entries in forecast_area.items()
+            for entry in entries
+            for station_id in entry.get("amedas") or []
+            if str(station_id) in amedas_stations
+        ]
+        if not representatives:
+            return None
+        nearest = min(amedas_stations.values(), key=distance)
+        prefix = nearest.station_id[:2]
+        office_code, class10_code, station = min(
+            [r for r in representatives if r[2].station_id.startswith(prefix)]
+            or representatives,
+            key=lambda r: distance(r[2]),
         )
-        if not (c10_code and office_code):
-            return None
 
+        area_table = await self.area_table()
+        offices = area_table.get("offices") or {}
+        class10s = area_table.get("class10s") or {}
         return AreaResolution(
-            office_code=str(office_code),
-            office_name=str(offices.get(str(office_code), {}).get("name") or ""),
-            class10_code=str(c10_code),
-            class10_name=str(class10s.get(str(c10_code), {}).get("name") or ""),
-            distance_km=dist_km,
+            office_code=office_code,
+            office_name=str(offices.get(office_code, {}).get("name") or ""),
+            class10_code=class10_code,
+            class10_name=str(class10s.get(class10_code, {}).get("name") or ""),
+            distance_km=distance(station),
         )
 
     async def fetch(
@@ -202,12 +204,10 @@ class JmaForecastService:
 
     # ── cache helpers ────────────────────────────────────────────
 
-    def _area_table_is_fresh(self) -> bool:
-        if not self._area_table_path.exists():
+    def _table_is_fresh(self, path: Path) -> bool:
+        if not path.exists():
             return False
-        age_days = (
-            time.time() - self._area_table_path.stat().st_mtime
-        ) / 86400
+        age_days = (time.time() - path.stat().st_mtime) / 86400
         return age_days < AREA_TABLE_CACHE_DAYS
 
     def _forecast_cache_is_fresh(self, path: Path) -> bool:
@@ -218,18 +218,22 @@ class JmaForecastService:
 
     # ── network ──────────────────────────────────────────────────
 
-    async def _download_area_table(self) -> dict[str, Any]:
+    async def _table(self, path: Path, url: str) -> dict[str, Any]:
+        """A JMA constant table: the disk copy for 30 days, else a download."""
+        if self._table_is_fresh(path):
+            try:
+                return json.loads(path.read_text("utf-8"))
+            except (OSError, json.JSONDecodeError):
+                logger.exception("%s unreadable; re-downloading", path.name)
         headers = {"User-Agent": jma_endpoints.USER_AGENT}
         async with httpx.AsyncClient(timeout=30.0, headers=headers) as client:
-            resp = await client.get(jma_endpoints.AREA_TABLE)
+            resp = await client.get(url)
             resp.raise_for_status()
             raw = resp.json()
         try:
-            self._area_table_path.write_text(
-                json.dumps(raw, ensure_ascii=False), "utf-8",
-            )
+            path.write_text(json.dumps(raw, ensure_ascii=False), "utf-8")
         except OSError:
-            logger.exception("Could not persist JMA area table cache")
+            logger.exception("Could not persist %s", path.name)
         return raw
 
     async def _download_forecast(
