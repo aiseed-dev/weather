@@ -198,6 +198,27 @@ setsid nohup ../.venv/bin/python fetch_hourly_obs.py fetch --window 23:00-06:00 
 ../.venv/bin/python build_hourly_normals.py build --source obs --stations all   # 手で作り直すとき
 ```
 
+### 手元に無い観測値の取得（debpc で動かす。cron ではない 1 回きりの処理。2026-12-28〜）
+
+`fetch_obsdl.py` が、雨だけの地点の日降水量・日照の日別・気温の時別（1991〜2020 の前と後）を、
+23:00〜06:00 に Worker 経由で 1 つずつ取る（量と計画は docs/plans/jma-three-pages.md）。約 4,800 回。
+届いた CSV は、そのまま `WeatherStatic/data/obsdl/`（git の外）に残る。
+
+```bash
+cd ~/dev/weather/WeatherStatic
+tail data/obsdl.log                              # 進み具合（20 回ごと）
+../.venv/bin/python fetch_obsdl.py plan          # 残りの回数
+systemctl --user stop weather-obsdl              # 止める（いまの 1 件が済んだら止まる）
+# 再起動したら同じコマンドで続きから
+systemd-run --user --collect --unit=weather-obsdl --working-directory=$HOME/dev/weather/WeatherStatic \
+    --property=StandardOutput=append:$HOME/dev/weather/WeatherStatic/data/obsdl.log \
+    --property=StandardError=append:$HOME/dev/weather/WeatherStatic/data/obsdl.log \
+    $HOME/dev/weather/.venv/bin/python fetch_obsdl.py fetch --window 23:00-06:00
+```
+
+日別（precip-day・sun-day）は、Worker を新しくしてから（`python WeatherStatic/deploy_worker.py --apply`、本人）。
+古い Worker のあいだは時別の気温だけが進み、日別は次の夜に自動でもう一度試す。
+
 ## 公開先（Cloudflare Pages）と切り替え
 
 **サイトは静的ファイル（`public/`）だけでできていて、本番は Cloudflare Pages。**

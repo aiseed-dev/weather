@@ -60,7 +60,7 @@
  * 時別の平年値の材料。下の etrn() を参照。R2 では etrn/ の下に置く。
  *
  * POST /obsdl（Bearer TOKEN）
- *   過去の気象データ・ダウンロードの中継。地点の一覧と気温の時別値だけ。下の obsdl() を参照。
+ *   過去の気象データ・ダウンロードの中継。地点の一覧と、決めた項目の日別・時別の観測値だけ。下の obsdl() を参照。
  *
  * デプロイ（ユーザー実行。合言葉は環境変数から読まれ、表示されない）:
  *   TOKEN=... cf-publish worker deploy . --secret TOKEN --workers-dev
@@ -73,9 +73,15 @@ const ETRN_PAGE = /^(hourly_s1|hourly_a1|daily_s1|daily_a1|nml_sfc_d)\.php\?[A-Z
 const ETRN_KEY = /^[A-Za-z0-9_\/.-]{1,160}$/;
 const UA = "WeatherStaticFetcher/0.1 (site migration; contact: saki@yniji.net)";
 // 過去の気象データ・ダウンロード（obsdl）。/obsdl で中継するのは、地点の一覧（府県ごと）と
-// 気温の時別値（1 地点、暦年の範囲）だけ。依頼の書式はここで組み立てるので、ほかの物は取れない
+// 1 地点ずつの観測値（下の OBSDL_ELEMENTS の項目）だけ。依頼の書式はここで組み立てるので、ほかの物は取れない
 const OBSDL = "https://www.data.jma.go.jp/risk/obsdl/";
 const OBSDL_STID = /^[sa]\d{4,5}$/;
+// 中継してよい項目と、1 つにつき増える列の数の上限（値・現象なし情報・品質・均質番号。風は風向の値と品質も）
+const OBSDL_ELEMENTS = {
+  day: { 101: 4, 201: 4, 202: 4, 203: 4, 401: 4 },
+  hour: { 101: 4, 201: 3, 301: 5, 401: 4, 503: 4, 601: 3, 605: 3 },
+};
+const OBSDL_MAX_VALUES = 200000;
 const OBSDL_MAX_YEARS = 7;     // 1 回の上限はおよそ 20 万の値。品質・均質番号の列も数えられ、時別値は 7 年まで
 const CONCURRENCY = 6;      // Workers の同時接続上限に合わせる
 const MAX_STATIONS = 49;    // fetch N + put 1 ≤ 50
@@ -168,6 +174,8 @@ async function handle(env, name, stations, day, hour) {
  * 過去の気象データ・ダウンロードの中継（時別の平年値の材料。気象庁へは Cloudflare から行く）。
  *   {kind: "station", pd: 府県番号}            → 地点の一覧（JSON）
  *   {kind: "hourly", stid: "s47412", from, to} → その地点の from 年 1 月 1 日〜to 年 12 月 31 日の気温の時別値（CSV）
+ *   {kind: "obs", unit: "day"|"hour", stid, elements: ["101"], from: "1976-01-01", to: "2026-11-30"}
+ *                                              → その地点・項目・期間の観測値（CSV）。値の数が上限に収まるものだけ
  * 本文は受け取ったまま流す（R2 には置かない。全地点で数 GB になるため）。X-Status は気象庁の状態。
  */
 async function obsdl(request) {
@@ -192,8 +200,27 @@ async function obsdl(request) {
       disconnectFlag: "1", youbiFlag: "0", fukenFlag: "0", kijiFlag: "0", csvFlag: "1",
       jikantaiFlag: "0", jikantaiList: "[1,24]", ymdLiteral: "1",
     };
+  } else if (kind === "obs" && OBSDL_STID.test(stid || "") && OBSDL_ELEMENTS[body.unit]) {
+    const allowed = OBSDL_ELEMENTS[body.unit];
+    const els = Array.isArray(body.elements) ? body.elements.map(String) : [];
+    const ymd = /^(\d{4})-(\d{2})-(\d{2})$/;
+    const a = ymd.exec(from || ""), z = ymd.exec(to || "");
+    const days = a && z ? (Date.parse(to) - Date.parse(from)) / 86400000 + 1 : NaN;
+    const values = days * (body.unit === "hour" ? 24 : 1) * els.reduce((n, e) => n + (allowed[e] || NaN), 0);
+    if (!els.length || !(days >= 1) || !(values <= OBSDL_MAX_VALUES)) {
+      return new Response("obs: 項目か期間が正しくないか、1 回の量を超えている", { status: 400 });
+    }
+    path = "show/table";
+    form = {
+      stationNumList: JSON.stringify([stid]), aggrgPeriod: body.unit === "hour" ? "9" : "1",
+      elementNumList: JSON.stringify(els.map((e) => [e, ""])), interAnnualType: "1",
+      ymdList: JSON.stringify([a[1], z[1], a[2], z[2], a[3], z[3]].map((v) => String(Number(v)))),
+      option: JSON.stringify({ list: ["obs"], nyear: 0 }), downloadFlag: "true", rmkFlag: "1",
+      disconnectFlag: "1", youbiFlag: "0", fukenFlag: "0", kijiFlag: "0", csvFlag: "1",
+      jikantaiFlag: "0", jikantaiList: "[1,24]", ymdLiteral: "1",
+    };
   } else {
-    return new Response("kind が station（pd）か hourly（stid・from・to）で要る", { status: 400 });
+    return new Response("kind が station（pd）・hourly（stid・from・to）・obs で要る", { status: 400 });
   }
   let res;
   try {
