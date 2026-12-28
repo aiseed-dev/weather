@@ -7,7 +7,7 @@
 #}
 {% extends "_layout.html" %}
 {% set og_image = "app" %}
-{% set description = "旧 GFS の予報図のページの後継。ECMWF の数値予報の天気図を、AIseed Weather で自分のパソコンに描く方法。" %}
+{% set description = "旧 GFS（アメリカ海洋大気庁 NOAA）の予報図ページの後継。ヨーロッパ中期予報センター（ECMWF）の10日先までの数値予報の天気図（地上の気圧配置・500hPa 高度・850hPa 気温・降水量）を、無料のアプリ AIseed Weather で自分のパソコンに描けます。" ~ ("Windows 版あり。" if win else "") %}
 
 {% block head_extra %}
 {% include "app/_style.html" %}
@@ -28,14 +28,18 @@
     <h2>数値予報の天気図は、デスクトップアプリで</h2>
     <p class="lede">地上天気図（気圧配置）、500 hPa 高度、850 hPa 気温、ジェット気流、降水量 —
        ECMWF の数値予報を自分の PC に取得して、全球から日本周辺まで描きます。</p>
-    <p>このサイトは、気象業務法のため予報図を載せていません。以前ここにあった GFS の予報図
-       （850 hPa 気温など）の代わりに、デスクトップアプリ AIseed Weather で同じ種類の図を描く方法をまとめました。</p>
+    <p>以前ここにあった GFS（アメリカ海洋大気庁 NOAA の数値予報）の予報図は、気象業務法のため終了しました。
+       代わりに、ヨーロッパ中期予報センター（ECMWF）の数値予報で、同じ種類の図を10日先まで、
+       デスクトップアプリ AIseed Weather で自分のパソコンに描けます。</p>
     <p class="app-cta">
-        <a class="app-btn app-btn-main" href="#steps">使い方を見る</a>
+        {% include "app/_windows_button.html" %}
+        <a class="app-btn" href="#steps">使い方を見る</a>
         <a class="app-btn" href="/App/">AIseed Weather の紹介</a>
         <a class="app-btn" href="https://github.com/aiseed-dev/weather">GitHub</a>
     </p>
 </div>
+
+{% include "partials/_events.html" %}
 
 {% include "app/_mobile_note.html" %}
 

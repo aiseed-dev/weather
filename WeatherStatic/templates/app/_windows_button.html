@@ -1,0 +1,9 @@
+{#
+  Windows 版のダウンロードのボタン。win（weatherlib/app_release.py の結果。GitHub から引けなければ None）が
+  あれば zip へ、無ければ GitHub のリリース一覧へつなぐ。リンクのクリックは app-pages.js が out として記録する。
+#}
+{% if win %}
+<a class="app-btn app-btn-main" href="{{ win.zip_url }}" rel="noopener">Windows 版をダウンロード（{{ "試験版 " if win.prerelease else "" }}{{ win.version }}・zip {{ win.size_mb }}MB）</a>
+{% else %}
+<a class="app-btn app-btn-main" href="{{ releases_url }}" rel="noopener">Windows 版（GitHub のリリース）</a>
+{% endif %}

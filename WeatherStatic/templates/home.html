@@ -180,6 +180,7 @@
 {% endblock %}
 
 {% block content %}
+{% with show_app_note = true %}{% include "partials/_events.html" %}{% endwith %}
 <div class="pc-only">{% with submenu_active = 'home' %}{% include "temperature/_submenu.html" %}{% endwith %}</div>
 <h2 class="pc-only">{{ page_header }}</h2>
 

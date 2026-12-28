@@ -1,0 +1,21 @@
+{#
+  お知らせ（勉強会など）の小さな枠。events（generate.py の EVENTS のうち、hide_after を過ぎていないもの）が
+  1 件以上あるときだけ出す。トップ・/app/・/app/forecast/ の上に置く（ほかのページには出さない）。
+  show_app_note を真にして include すると、枠の最後にアプリの紹介への 1 行が付く（トップだけ。
+  /app/ 系では自分のページへのリンクになるので付けない）。
+#}
+{% if events %}
+<aside class="ev-box" aria-label="お知らせ：勉強会">
+    <h3>お知らせ：勉強会</h3>
+    {% for e in events %}
+    <div class="ev-item">
+        <p class="ev-title"><a href="{{ e.url }}" rel="noopener">{{ e.title }}</a></p>
+        <p class="ev-when">{{ e.when }}　{{ e.where }}</p>
+        <p class="ev-sum">{{ e.summary }}</p>
+    </div>
+    {% endfor %}
+    {% if show_app_note is defined and show_app_note %}
+    <p class="ev-app"><a href="/app/">このサイトのアプリ AIseed Weather も Flet で作っています → アプリの紹介</a></p>
+    {% endif %}
+</aside>
+{% endif %}

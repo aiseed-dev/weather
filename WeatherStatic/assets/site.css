@@ -367,3 +367,19 @@ select.form-horizontal {
    活かすため、文字色だけ常に濃色で固定する（ダークモードの文字色を継承させない） */
 td[style*="background"], th[style*="background"] { color: #26313b; }
 td[style*="background"] a { color: #114a8b; }
+
+/* ---------- お知らせの枠（templates/partials/_events.html） ---------- */
+.ev-box {
+    margin: 0 10px 18px;
+    padding: 10px 16px 12px;
+    background: var(--accent-light);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+}
+.ev-box h3 { margin: 0 0 6px; font-size: 14px; color: var(--accent-dark); }
+.ev-box .ev-item + .ev-item { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+.ev-box p { margin: 0; font-size: 13.5px; line-height: 1.7; }
+.ev-box .ev-title { font-size: 15px; font-weight: bold; }
+.ev-box .ev-when { color: var(--muted); }
+.ev-box .ev-app { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12.5px; }

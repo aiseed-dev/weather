@@ -19,11 +19,14 @@
     <p class="lede">地上天気図（気圧配置）・高層天気図・全球予報図・降水ナウキャストを、自分のパソコンで描くデスクトップアプリです。</p>
     <p>ECMWF の数値予報と気象庁の観測を、自分で取得して描きます。無料・オープンソース（AGPL）。</p>
     <p class="app-cta">
-        <a class="app-btn app-btn-main" href="#install">入れ方を見る</a>
+        {% include "app/_windows_button.html" %}
+        <a class="app-btn" href="#install">入れ方を見る</a>
         <a class="app-btn" href="/App/Forecast/">数値予報の天気図を描く（使い方）</a>
         <a class="app-btn" href="https://github.com/aiseed-dev/weather">GitHub</a>
     </p>
 </div>
+
+{% include "partials/_events.html" %}
 
 {% include "app/_mobile_note.html" %}
 
@@ -77,11 +80,23 @@
         <tbody>
             <tr><td>Linux</td><td>動作を確かめている環境です。下の手順で動きます</td></tr>
             <tr><td>macOS</td><td>同じ手順で動きます</td></tr>
-            <tr><td>Windows</td><td>まだ確かめていません（動く可能性はありますが、手順を用意していません）</td></tr>
+            <tr><td>Windows</td><td>{{ "試験版" if (not win or win.prerelease) else "配布版" }}があります。zip を展開して <code>AIseed Weather.exe</code> を開きます（下の手順）</td></tr>
             <tr><td>スマートフォン・タブレット</td><td>使えません（パソコンのアプリです）</td></tr>
         </tbody>
     </table>
-    <p style="font-size:14px; line-height:1.8;">
+    <p style="font-size:14px; line-height:1.8; font-weight:bold; margin-bottom:4px;">Windows</p>
+    <ol style="font-size:14px; line-height:1.8; margin-top:0;">
+        <li>zip をダウンロードして、右クリックの「すべて展開」で展開します。</li>
+        <li>展開したフォルダーの <code>AIseed Weather.exe</code> を開きます。</li>
+        <li>初めて開くと「Windows によって PC が保護されました」と出ることがあります。署名の無いアプリのためです。
+            「詳細情報」→「実行」で開きます。</li>
+        <li>最初の画面の「設定ファイルを開く」で、使うデータの取得元を選んで保存し、アプリを開き直します。</li>
+    </ol>
+    <p style="font-size:13.5px; margin-bottom:18px;">
+        <a href="{{ win.page_url if win else releases_url }}" rel="noopener">{{ "このリリースのページ（GitHub）" if win else "リリースの一覧（GitHub）" }}</a>
+    </p>
+    <p style="font-size:14px; line-height:1.8; font-weight:bold; margin-bottom:4px;">Linux・macOS</p>
+    <p style="font-size:14px; line-height:1.8; margin-top:0;">
         cartopy・cfgrib・eccodes が C ライブラリ（PROJ / GEOS / eccodes）に依存するため、
         pip ではなく <strong>Miniforge（conda-forge）</strong>を使います。環境はリポジトリ内に
         <code>./.venv</code> として作るので、グローバル環境を汚しません。

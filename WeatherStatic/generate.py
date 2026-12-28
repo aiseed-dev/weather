@@ -17,7 +17,7 @@ import json
 import re
 import shutil
 import warnings
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
@@ -26,6 +26,8 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from weatherlib.filters import ANOM_ANCHORS, CLOTHES_BANDS, FILTERS, TEMP_ANCHORS, bcolor
 from weatherlib.hourly_normals import HourlyNormals
+from weatherlib import app_release
+from weatherlib import events as site_events
 from weatherlib import kaiseki
 from weatherlib import siteurl
 from weatherlib.season import is_season, is_summer, winter_start
@@ -59,6 +61,11 @@ COMMUNITY_LINKS = [
     ("Facebook ページ", "https://www.facebook.com/weathertimejnet"),
     ("Discord（質問・話し合い）", ""),   # Discord のサーバーを作ったら招待リンクを入れる
 ]
+
+# 勉強会などのお知らせ。トップ・/App/・/App/Forecast/ の上に小さな枠で出す（templates/partials/_events.html）。
+# hide_after（タイムゾーン付き）を過ぎたものは、次の生成（毎時）で自動で消える。新しい催しは 1 件足すだけ
+# 形: {"title", "when", "where", "summary", "url", "hide_after": "2026-10-26T00:00:00+09:00"}
+EVENTS: list[dict] = []
 
 # /App/・/App/Forecast/ の画面の例（wwwroot/Images/App/）。予報ではなく解析（T+0）と観測だけを写す
 APP_SHOTS = [
@@ -286,6 +293,8 @@ def make_env() -> Environment:
     # 自前のアクセス解析（WEATHER_KAISEKI_TO があるときだけ。weatherlib/kaiseki.py）
     env.globals["kaiseki"] = kaiseki.settings()
     env.globals["community_links"] = [(label, url) for label, url in COMMUNITY_LINKS if url]
+    # お知らせ（勉強会など）。生成のたびに、終わったものを外す
+    env.globals["events"] = site_events.active_events(EVENTS, datetime.now(timezone.utc))
     # 自分の地点のスクリプトの版（中身のハッシュ。キャッシュよけ）
     env.globals["mine_js_v"] = hashlib.sha256((BASE / "assets" / "js" / "mystations.js").read_bytes()).hexdigest()[:10]
     return env
@@ -1656,17 +1665,22 @@ def build_app(env: Environment) -> None:
     import hashlib
     app_js_v = hashlib.sha256((BASE / "assets" / "js" / "app-pages.js").read_bytes()).hexdigest()[:10]
     shots = [s for s in APP_SHOTS if (WWWROOT / s["src"].lstrip("/")).is_file()]
+    # いちばん新しい Windows 版（GitHub の Releases。1 時間のキャッシュ）。取れなければ None で、
+    # ボタンはリリース一覧へのリンクになる
+    win = app_release.latest_windows_release()
     write("App/index.html", env.get_template("app/index.html").render(
         page_title="AIseed Weather — 天気図を自分で描くデスクトップアプリ",
-        nav_active="app", build_year=datetime.now().year, shots=shots, app_js_v=app_js_v))
+        nav_active="app", build_year=datetime.now().year, shots=shots, app_js_v=app_js_v,
+        win=win, releases_url=app_release.RELEASES_URL))
     write("App/Develop/index.html", env.get_template("app/develop.html").render(
         page_title="AIseed Weather 開発マニュアル",
         nav_active="app", build_year=datetime.now().year))
     # 数値予報の使い方。旧サイトの GFS の予報図（/Gfs/…）から来た人に、予報図はアプリで
     # 描くことを案内する（このサイトは予報図を載せない）。画面の例は解析（T+0）だけを使う
     write("App/Forecast/index.html", env.get_template("app/forecast.html").render(
-        page_title="数値予報の天気図を自分で描く（ECMWF・AIseed Weather の使い方）",
+        page_title="10日先までの天気図を自分で描く — 旧 GFS（NOAA）予報図の後継｜AIseed Weather",
         nav_active="app", build_year=datetime.now().year, app_js_v=app_js_v,
+        win=win, releases_url=app_release.RELEASES_URL,
         shots=[s for s in shots if not s.get("app_only")]))
 
 
@@ -2043,6 +2057,8 @@ def legacy_redirects(targets: list, now: datetime | None = None) -> list[str]:
     # 使っていなかった行がすべて効かなかった）、クエリには差し込まれない
     # （?year=:year は「:year」のまま出る）。なので * を使う
     lines.append("/Gfs/* /App/Forecast/ 301")
+    # /Forecast（末尾の / なし）は上で送れているが、/forecast/ は本番で 404 だった（2026-10-17）
+    lines.append("/Forecast/* /App/Forecast/ 301")
     # 地点ごとの月の最高・最低気温（旧サイトの /Stations/Jp/Fukusaki/7）。地点ごとの枠 1 枚に
     # URL のままつなぎ、月は枠のスクリプトが URL から読む（build_stations）。置き場所 :name は
     # 転送先で使うので有効。* にしないのは、地点ページ（/stations/jp/{地点}/）にも当たるから

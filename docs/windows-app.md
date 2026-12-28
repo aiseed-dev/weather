@@ -88,4 +88,5 @@ git tag app-v0.1.1 && git push origin app-v0.1.1
 
 - 普通に起動して、取得（数値予報・ナウキャスト）と動く地図（GPU）を使えるか
 - 署名していないので、初めての起動で Windows の SmartScreen が警告を出す
-- `/app/` の入れ方の「Windows: まだ確かめていません」を、Release ができたら書き換える
+- `/app/` の Windows の行と手順は、GitHub の Release（試験版）から版と大きさを引いて出している
+  （`WeatherStatic/weatherlib/app_release.py`）。試験版でなくなれば「配布版」と出る
