@@ -63,6 +63,9 @@
 | `/app/develop/` | 1 | **アプリの開発マニュアル**（環境構築・構成・スキル・設計原則） | generate | 毎時 |
 | `/app/forecast/` | 1 | **数値予報の天気図をアプリで描く使い方**（描ける図・旧サイトの GFS の図との対応・入れ方・取得元の選び方・画面の操作）。画面の例は解析（T+0）だけを写す（`wwwroot/Images/App/`） | generate（`build_app`） | 毎時 |
 | `/gfs-guide/` | 1 | **GFS の天気図を探す人の案内**（GFS とは・掲載終了・予報図を見られる外部サイト（NOAA MAG・Windy・NCEP の資料）・アプリは ECMWF で GFS は描かないこと）。旧サイトの `/Gfs/…` の行き先。予報図は載せない。`/gfs/` に置かないのは転送の `/gfs/*` が自分にも当たるから | generate（`build_gfs_guide`） | 毎時 |
+| `/data/` | 1 ＋ `.md`・`llms.txt`・`catalog.json` | **データの入口**。データセットの一覧・早見・決まり・約束。下の「データの入口」 | generate（`build_data_portal`） | 10 分（中身が同じ説明は書き換えない） |
+| `/data/normals/` | 1 ＋ 配布ファイル | 平年値 1991–2020（月・年・日）と、時刻別の気温の平年（**当サイトの推定**） | generate（`build_data_normals`、書き出しは export_normals） | 元の平年値が変わったとき |
+| `/data/stations.csv`・`/data/station/{番号}.json` | 一覧 3 ＋ 地点ごと 約 1,342 | 番号の対応と、1 地点を 1 回で読める JSON | generate（`build_data_stations`、書き出しは export_stations） | 日別値・観測所の情報が変わったとき |
 | `/data/daily/` | 1 ＋ 配布ファイル | **日別の観測データ**（気温・降水・日照、1880 年〜、廃止地点を含む。年ごと・地点ごとの NetCDF・Parquet・CSV） | generate（書き出しは export_dist → export_tables） | ストアの更新時 |
 | `/data/download/` | 1 | **観測データのダウンロード**。地点・期間・項目を選んで CSV を保存する。気象庁の「過去の気象データ・ダウンロード」の代わり。すべてブラウザの中（`assets/js/data-download.js`）で、読むのは `/data/daily/stations/{code}.csv.gz` だけ。選んだ内容は URL に入る。環境変数 `WEATHER_HOURLY_BASE` に時別の値の置き場（`index.json` と `{code}/{年}.csv.gz`）を入れると「1時間ごと」が出る。地点の CSV が無いサーバーでは作らない | generate（`build_data_download`） | 毎時 |
 | `/data/amedas/` | 1 ＋ 配布ファイル | **アメダス 10 分値アーカイブ**（半月ごとの NetCDF・索引・地点一覧） | generate | 10 分 |
@@ -94,6 +97,36 @@
 残りは毎時。`generate.py` はサイト全体を、`generate_status.py` は Status
 だけを受け持つ。分けているのは、10 分ごとに 3,132 ページを作り直すのが
 無駄だから。
+
+## データの入口（/data/・llms.txt・catalog.json）
+
+設計は [plans/data-first.md](plans/data-first.md)。主役はファイルで、ページは見本と中身の確かめ場所。
+
+**説明は 1 か所にしか書かない。** `weatherlib/datasets.py`（日別の列だけは `export_tables.py` の `COLUMNS`）が
+定義で、`weatherlib/portal.py` が `/data/`・`/data/normals/`・各 `.md`・`/llms.txt`・`/data/catalog.json`・
+schema.org の JSON-LD を作る。`/data/daily/` の例と `amedas-latest.json` の列の順番も同じ定義から。
+**期間・地点数・大きさ・最終更新は定義に書かず**、生成のときに `public/data/` の実物から数える。
+雨だけの地点や日照は始まりが大きく違うので、項目ごとに数える。全地点の CSV がそろうまでは、項目ごとの数を出さない。
+ファイルが無いデータセットは一覧に出さず、どこからもリンクしない（地点のページ・雨温図の「この地点のデータ」も同じ）。
+
+- **URL の元は 2 つ。** ページは `WEATHER_SITE_ORIGIN`、データファイルは `WEATHER_DATA_BASE`
+  （既定 `https://weather.time-j.net/data`）。weather.time-j.net は Pages の独自ドメインで、pages.dev 側の
+  ブラウザの検査を切れないため、Python の標準の User-Agent には 403 を返し続ける。データファイルを R2
+  （`https://data.time-j.net/`）から配るようにしたら、`WEATHER_DATA_BASE` を変えるだけでよい（相対パスは同じ）。
+  R2 へ上げる仕組みはまだ無い
+- **書き出し**（どちらも別のプロセス。失敗しても公開は止めない）
+  - `export_normals.py` → `dist/normals/`。`master/normals*/` の大きさ・更新時刻が変わったときだけ。
+    polars が無ければ CSV だけ
+  - `export_stations.py` → `dist/stations/`。地点の CSV（sha256）・情報・平年値が変わった地点だけ。1 回 40 秒まで、
+    残りは次の回。1,342 地点を全部作るのは約 1 分（開発機の見積もり）。毎日の蓄積の後は観測中の地点が全部変わる
+- **記録**（`station/{番号}.json` の `records`）は配布の CSV から当サイトが計算する。品質 4 以下は除き、
+  使った期間を添える。気象庁の「観測史上」ではないと明記する
+- 平年値の 2 月 29 日は、元に値があるときだけ行を作る
+- `_headers` は `/data/*` に CORS、拡張子ごとに Content-Type。**Pages は当てはまる規則を全部重ねて、同じ
+  ヘッダをカンマでつなぐ**ので、1 つのファイルに同じヘッダが 2 回付かないように書く（`generate.py` の `HEADERS`）
+- 列や URL を変えるときは、`datasets.py` の `SCHEMA_VERSION` と `CHANGES` を足す
+- 利用の数は、ファイルのリンクと保存ボタンの押下（`data-ev`、kaiseki の出来事 `data`）だけ。ファイルの取得は数えない
+- テストは `tests/test_data_portal.py`
 
 ## データの配布（/data/amedas/）
 
@@ -230,13 +263,13 @@ Jinja2。`templates/_layout.html` が全ページの外枠。
 
 ```
 _layout.html          外枠（ヘッダ・フッタ・テーマ切替）
-partials/_navbar.html グローバルナビ（8 項目。nav_active で現在地）
+partials/_navbar.html グローバルナビ（9 項目。nav_active で現在地。「データ」は入口があるときだけ）
 partials/_region_filter.html  地方別の絞り込みチップ
 temperature/_submenu.html     気温ページのサブメニュー
 status/_submenu.html          実況ページのサブメニュー
 ```
 
-ナビは配列をループして出す。8 項目それぞれに条件式を手で書き写す形だと、
+ナビは配列をループして出す。9 項目それぞれに条件式を手で書き写す形だと、
 片方だけ足し忘れる（`class="active"` は付くのに `aria-current` が無い、など）。
 
 ### お知らせの枠（勉強会など）
@@ -281,7 +314,7 @@ Bootstrap 3 と jQuery は使わない。2 枚だけ。
 
 ### ヘッダは幅で 3 段階
 
-メニュー 8 項目が約 735px を要するので、1 行に収まるのは container が
+メニュー 9 項目が約 750px を要するので（左右の余白は 5px）、1 行に収まるのは container が
 最大幅（1180px）のときだけ。
 
 | 幅 | 形 |
