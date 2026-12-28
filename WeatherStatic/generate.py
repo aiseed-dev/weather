@@ -2052,31 +2052,40 @@ def render_data_daily(env: Environment, entry: dict | None) -> None:
 def build_data_download(env: Environment) -> None:
     """気象データのダウンロード（/data/download/）と、条件を指定して作る道具（/data/custom/）。
 
-    道具は気象庁の「過去の気象データ・ダウンロード」の代わり。選ぶ・見る・保存するはすべて
-    ブラウザの中（assets/js/data-download.js）で、読むのは /data/daily/ の配布ファイルだけ。
-    地点ごとの CSV（export_tables.py）がまだ無いサーバーでは、動かないページを出さない。
-    一覧にはあるファイルだけを出すので、ほかのデータの頁を作った後に呼ぶ。"""
-    if not any((DAILY_DIST / "stations").glob("*.csv.gz")):
-        print("  [data] data/download/: 地点ごとの CSV がまだ無いので作りません")
+    ダウンロードの頁は、配っているファイルを並べる（weatherlib/download_page.py）。あるファイルだけを
+    出すので、ほかのデータの頁を作った後に呼ぶ。道具は気象庁の「過去の気象データ・ダウンロード」の
+    代わりで、選ぶ・見る・保存するはすべてブラウザの中（assets/js/data-download.js）。地点ごとの CSV
+    （export_tables.py）がまだ無いサーバーでは、動かない道具を出さない。"""
+    from weatherlib import download_page
+
+    manifest = DAILY_DIST / "manifest.json"
+    if not manifest.is_file():
         return
-    js = BASE / "assets" / "js" / "data-download.js"
-    # 始まりの年は実物から（項目や地点で違うので、頁では「いちばん古い年」として出す）
-    man = json.loads((DAILY_DIST / "manifest.json").read_text(encoding="utf-8"))
-    write("data/custom/index.html", env.get_template("data/custom.html").render(
-        page_title=f"気象データのダウンロード（条件を指定して作る、古い所は{man['coverage'][:4]}年〜）", nav_active="data",
-        build_year=datetime.now().year,
-        dl_js_v=hashlib.sha256(js.read_bytes()).hexdigest()[:10],
-        xlsx_js_v=hashlib.sha256(js.with_name("xlsx-write.js").read_bytes()).hexdigest()[:10],
-        hourly_base=f"{datasets.HOURLY_BASE}/" if datasets.HOURLY_BASE else ""))
-    links = [("条件を指定して作る", "/data/custom/", "地点・期間・項目を選んで CSV を保存")]
-    links += [(title, href, note) for title, href, note, made in (
-        ("日別の観測データ", f"/{DAILY_URL}/", "地点ごとの CSV、年ごとの Parquet・NetCDF", f"{DAILY_URL}/index.html"),
-        ("アメダス 10 分値", f"/{AMEDAS_URL}/", "半月ごとの NetCDF", f"{AMEDAS_URL}/index.html"),
-        ("平年値", "/data/normals/", "月・年・日", "data/normals/index.html"),
-        ("観測所の一覧", "/data/stations.xlsx", "Excel", "data/stations.xlsx"),
-    ) if (PUBLIC / siteurl.path(made)).is_file()]
+    assets = BASE / "assets" / "js"
+
+    def version(name: str) -> str:
+        return hashlib.sha256((assets / name).read_bytes()).hexdigest()[:10]
+
+    hourly_base = f"{datasets.HOURLY_BASE}/" if datasets.HOURLY_BASE else ""
+    if any((DAILY_DIST / "stations").glob("*.csv.gz")):
+        # 始まりの年は実物から（項目や地点で違うので、頁では「いちばん古い年」として出す）
+        man = json.loads(manifest.read_text(encoding="utf-8"))
+        write("data/custom/index.html", env.get_template("data/custom.html").render(
+            page_title=f"気象データのダウンロード（条件を指定して作る、古い所は{man['coverage'][:4]}年〜）",
+            nav_active="data", build_year=datetime.now().year, dl_js_v=version("data-download.js"),
+            xlsx_js_v=version("xlsx-write.js"), hourly_base=hourly_base))
+    else:
+        print("  [data] data/custom/: 地点ごとの CSV がまだ無いので作りません")
+
+    ctx = download_page.context(PUBLIC, datasets.HOURLY_BASE)
+    stations = json.dumps(ctx["stations"], ensure_ascii=False, separators=(",", ":"))
+    target = PUBLIC / "data" / "download" / "stations.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if not target.is_file() or target.read_text(encoding="utf-8") != stations:
+        target.write_text(stations, encoding="utf-8")
     write("data/download/index.html", env.get_template("data/download.html").render(
-        page_title="気象データのダウンロード", nav_active="data", build_year=datetime.now().year, links=links))
+        page_title="気象データのダウンロード", nav_active="data", build_year=datetime.now().year,
+        dl_js_v=version("download-page.js"), hourly_base=hourly_base, **ctx))
 
 
 NORMALS_DIST = BASE / "dist" / "normals"            # export_normals.py の出力
@@ -2239,10 +2248,13 @@ def station_data_links(code: int) -> list[tuple[str, str, str]]:
     """地点のページ・雨温図の「この地点のデータ」（表示, URL, 解析の種類）。ファイルがあるものだけ。"""
     data = PUBLIC / "data"
     links = []
-    if (data / "custom" / "index.html").is_file() and (data / "daily" / "stations" / f"{code}.csv.gz").is_file():
-        links.append(("気象データのダウンロード", f"/data/custom/?station={code}", "station_download"))
-    if (data / "daily" / "stations" / f"{code}.csv.gz").is_file():
-        links.append(("日別値の全期間（CSV、gzip 圧縮）", f"/data/daily/stations/{code}.csv.gz", "station_daily_csv"))
+    xlsx, nc = (data / "daily" / "stations" / f"{code}{ext}" for ext in (".xlsx", ".nc"))
+    if (data / "download" / "index.html").is_file() and (xlsx.is_file() or nc.is_file()):
+        links.append(("気象データのダウンロード", f"/data/download/#station={code}", "station_download"))
+    if xlsx.is_file():
+        links.append(("日別値の全期間（Excel）", f"/data/daily/stations/{code}.xlsx", "station_daily_xlsx"))
+    elif nc.is_file():
+        links.append(("日別値の全期間（NetCDF）", f"/data/daily/stations/{code}.nc", "station_daily_nc"))
     if (data / "normals" / "index.html").is_file():
         links.append(("平年値のファイル", "/data/normals/", "station_normals"))
     if (data / "station" / f"{code}.json").is_file():

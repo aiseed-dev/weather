@@ -209,7 +209,7 @@ def test_download_tool_moved_to_custom_and_old_urls_are_forwarded(site):
     generate, env, _, out = site
     generate.build_data_daily(env)          # 地点の CSV と日別の頁ができる
     (generate.BASE / "assets" / "js").mkdir(parents=True)       # 版を付けるために読むスクリプト
-    for js in ("data-download.js", "xlsx-write.js"):
+    for js in ("data-download.js", "xlsx-write.js", "download-page.js"):
         (generate.BASE / "assets" / "js" / js).write_bytes((SITE / "assets" / "js" / js).read_bytes())
     generate.build_data_download(env)
     data = out.parent
@@ -219,4 +219,28 @@ def test_download_tool_moved_to_custom_and_old_urls_are_forwarded(site):
     assert "<h2>気象データのダウンロード</h2>" in page and 'id="dl-save"' in tool
     assert 'href="/data/custom/"' in page and 'href="/data/daily/"' in page
     assert "/data/normals/" not in page and "/data/amedas/" not in page      # 無い物には、つながない
-    assert generate.station_data_links(91)[0][1] == "/data/custom/?station=91"
+    assert generate.station_data_links(91)[0][1] == "/data/download/#station=91"
+
+
+def test_download_page_lists_only_the_files_that_exist(tmp_path):
+    """リンクは HTML に書く。無い月は押せない形、無い形式の列は出さない。"""
+    from weatherlib import download_page
+    data = tmp_path / "data"
+    for rel in ("daily/months/2024-01.nc", "daily/months/2024-01.xlsx", "daily/months/1994-07.nc",
+                "daily/years/2024.nc", "daily/stations/91.nc", "stations.json"):
+        (data / rel).parent.mkdir(parents=True, exist_ok=True)
+        (data / rel).write_bytes(b"x" * 3000)
+    years = {str(y): {"elements": {"tmax": 2, "precip": 3}} for y in (1994, *range(2015, 2025))}
+    (data / "daily" / "months" / "index.json").write_text(json.dumps({"years": years}), "utf-8")
+    (data / "daily" / "stations.json").write_text(json.dumps({"stations": [
+        {"code": 91, "name": "歌, 登", "kana": "ウタノボリ", "active": False, "first": "1994-07-01", "last": "2024-01-31"},
+        {"code": 92, "name": "ファイル無し"}]}), "utf-8")
+    ctx = download_page.context(tmp_path)
+    assert [y["year"] for y in ctx["recent"]] == list(range(2024, 2014, -1))
+    assert [(t, [y["year"] for y in v]) for t, v in ctx["decades"]] == [("1990年代", [1994])]
+    first = ctx["recent"][0]
+    assert first["months"][0]["xlsx"] == {"url": "/data/daily/months/2024-01.xlsx", "size": "3KB"}
+    assert first["months"][1]["nc"] is None and first["nc"] and first["temp"] == 2 and first["sun"] == 0
+    assert ctx["has_xlsx"] and ctx["ten_minute"] == []
+    assert [r[:2] for r in ctx["stations"]] == [[91, "歌, 登"]] and ctx["stations"][0][8] is None
+    assert [o["title"] for o in ctx["others"]] == ["観測所の一覧"]

@@ -1,26 +1,132 @@
 {#
-  気象データのダウンロード（/data/download/）。配っているファイルへの入口。
+  気象データのダウンロード（/data/download/）。配っているファイルを並べる。リンクは HTML に書く。
   地点・期間を指定して作る道具は /data/custom/。前はこの URL にあったので、その引数が付いていれば送る。
-  コンテキスト: links（(見出し, 行き先, 一言) の並び。ファイルがあるものだけ。build_data_download）
+  コンテキスト: weatherlib/download_page.py の context() と dl_js_v・hourly_base
 #}
 {% extends "_layout.html" %}
-{% set description = "気象庁の観測データ（気温・降水量・日照・平年値）のダウンロード。登録は要りません。" %}
+{% set description = "気象庁の観測データ（気温・降水量・日照・平年値）を、月ごと・地点ごとのファイルでダウンロード。Excel と NetCDF。登録は要りません。" %}
 {% block head_extra %}
 <script>
     if (/[?&](station|from|to|items|unit|wide|ja|all)(=|&|$)/.test(location.search))
         location.replace("/data/custom/" + location.search + location.hash);
 </script>
 {% include "data/_style.html" %}
+<style>
+    .dlp-year { border-bottom: 1px solid var(--border); padding: 8px 0; }
+    .dlp-year > strong { font-size: 15px; margin-right: 10px; }
+    .dlp-note { color: var(--muted); font-size: 12.5px !important; margin: 4px 0; }
+    .dlp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); gap: 4px; margin: 6px 0; }
+    .dlp-files { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+    .ds a.dlf, .ds span.dlf { display: flex; flex-direction: column; align-items: center; justify-content: center;
+        min-height: 44px; padding: 3px 6px; border: 1px solid var(--border); border-radius: 7px; background: var(--card);
+        font-size: 13.5px; line-height: 1.35; text-align: center; overflow-wrap: normal; }
+    .ds a.dlf:hover { border-color: var(--accent); }
+    .ds a.dlf small { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+    .ds span.dlf { color: var(--muted); opacity: .45; border-style: dashed; }
+    .dlp-lab { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+    .ds[data-fmt] .dlp-lab { display: none; }
+    .ds[data-fmt="xlsx"] .f-n, .ds[data-fmt="nc"] .f-x { display: none !important; }
+    #dlp-fmt { position: sticky; top: 0; z-index: 2; background: var(--bg, var(--card)); padding: 6px 0; display: flex; gap: 0; }
+    #dlp-fmt[hidden] { display: none; }
+    #dlp-fmt button, #dlp-found button { font: inherit; font-size: 14px; min-height: 40px; padding: 6px 18px; cursor: pointer;
+        border: 1px solid var(--border); background: var(--card); color: inherit; }
+    #dlp-fmt button:first-child { border-radius: 8px 0 0 8px; }
+    #dlp-fmt button:last-child { border-radius: 0 8px 8px 0; }
+    #dlp-fmt button[aria-pressed="true"] { background: var(--accent-dark, #0d47a1); color: #fff; font-weight: 700; }
+    #dlp-search { font: inherit; font-size: 16px; width: 100%; max-width: 24em; box-sizing: border-box; min-height: 42px;
+        padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: inherit; }
+    #dlp-found { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; font-size: 13.5px; }
+    #dlp-found button { border-radius: 7px; padding: 6px 12px; }
+</style>
 {% endblock %}
+
+{% macro btn(f, label, ev, cls) -%}
+{% if f %}<a class="dlf {{ cls }}" href="{{ f.url }}" data-ev="{{ ev }}" download>{{ label }}<small>{{ f.size }}</small></a>
+{%- else %}<span class="dlf {{ cls }}">{{ label }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro year_row(y) -%}
+<div class="dlp-year">
+    <strong>{{ y.year }}年</strong><span class="dlp-note">気温 {{ "{:,}".format(y.temp) }}・降水量 {{ "{:,}".format(y.precip) }}・日照 {{ "{:,}".format(y.sun) }} 地点</span>
+    {% if has_month_xlsx %}
+    <p class="dlp-lab f-x">Excel</p>
+    <div class="dlp-grid f-x">{% for m in y.months %}{{ btn(m.xlsx, m.m ~ "月", "dl_month_xlsx", "") }}{% endfor %}</div>
+    <p class="dlp-lab f-n">NetCDF</p>
+    {% endif %}
+    <div class="dlp-grid {{ 'f-n' if has_month_xlsx else '' }}">{% for m in y.months %}{{ btn(m.nc, m.m ~ "月", "dl_month_nc", "") }}{% endfor %}
+        {% if y.nc %}{{ btn(y.nc, "1年分", "dl_year_nc", "") }}{% endif %}</div>
+</div>
+{%- endmacro %}
+
 {% block content %}
-<div class="ds">
+<div class="ds" id="dlp" data-hourly="{{ hourly_base }}">
     <h2>気象データのダウンロード</h2>
-    <p>気象庁の観測データです。登録は要りません。</p>
+    <p>気象庁の観測データです。押すとファイルが保存されます。登録は要りません。</p>
+
+    {% if has_xlsx %}
+    <div id="dlp-fmt" role="group" aria-label="ファイルの形" hidden>
+        <button type="button" data-pick="xlsx" aria-pressed="true">Excel</button>
+        <button type="button" data-pick="nc" aria-pressed="false">NetCDF</button>
+    </div>
+    <p class="dlp-note">Excel は表計算ソフトで開く用、NetCDF はプログラムや AI で読む用です。</p>
+    {% endif %}
+
+    {% if recent %}
+    <h3>全国の日別値</h3>
+    <p>1 つのファイルに全部の地点が入っています。気温・降水量・日照時間の日ごとの値です。</p>
+    {% for y in recent %}{{ year_row(y) }}{% endfor %}
+    {% for title, years in decades %}
+    <details>
+        <summary>{{ title }}（{{ years[-1].year }}〜{{ years[0].year }}年）</summary>
+        {% for y in years %}{{ year_row(y) }}{% endfor %}
+    </details>
+    {% endfor %}
+    {% endif %}
+
+    {% if ten_minute %}
+    <h3>10 分ごと・毎正時の値（NetCDF）</h3>
+    <p>アメダスの全部の地点を、半月ごとのファイルにしたものです。</p>
+    {% for kind in ten_minute %}
+    <h4>{{ kind.title }}</h4>
+    {% for year, files in kind.years %}
+    <div class="dlp-year">
+        <strong>{{ year }}年</strong>
+        <div class="dlp-grid">{% for f in files %}<a class="dlf" href="{{ f.url }}" data-ev="dl_amedas_nc" download>{{ f.label }}<small>{{ f.size }}</small></a>{% endfor %}</div>
+    </div>
+    {% endfor %}
+    {% endfor %}
+    {% endif %}
+
+    {% if stations %}
+    <h3 id="dlp-places">地点ごと</h3>
+    <p>地点を探すと、その地点のファイルが出ます。日別値は全期間が 1 つのファイルです（Excel は前の月の終わりまで）。</p>
+    <input type="search" id="dlp-search" placeholder="地点の名前・よみ・番号" aria-label="地点を探す" autocomplete="off" hidden>
+    <div id="dlp-found" aria-live="polite"></div>
+    <div id="dlp-station" aria-live="polite"></div>
+    {% if pages.daily %}<noscript><p><a href="/data/daily/">地点の一覧（府県ごと）</a>から選べます。</p></noscript>{% endif %}
+    {% endif %}
+
+    {% if others %}
+    <h3>ほかのファイル</h3>
+    {% for o in others %}
+    <div class="dlp-year">
+        <strong>{{ o.title }}</strong><span class="dlp-note">{{ o.note }}</span>
+        <div class="dlp-files">{% for f in o.files %}<a class="dlf" href="{{ f.url }}" data-ev="dl_other" download>{{ f.label }}<small>{{ f.size }}</small></a>{% endfor %}</div>
+    </div>
+    {% endfor %}
+    {% if has_parquet and pages.daily %}<p>年ごとの Parquet は<a href="/data/daily/">日別の観測データ</a>にあります。</p>{% endif %}
+    {% endif %}
+
+    <h3>ファイルの中身</h3>
     <ul>
-        {% for title, href, note in links %}
-        <li><a href="{{ href }}">{{ title }}</a> ― {{ note }}</li>
-        {% endfor %}
+        <li>項目は、最高・最低・平均気温（℃）、降水量（mm）、日照時間（時間）。日付は日本時間です。</li>
+        <li>空欄（NetCDF では欠測値）は「観測していない」か「値がない」です。0 ではありません。</li>
+        <li>品質が 4 以下の値は観測が足りないので、平均や順位の計算に使わないでください。Excel では赤い文字、NetCDF と Parquet では <code>_q</code> の付く変数です。</li>
+        <li>直近の月は、翌月の初めに気象庁の確定値へ置き換わります。</li>
     </ul>
+    <p>詳しくは{% if pages.daily %} <a href="/data/daily/">日別の観測データ</a>{% endif %}{% if pages.amedas %}・<a href="/data/amedas/">アメダス 10 分値</a>{% endif %}{% if pages.normals %}・<a href="/data/normals/">平年値</a>{% endif %}・<a href="/data/">データの一覧</a>へ。</p>
+    {% if pages.custom %}<p>地点・期間・項目を選んで作るときは<a href="/data/custom/">条件を指定して作る</a>へ。</p>{% endif %}
     <p>出典は<a href="https://www.jma.go.jp/">気象庁ホームページ</a>です。当サイトが形式を変えて集めたもので、気象庁が作成したものではありません。</p>
 </div>
 {% endblock %}
+{% block add_script %}<script src="/js/download-page.js?v={{ dl_js_v }}" defer></script>{% endblock %}
