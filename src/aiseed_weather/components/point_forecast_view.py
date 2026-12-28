@@ -1672,7 +1672,9 @@ def _PointForecasts(settings: UserSettings):
     add_dialog = ft.AlertDialog(
         modal=True,
         title=ft.Text("地点を追加"),
-        content=ft.Column(tight=True, width=420, scroll=ft.ScrollMode.AUTO, controls=[
+        content=ft.Column(
+            tight=True, width=420, scroll=ft.ScrollMode.AUTO,
+            horizontal_alignment=ft.CrossAxisAlignment.STRETCH, controls=[
             ft.TextField(
                 label="地名で探す",
                 value=place_query,
