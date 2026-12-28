@@ -2152,6 +2152,24 @@ def build_data_stations(targets: list) -> None:
         print(f"  [data] 観測所の一覧を出せませんでした: {e}")
 
 
+def build_data_excel() -> None:
+    """人が開くための Excel（export_excel.py）。XlsxWriter が無いサーバーでは何もしない。
+
+    日別値・観測所の一覧の書き出しの後に呼ぶ。どう失敗しても公開は止めない。"""
+    try:
+        import export_excel
+        if export_excel.pending(BASE):
+            _run_export("export_excel.py", ["--base", str(BASE), "--budget", str(TABLES_BUDGET)], "Excel")
+        daily = PUBLIC / DAILY_URL
+        n = _sync_dir(DAILY_DIST / "months", daily / "months", pattern="*.xlsx")
+        n += _sync_dir(DAILY_DIST / "stations", daily / "stations", pattern="*.xlsx")
+        n += _sync_dir(NORMALS_DIST, PUBLIC / "data" / "normals", names=["normals.xlsx"])
+        n += _sync_dir(STATIONS_DIST, PUBLIC / "data", names=["stations.xlsx"])
+        print(f"  [data] Excel: 今回写したもの {n}")
+    except Exception as e:
+        print(f"  [data] Excel を出せませんでした: {e}")
+
+
 def _page_extra(entries: list) -> dict:
     """データの頁の <head> に入れるもの: Markdown 版への指し示しと JSON-LD。"""
     entries = [e for e in entries if e]
@@ -2428,6 +2446,8 @@ HEADERS = (
     "  Content-Type: application/gzip",
     "/data/*.parquet",
     "  Content-Type: application/vnd.apache.parquet",
+    "/data/*.xlsx",
+    "  Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "/llms.txt",
     "  Content-Type: text/plain; charset=utf-8",
     "  Access-Control-Allow-Origin: *",
@@ -2542,6 +2562,7 @@ def build_data(env: Environment, targets: list) -> None:
     build_data_daily_files()
     build_data_normals()
     build_data_stations(targets)
+    build_data_excel()
     try:
         entries = build_data_portal(env)
     except Exception as e:

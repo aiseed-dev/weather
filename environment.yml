@@ -50,6 +50,7 @@ dependencies:
   - platformdirs
   - httpx
   - polars  # point-forecast Parquet archive + Polars-driven climatology
+  - xlsxwriter  # WeatherStatic の配る Excel（export_excel.py）
 
   # Dev tools
   - pytest
