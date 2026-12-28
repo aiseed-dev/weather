@@ -13,7 +13,7 @@ import aiseed_weather
 from aiseed_weather.components.open_file_button import OpenFileButton
 from aiseed_weather.models import project_links, user_settings
 from aiseed_weather.models.user_settings import UserSettings
-from aiseed_weather.services import usage_report
+from aiseed_weather.services import app_log, app_update, usage_report
 
 
 def _links() -> list[tuple[str, str]]:
@@ -29,6 +29,17 @@ def _links() -> list[tuple[str, str]]:
 @ft.component
 def AboutButton(settings: UserSettings):
     show, set_show = ft.use_state(False)
+    checking, set_checking = ft.use_state(False)
+    update, set_update = ft.use_state(None)  # app_update.UpdateCheck
+
+    async def check_update(e):
+        set_checking(True)
+        set_update(None)
+        set_update(await app_update.check(aiseed_weather.__version__))
+        set_checking(False)
+
+    log_file = app_log.log_path()
+    has_log = usage_report.build_kind() == "release" and log_file.exists()
     build_label = (
         "配布版" if usage_report.build_kind() == "release" else "手元の実行"
     )
@@ -52,6 +63,36 @@ def AboutButton(settings: UserSettings):
                             ft.TextButton(label, url=url)
                             for label, url in _links()
                         ],
+                    ),
+                    ft.Row(
+                        wrap=True, spacing=0,
+                        controls=[
+                            ft.TextButton(
+                                "新しい版を確かめる",
+                                icon=ft.Icons.SYSTEM_UPDATE_ALT,
+                                disabled=checking,
+                                on_click=check_update,
+                            ),
+                            *(
+                                [OpenFileButton(
+                                    log_file, label="記録のファイルを開く", flat=True,
+                                )]
+                                if has_log else []
+                            ),
+                        ],
+                    ),
+                    *(
+                        [ft.Text("確かめています…", size=12)] if checking else []
+                    ),
+                    *(
+                        [ft.Text(update.message, size=13)] if update else []
+                    ),
+                    *(
+                        [ft.TextButton(
+                            f"入手先: {project_links.SITE_URL}",
+                            url=project_links.SITE_URL,
+                        )]
+                        if update and update.newer else []
                     ),
                     ft.Divider(),
                     ft.Text("利用の記録", size=13, weight=ft.FontWeight.BOLD),

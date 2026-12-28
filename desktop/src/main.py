@@ -17,6 +17,8 @@ import os
 
 import flet as ft
 
+from aiseed_weather.services import app_log
+
 # 利用の記録（services/usage_report.py）が、配布版と手元の実行を見分ける印。本体を読み込む前に置く
 os.environ["AISEED_WEATHER_BUILD"] = "release"
 
@@ -34,12 +36,19 @@ async def boot(page: ft.Page) -> None:
                       ft.Text("初めて開くときは 1 分ほどかかります。", size=12, color=ft.Colors.GREY)],
         ),
     ))
+    def load():
+        # 本体より先に記録のファイルを開く（読み込みの失敗も残す）
+        app_log.setup()
+        return importlib.import_module("aiseed_weather.main")
+
     try:
-        app = await asyncio.to_thread(importlib.import_module, "aiseed_weather.main")
+        app = await asyncio.to_thread(load)
     except Exception as exc:
         logging.getLogger(__name__).exception("AIseed Weather の読み込みに失敗しました")
         page.controls.clear()
         page.add(ft.Text(f"起動できませんでした: {type(exc).__name__}: {exc}", selectable=True))
+        if app_log.log_path().exists():
+            page.add(ft.Text(f"記録のファイル: {app_log.log_path()}", selectable=True))
         return
     app._configure(page)
     page.render(app.App)
