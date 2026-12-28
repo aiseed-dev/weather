@@ -36,8 +36,8 @@ import asyncio
 import json
 import logging
 import time
-from dataclasses import dataclass
-from datetime import date, datetime
+from dataclasses import dataclass, replace
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -279,8 +279,12 @@ class JmaForecastService:
         )
         week_ahead: list[DailyForecast] = []
         if len(raw) > 1:
-            week_ahead = self._extract_week_ahead(
-                raw[1].get("timeSeries") or [], class10_code,
+            week_series = raw[1].get("timeSeries") or []
+            week_ahead = self._extract_week_ahead(week_series, class10_code)
+            week_ahead = _fill_tomorrow(
+                week_ahead, short_term, report_dt.date() + timedelta(days=1),
+                head.get("timeSeries") or [],
+                _week_station(week_series, class10_code),
             )
 
         return ForecastBundle(
@@ -402,24 +406,18 @@ class JmaForecastService:
                 datetime.fromisoformat(t)
                 for t in row.get("timeDefines", [])
             ]
-            for area in row.get("areas") or []:
+            area = _week_station(time_series, class10_code)
+            if area is not None:
                 tmins = area.get("tempsMin") or []
                 tmaxs = area.get("tempsMax") or []
-                # First area in the temp row is fine — picking the
-                # specific representative AMeDAS would need extra
-                # area-code matching that the schema doesn't make
-                # easy; the office's primary point is the default.
                 for i, ts in enumerate(times):
                     day = ts.date()
-                    tmin_by_day.setdefault(
-                        day,
-                        _safe_float(tmins[i]) if i < len(tmins) else None,
+                    tmin_by_day[day] = (
+                        _safe_float(tmins[i]) if i < len(tmins) else None
                     )
-                    tmax_by_day.setdefault(
-                        day,
-                        _safe_float(tmaxs[i]) if i < len(tmaxs) else None,
+                    tmax_by_day[day] = (
+                        _safe_float(tmaxs[i]) if i < len(tmaxs) else None
                     )
-                break
 
         days = sorted(set(codes_by_day) | set(tmin_by_day) | set(tmax_by_day))
         out: list[DailyForecast] = []
@@ -434,6 +432,72 @@ class JmaForecastService:
                 reliability=rel_by_day.get(day),
             ))
         return out
+
+
+def _week_station(
+    week_series: list[dict[str, Any]], class10_code: str,
+) -> dict[str, Any] | None:
+    """The weekly temperature station that belongs to the class10 area.
+
+    Its code is a station id, not an area code. Where an office has several
+    weekly areas (東京地方, 伊豆諸島…, 小笠原諸島) the two rows list areas and
+    stations in the same order; otherwise there is one station to take.
+    """
+    if len(week_series) < 2:
+        return None
+    areas = week_series[0].get("areas") or []
+    stations = week_series[1].get("areas") or []
+    if not stations:
+        return None
+    if len(stations) == len(areas):
+        for area, station in zip(areas, stations):
+            if area.get("area", {}).get("code") == class10_code:
+                return station
+    return stations[0]
+
+
+def _fill_tomorrow(
+    week_ahead: list[DailyForecast],
+    short_term: list[DailyForecast],
+    tomorrow: date,
+    short_series: list[dict[str, Any]],
+    week_station: dict[str, Any] | None,
+) -> list[DailyForecast]:
+    """JMA leaves tomorrow's temperatures and rain probability empty in the
+    weekly block because the short-term block has them (its own page takes
+    them from there). Temperatures come from the same station as the rest of
+    the week: at 00:00 the minimum, at 09:00 the maximum."""
+    pop = next(
+        (d.precip_prob_pct for d in short_term if d.date == tomorrow), None,
+    )
+    tmin = tmax = None
+    station = (week_station or {}).get("area", {}).get("code")
+    for row in short_series:
+        for area in row.get("areas") or []:
+            if "temps" not in area or area.get("area", {}).get("code") != station:
+                continue
+            for stamp, value in zip(row.get("timeDefines", []), area["temps"]):
+                when = datetime.fromisoformat(stamp)
+                if when.date() != tomorrow:
+                    continue
+                if when.hour == 0:
+                    tmin = _safe_float(value)
+                elif when.hour == 9:
+                    tmax = _safe_float(value)
+
+    def filled(day: DailyForecast) -> DailyForecast:
+        if day.date != tomorrow:
+            return day
+        return replace(
+            day,
+            temp_min=tmin if day.temp_min is None else day.temp_min,
+            temp_max=tmax if day.temp_max is None else day.temp_max,
+            precip_prob_pct=(
+                pop if day.precip_prob_pct is None else day.precip_prob_pct
+            ),
+        )
+
+    return [filled(day) for day in week_ahead]
 
 
 def _find_area(
