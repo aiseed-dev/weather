@@ -2031,22 +2031,32 @@ def render_data_daily(env: Environment, entry: dict | None) -> None:
 
 
 def build_data_download(env: Environment) -> None:
-    """日別の観測データを、地点・期間・項目を選んで CSV で保存するページ（/data/download/）。
+    """気象データのダウンロード（/data/download/）と、条件を指定して作る道具（/data/custom/）。
 
-    気象庁の「過去の気象データ・ダウンロード」の代わり。選ぶ・見る・保存するはすべて
+    道具は気象庁の「過去の気象データ・ダウンロード」の代わり。選ぶ・見る・保存するはすべて
     ブラウザの中（assets/js/data-download.js）で、読むのは /data/daily/ の配布ファイルだけ。
-    地点ごとの CSV（export_tables.py）がまだ無いサーバーでは、動かないページを出さない。"""
+    地点ごとの CSV（export_tables.py）がまだ無いサーバーでは、動かないページを出さない。
+    一覧にはあるファイルだけを出すので、ほかのデータの頁を作った後に呼ぶ。"""
     if not any((DAILY_DIST / "stations").glob("*.csv.gz")):
         print("  [data] data/download/: 地点ごとの CSV がまだ無いので作りません")
         return
     js = BASE / "assets" / "js" / "data-download.js"
     # 始まりの年は実物から（項目や地点で違うので、頁では「いちばん古い年」として出す）
     man = json.loads((DAILY_DIST / "manifest.json").read_text(encoding="utf-8"))
-    write("data/download/index.html", env.get_template("data/download.html").render(
-        page_title=f"観測データのダウンロード（気温・降水量・日照、古い所は{man['coverage'][:4]}年〜）", nav_active="data",
+    write("data/custom/index.html", env.get_template("data/custom.html").render(
+        page_title=f"気象データのダウンロード（条件を指定して作る、古い所は{man['coverage'][:4]}年〜）", nav_active="data",
         build_year=datetime.now().year,
         dl_js_v=hashlib.sha256(js.read_bytes()).hexdigest()[:10],
         hourly_base=f"{datasets.HOURLY_BASE}/" if datasets.HOURLY_BASE else ""))
+    links = [("条件を指定して作る", "/data/custom/", "地点・期間・項目を選んで CSV を保存")]
+    links += [(title, href, note) for title, href, note, made in (
+        ("日別の観測データ", f"/{DAILY_URL}/", "地点ごとの CSV、年ごとの Parquet・NetCDF", f"{DAILY_URL}/index.html"),
+        ("アメダス 10 分値", f"/{AMEDAS_URL}/", "半月ごとの NetCDF", f"{AMEDAS_URL}/index.html"),
+        ("平年値", "/data/normals/", "月・年・日", "data/normals/index.html"),
+        ("観測所の一覧", "/data/stations.csv", "CSV", "data/stations.csv"),
+    ) if (PUBLIC / siteurl.path(made)).is_file()]
+    write("data/download/index.html", env.get_template("data/download.html").render(
+        page_title="気象データのダウンロード", nav_active="data", build_year=datetime.now().year, links=links))
 
 
 NORMALS_DIST = BASE / "dist" / "normals"            # export_normals.py の出力
@@ -2188,8 +2198,8 @@ def station_data_links(code: int) -> list[tuple[str, str, str]]:
     """地点のページ・雨温図の「この地点のデータ」（表示, URL, 解析の種類）。ファイルがあるものだけ。"""
     data = PUBLIC / "data"
     links = []
-    if (data / "download" / "index.html").is_file() and (data / "daily" / "stations" / f"{code}.csv.gz").is_file():
-        links.append(("期間と項目を選んで保存", f"/data/download/?station={code}", "station_download"))
+    if (data / "custom" / "index.html").is_file() and (data / "daily" / "stations" / f"{code}.csv.gz").is_file():
+        links.append(("気象データのダウンロード", f"/data/custom/?station={code}", "station_download"))
     if (data / "daily" / "stations" / f"{code}.csv.gz").is_file():
         links.append(("日別値の全期間（CSV、gzip 圧縮）", f"/data/daily/stations/{code}.csv.gz", "station_daily_csv"))
     if (data / "normals" / "index.html").is_file():
@@ -2428,7 +2438,7 @@ def build_seo(env: Environment, stations: dict) -> None:
             "/Summer/Ranking/", "/Winter/LowestList/", "/Climate/",
             "/Stations/", "/Monthly/", "/Monthly/Latest/",
             "/Precipitation/", "/App/", "/App/Develop/", "/App/Forecast/", "/Gfs-Guide/", "/About/", "/privacy/",
-            f"/{AMEDAS_URL}/", f"/{DAILY_URL}/", "/data/download/"]
+            f"/{AMEDAS_URL}/", f"/{DAILY_URL}/", "/data/download/", "/data/custom/"]
     urls += [f"/{d}/" for d in ("data", "data/normals") if (PUBLIC / d / "index.html").is_file()]
     urls += [f"/Monthly/Heinenti{m:02d}{l}/" for m in range(1, 13) for l in ("", "l")]
     targets = climate_targets(stations)
@@ -2514,7 +2524,6 @@ def build_data(env: Environment, targets: list) -> None:
     build_data_daily_files()
     build_data_normals()
     build_data_stations(targets)
-    build_data_download(env)
     try:
         entries = build_data_portal(env)
     except Exception as e:
@@ -2523,6 +2532,7 @@ def build_data(env: Environment, targets: list) -> None:
         env.globals["has_data"] = (PUBLIC / "data" / "index.html").is_file()
     render_data_amedas(env, amedas, entries.get("amedas-10min"))
     render_data_daily(env, entries.get("daily"))
+    build_data_download(env)
 
 
 def main() -> None:

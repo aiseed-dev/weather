@@ -439,7 +439,7 @@ DATASETS = (
     },
     {
         # 時別値は R2 にある（HOURLY_BASE）。項目ごとの年と地点数は、置いた index.json から数える（portal.py）
-        "id": "hourly", "title": "1 時間ごとの観測値", "page": "data/download/", "md": "data/hourly.md",
+        "id": "hourly", "title": "1 時間ごとの観測値", "page": "data/custom/", "md": "data/hourly.md",
         "summary": "気象庁の 1 時間ごとの値（地点 × 年の CSV）。項目と年は順に増やしている途中で、まだ無い項目の列は空欄。",
         "update": "取り込みが進むたび",
         "source": "気象庁「過去の気象データ・ダウンロード」の時別値",

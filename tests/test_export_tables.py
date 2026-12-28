@@ -200,3 +200,21 @@ def test_netcdf_page_survives(site, tmp_path, monkeypatch, capsys, trouble):
     assert "/data/daily/years/2024.nc" in html and (out / "years" / "2024.nc").is_file()
     assert 'href="/data/daily/years/2024.parquet"' not in html
     assert "失敗" in capsys.readouterr().out
+
+
+def test_download_tool_moved_to_custom_and_old_urls_are_forwarded(site):
+    """前の /data/download/?station=… は /data/custom/ の同じ引数へ。一覧には、あるファイルだけを出す。"""
+    generate, env, _, out = site
+    generate.build_data_daily(env)          # 地点の CSV と日別の頁ができる
+    (generate.BASE / "assets" / "js").mkdir(parents=True)       # 版を付けるために読むスクリプト
+    (generate.BASE / "assets" / "js" / "data-download.js").write_bytes(
+        (SITE / "assets" / "js" / "data-download.js").read_bytes())
+    generate.build_data_download(env)
+    data = out.parent
+    page = (data / "download" / "index.html").read_text("utf-8")
+    tool = (data / "custom" / "index.html").read_text("utf-8")
+    assert 'location.replace("/data/custom/" + location.search + location.hash)' in page
+    assert "<h2>気象データのダウンロード</h2>" in page and 'id="dl-save"' in tool
+    assert 'href="/data/custom/"' in page and 'href="/data/daily/"' in page
+    assert "/data/normals/" not in page and "/data/amedas/" not in page      # 無い物には、つながない
+    assert generate.station_data_links(91)[0][1] == "/data/custom/?station=91"
