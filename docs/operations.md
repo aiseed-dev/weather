@@ -216,6 +216,9 @@ systemd-run --user --collect --unit=weather-obsdl --working-directory=$HOME/dev/
     $HOME/dev/weather/.venv/bin/python fetch_obsdl.py fetch --window 23:00-06:00
 ```
 
+debpc では `loginctl enable-linger dev` を設定してある（2026-12-30、本人）。ログアウトしても取得は止まらない。
+設定の前の 12-29 23:28 には、ログアウトで止まった。PC を再起動したときは、上の `systemd-run` をもう一度動かす。
+
 日別（precip-day・sun-day）は、Worker を新しくしてから（`python WeatherStatic/deploy_worker.py --apply`、本人）。
 古い Worker のあいだは時別の気温だけが進み、日別は次の夜に自動でもう一度試す。
 
