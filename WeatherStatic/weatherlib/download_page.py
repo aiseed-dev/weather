@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from weatherlib import portal
+
 RECENT_YEARS = 10       # 開いて見せる年の数。前は年代ごとに畳む
 
 
@@ -76,8 +78,35 @@ def ten_minute_years(data: Path) -> list[dict]:
     return out
 
 
-def station_rows(data: Path, hourly_base: str) -> list[list]:
-    """地点を探すところが読む一覧: [番号, 名前, よみ, 府県, 観測中, 最初の日, 最後の日, NetCDF, Excel]。"""
+def hourly_months(listed: dict, base: str) -> dict | None:
+    """全国の 1 時間ごとの値（R2 の月ごとの NetCDF）。新しい年から 1 行 = 1 年を、年代ごとに。
+    listed は portal.hourly_files()。無ければ None。"""
+    if not listed:
+        return None
+    by_year: dict[int, dict] = {}
+    for ym, v in listed["months"].items():
+        by_year.setdefault(int(ym[:4]), {})[int(ym[5:])] = v
+    decades: dict[int, list] = {}
+    for y in sorted(by_year, reverse=True):
+        got = by_year[y]
+        counts = portal.hourly_elements({"months": {f"{y}-{m:02d}": v for m, v in got.items()}})
+        decades.setdefault(y // 10 * 10, []).append({
+            "year": y, "note": "・".join(f"{portal.HOURLY_JA.get(e, e)} {n:,}" for e, (_, _, n) in counts.items()),
+            "months": [{"m": m, "nc": {"url": f"{base}/months/{y}-{m:02d}.nc", "size": short_size(got[m]["bytes"])}
+                        if m in got else None} for m in range(1, 13)]})
+    ranges: dict[tuple[int, int], list[str]] = {}
+    for e, (y0, y1, _) in portal.hourly_elements(listed).items():
+        ranges.setdefault((y0, y1), []).append(portal.HOURLY_JA.get(e, e))
+    have = "、".join(f"{'と'.join(names)}（{y0}〜{y1}年）" for (y0, y1), names in ranges.items())
+    only = "だけ" if sum(map(len, ranges.values())) == 1 else ""
+    return {"have": f"今あるのは{have}{only}です。" if have else "",
+            "decades": [(f"{d}年代", v) for d, v in sorted(decades.items(), reverse=True)]}
+
+
+def station_rows(data: Path, hourly_base: str = "", listed: dict | None = None) -> list[list]:
+    """地点を探すところが読む一覧: [番号, 名前, よみ, 府県, 観測中, 最初の日, 最後の日, NetCDF, Excel,
+    時別の NetCDF, 時別の Excel, 時別の期間]。時別の 3 つは、R2 に無ければ null。"""
+    hourly = (listed or {}).get("stations", {})
     stations = (_read(data / "daily" / "stations.json") or {}).get("stations", [])
     pref_of = {s["prec_no"]: s["pref"] for s in stations if s.get("prec_no") and s.get("pref")}
     rows = []
@@ -85,11 +114,15 @@ def station_rows(data: Path, hourly_base: str) -> list[list]:
         code = s["code"]
         nc = _file(data, f"daily/stations/{code}.nc")
         xlsx = _file(data, f"daily/stations/{code}.xlsx")
-        if not nc and not xlsx:
+        h = hourly.get(str(code))
+        if not nc and not xlsx and not h:
             continue
         rows.append([code, s.get("name") or str(code), s.get("kana") or "",
                      s.get("pref") or pref_of.get(s.get("prec_no")) or "", 1 if s.get("active") else 0,
-                     s.get("first") or "", s.get("last") or "", nc and nc["size"], xlsx and xlsx["size"]])
+                     s.get("first") or "", s.get("last") or "", nc and nc["size"], xlsx and xlsx["size"],
+                     h and short_size(h["nc"]), h and h["xlsx"] and short_size(h["xlsx"]),
+                     h and (f"{h['years'][0]}〜{h['years'][1]}年" if h["years"][0] != h["years"][1]
+                            else f"{h['years'][0]}年")])
     return rows
 
 
@@ -111,15 +144,18 @@ def others(data: Path) -> list[dict]:
     return out
 
 
-def context(public: Path, hourly_base: str = "") -> dict:
+def context(public: Path, hourly_base: str = "", listed: dict | None = None) -> dict:
     data = public / "data"
     years = month_years(data)
     recent, decades = split_years(years)
-    stations = station_rows(data, hourly_base)
+    base = hourly_base.rstrip("/")
+    listed = listed if base else None
+    stations = station_rows(data, base, listed)
     return {
         "recent": recent, "decades": decades,
         "has_month_xlsx": any(m["xlsx"] for y in years for m in y["months"]),
-        "has_xlsx": any(m["xlsx"] for y in years for m in y["months"]) or any(r[8] for r in stations),
+        "has_xlsx": any(m["xlsx"] for y in years for m in y["months"]) or any(r[8] or r[10] for r in stations),
+        "hourly": hourly_months(listed, base), "has_station_hourly": any(r[9] for r in stations),
         "ten_minute": ten_minute_years(data),
         "stations": stations,
         "others": others(data),

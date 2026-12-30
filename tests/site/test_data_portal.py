@@ -23,7 +23,7 @@ sys.path.insert(0, str(SITE))
 
 import export_normals as en  # noqa: E402
 import export_stations as es  # noqa: E402
-from weatherlib import datasets, portal  # noqa: E402
+from weatherlib import datasets, download_page, portal  # noqa: E402
 
 ORIGIN = "https://weather.time-j.net"
 DAILY_HEAD = [c["name"] for c in datasets.DAILY_COLUMNS]
@@ -262,3 +262,121 @@ def test_hourly_estimate_goes_to_its_own_netcdf(tree):
         assert ds["temp"][0, 0, 1, 0] is np.ma.masked
     with netCDF4.Dataset(out / "normals.nc") as ds:
         assert "temp" not in ds.variables
+
+
+# ---------------------------------------------------------------- 時別の NetCDF と Excel（files.json）
+
+BASE_URL = "http://127.0.0.1:9/hourly"        # つながらない所。試験は通信しない
+LISTED = {"months": {"1996-07": {"bytes": 700_000, "elements": {"temp": 2}},
+                     "1997-01": {"bytes": 650_000, "elements": {"temp": 2, "precip": 1}},
+                     "2000-12": {"bytes": 640_000, "elements": {"temp": 1}}},
+          "stations": {"47662": {"nc": 400_000, "xlsx": 1_200_000,
+                                 "first": "1996-01-01T01:00", "last": "2001-01-01T00:00"},
+                       "1098": {"nc": 30_000, "first": "1996-07-01T01:00", "last": "1996-08-01T00:00"}}}
+
+
+def build_hourly(tree, listed):
+    build_public(tree)
+    (tree / "dist" / "hourly_index.json").write_text(json.dumps(
+        {"stations": {"47662": {"temp": [[1996, 2000]]}}}))        # 控えが新しいので読みに行かない
+    listed = portal._check_files(listed) if listed else {}
+    return portal.collect(tree / "public", tree / "dist", BASE_URL, listed)
+
+
+def all_docs(tree, entries) -> str:
+    return "\n".join([portal.llms_txt(entries, tree / "public"), json.dumps(portal.catalog(entries), ensure_ascii=False),
+                      *(portal.markdown(e) for e in entries), str(portal.goals(entries))])
+
+
+def test_hourly_guidance_is_netcdf_and_excel_when_files_json_is_read(tree):
+    entries = build_hourly(tree, LISTED)
+    h = next(e for e in entries if e["id"] == "hourly")
+    assert h["page_path"] == "/data/download/" and h["period"] == "1996-01-01/2000-12-31"
+    assert dict(h["facts"])["気温"] == "1996〜2000 年、2 地点"
+    assert dict(h["facts"])["降水量"] == "1997〜1997 年、1 地点"
+    urls = [f.get("url") or f["url_template"] for f in h["files"]]
+    assert urls == [f"{BASE_URL}/{x}" for x in ("months/{yyyy}-{mm}.nc", "stations/{code}.nc",
+                                                "stations/{code}.xlsx", "files.json", "index.json")]
+    assert [c["name"] for c in h["columns"]][-6:] == ["time_jst", "temp", "temp_q", "temp_homog", "precip", "precip_q"]
+    hourly_text = portal.markdown(h) + json.dumps(portal.catalog([h])["datasets"], ensure_ascii=False)
+    assert "CSV" not in hourly_text and ".csv" not in hourly_text
+    llms = portal.llms_txt(entries, tree / "public")
+    assert f"{BASE_URL}/stations/{{code}}.nc （例 {BASE_URL}/stations/47662.nc 、391 KB）" in llms
+    assert ".csv" not in llms and "CSV" not in all_docs(tree, entries).split("変更の記録")[0].replace(
+        "平年値の CSV", "")
+    for x in h["examples"]:
+        compile(x["code"], "hourly", "exec")
+
+
+@pytest.mark.parametrize("listed", [None, {}])
+def test_hourly_guidance_stays_csv_until_files_json_is_read(tree, listed):
+    entries = build_hourly(tree, listed)
+    h = next(e for e in entries if e["id"] == "hourly")
+    assert h["page_path"] == "/data/custom/"
+    assert f"{BASE_URL}/{{code}}/{{year}}.csv.gz" in [f.get("url_template") for f in h["files"]]
+    assert dict((i, f) for _, i, f in portal.goals(entries))["hourly"].startswith("地点 × 年の CSV")
+    assert ".csv.gz は、gzip 圧縮の CSV" in portal.llms_txt(entries, tree / "public")
+
+
+def test_hourly_is_hidden_without_a_base(tree):
+    build_public(tree)
+    entries = portal.collect(tree / "public", tree / "dist", "")
+    assert "hourly" not in [e["id"] for e in entries]
+    assert download_page.context(tree / "public", "", portal._check_files(LISTED))["hourly"] is None
+
+
+def test_hourly_files_reads_the_last_copy_and_never_raises(tmp_path):
+    cache = tmp_path / "hourly_files.json"
+    assert portal.hourly_files(BASE_URL, cache) == {}
+    cache.write_text(json.dumps(LISTED))
+    os.utime(cache, (0, 0))                                   # 古い控え: 読み直せないので、そのまま使う
+    got = portal.hourly_files(BASE_URL + "/", cache)
+    assert got["stations"]["47662"]["years"] == (1996, 2000) and got["stations"]["1098"]["years"] == (1996, 1996)
+    assert portal.hourly_files("", cache) == {}
+    for broken in ("[]", "{}", '{"months": {}, "stations": {}}', "x"):
+        cache.write_text(broken)
+        assert portal.hourly_files(BASE_URL, cache) == {}
+
+
+def test_download_page_links_are_exactly_the_files_in_files_json(tree):
+    import generate
+    listed = portal._check_files(LISTED)
+    build_public(tree)
+    ctx = download_page.context(tree / "public", BASE_URL, listed)
+    html = generate.make_env().get_template("data/download.html").render(
+        page_title="t", nav_active="data", build_year=2026, dl_js_v="0", hourly_base=BASE_URL + "/", **ctx)
+    links = re.findall(rf'href="{re.escape(BASE_URL)}/([^"]+)"', html)
+    assert sorted(links) == sorted(f"months/{m}.nc" for m in LISTED["months"])
+    assert html.count('data-ev="dl_hourly_month_nc"') == 3
+    assert "今あるのは気温（1996〜2000年）、降水量（1997〜1997年）です。" in html
+    rows = {r[0]: r[9:] for r in ctx["stations"]}
+    assert rows == {47662: ["391KB", "1.1MB", "1996〜2000年"], 1098: ["29KB", None, "1996年"]}
+    without = download_page.context(tree / "public", BASE_URL, {})
+    assert without["hourly"] is None and all(r[9:] == [None, None, None] for r in without["stations"])
+
+
+def test_hourly_columns_and_examples_match_the_real_files(tmp_path, monkeypatch, capsys):
+    """export_hourly_files.py で作った物で、変数の表と案内の例（書いたまま）を確かめる。"""
+    netCDF4 = pytest.importorskip("netCDF4")
+    pytest.importorskip("xarray")
+    import urllib.request
+    import test_export_hourly_files as made
+
+    made.make_data(tmp_path / "data")
+    out = made.run(tmp_path)
+    listed = portal._check_files(json.loads((out / "files.json").read_text(encoding="utf-8")))
+    elements = list(portal.hourly_elements(listed))
+    assert set(elements) <= set(datasets.HOURLY_NC_ELEMENTS)
+    want = {c["name"] for c in datasets.hourly_nc_columns(elements)}
+    with netCDF4.Dataset(next((out / "months").glob("*.nc"))) as ds:
+        assert set(ds.variables) == want
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(urllib.request, "urlretrieve",
+                        lambda url, name: Path(name).write_bytes((out / url.removeprefix(BASE_URL + "/")).read_bytes()))
+    months = sorted(listed["months"])
+    july = ([m for m in months if m.endswith("-07")] or months)[-1]
+    fill = {"hourly_base": BASE_URL, "h_station": "47895", "h_ym": july}
+    for x in datasets.by_id("hourly")["examples"]:
+        exec(compile(x["code"].format(**fill), x["title"], "exec"), {})
+    assert "date" in capsys.readouterr().out

@@ -2055,7 +2055,7 @@ def render_data_daily(env: Environment, entry: dict | None) -> None:
     print(f"  [data] {DAILY_URL}/: 頁（年 {len(years)} 本・地点 {len(st)}）")
 
 
-def build_data_download(env: Environment) -> None:
+def build_data_download(env: Environment, listed: dict | None = None) -> None:
     """気象データのダウンロード（/data/download/）と、条件を指定して作る道具（/data/custom/）。
 
     ダウンロードの頁は、配っているファイルを並べる（weatherlib/download_page.py）。あるファイルだけを
@@ -2083,7 +2083,7 @@ def build_data_download(env: Environment) -> None:
     else:
         print("  [data] data/custom/: 地点ごとの CSV がまだ無いので作りません")
 
-    ctx = download_page.context(PUBLIC, datasets.HOURLY_BASE)
+    ctx = download_page.context(PUBLIC, datasets.HOURLY_BASE, listed)
     stations = json.dumps(ctx["stations"], ensure_ascii=False, separators=(",", ":"))
     target = PUBLIC / "data" / "download" / "stations.json"
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -2198,11 +2198,11 @@ def _page_extra(entries: list) -> dict:
             "jsonld": portal.jsonld_text(ld[0] if len(ld) == 1 else ld) if ld else ""}
 
 
-def build_data_portal(env: Environment) -> dict:
+def build_data_portal(env: Environment, listed: dict) -> dict:
     """/data/・各データの .md・llms.txt・catalog.json（定義は weatherlib/datasets.py）。
 
     ファイル作りの後に呼ぶ。数は public/ の実物から数える。戻り値は id → 中身。"""
-    entries = portal.collect(PUBLIC, BASE / "dist", datasets.HOURLY_BASE)
+    entries = portal.collect(PUBLIC, BASE / "dist", datasets.HOURLY_BASE, listed)
     by_id = {e["id"]: e for e in entries}
     data = PUBLIC / "data"
     data.mkdir(parents=True, exist_ok=True)
@@ -2240,7 +2240,7 @@ def build_data_portal(env: Environment) -> dict:
         (data / "normals" / "index.html").unlink(missing_ok=True)
     write("data/index.html", env.get_template("data/index.html").render(
         page_title="気象データの一覧（気温・降水量・平年値・観測所）", entries=entries,
-        by_id=by_id, goals=datasets.GOALS, conventions=datasets.CONVENTIONS,
+        by_id=by_id, goals=portal.goals(entries), conventions=datasets.CONVENTIONS,
         promises=datasets.PROMISES, changes=datasets.CHANGES, citation=datasets.CITATION,
         terms_url=datasets.TERMS_URL, licence=datasets.LICENSE, safety=datasets.NOT_FOR_SAFETY,
         alternates=["data/index.md"], jsonld=portal.jsonld_text(portal.jsonld_catalog(entries)),
@@ -2586,15 +2586,17 @@ def build_data(env: Environment, targets: list) -> None:
     build_data_normals()
     build_data_stations(targets)
     build_data_excel()
+    # R2 の時別の NetCDF と Excel の一覧。読み直すのは 6 時間ごとで、1 回の作成で 1 度だけ
+    listed = portal.hourly_files(datasets.HOURLY_BASE, BASE / "dist" / "hourly_files.json")
     try:
-        entries = build_data_portal(env)
+        entries = build_data_portal(env, listed)
     except Exception as e:
         print(f"  [data] データの入口を作れませんでした（ほかの頁はそのまま出します）: {e!r}")
         entries = {}
         env.globals["has_data"] = (PUBLIC / "data" / "index.html").is_file()
     render_data_amedas(env, amedas, entries.get("amedas-10min"))
     render_data_daily(env, entries.get("daily"))
-    build_data_download(env)
+    build_data_download(env, listed)
 
 
 def main() -> None:

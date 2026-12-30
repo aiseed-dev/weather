@@ -2,6 +2,7 @@
   気象データのダウンロード（/data/download/）。配っているファイルを並べる。リンクは HTML に書く。
   地点・期間を指定して作る道具は /data/custom/。前はこの URL にあったので、その引数が付いていれば送る。
   コンテキスト: weatherlib/download_page.py の context() と dl_js_v・hourly_base
+  全国の 1 時間ごとの値と、地点ごとの時別のボタンは、R2 の files.json が読めたときだけ出る
 #}
 {% extends "_layout.html" %}
 {% set description = "気象庁の観測データ（気温・降水量・日照・平年値）を、月ごと・地点ごとのファイルでダウンロード。Excel と NetCDF。登録は要りません。" %}
@@ -84,6 +85,23 @@
     {% endfor %}
     {% endif %}
 
+    {% if hourly %}
+    <h3>全国の 1 時間ごとの値（NetCDF）</h3>
+    <p>1 つのファイルに全部の地点の 1 か月分が入っています。{{ hourly.have }}</p>
+    <p class="dlp-note">Excel は地点ごとだけです{% if has_station_hourly %}（<a href="#dlp-places">地点ごと</a>へ）{% endif %}。</p>
+    {% for title, years in hourly.decades %}
+    <details>
+        <summary>{{ title }}（{% if years|length > 1 %}{{ years[-1].year }}〜{% endif %}{{ years[0].year }}年）</summary>
+        {% for y in years %}
+        <div class="dlp-year">
+            <strong>{{ y.year }}年</strong><span class="dlp-note">{{ y.note }}{% if y.note %} 地点{% endif %}</span>
+            <div class="dlp-grid">{% for m in y.months %}{{ btn(m.nc, m.m ~ "月", "dl_hourly_month_nc", "") }}{% endfor %}</div>
+        </div>
+        {% endfor %}
+    </details>
+    {% endfor %}
+    {% endif %}
+
     {% if ten_minute %}
     <h3>10 分ごと・毎正時の値（NetCDF）</h3>
     <p>アメダスの全部の地点を、半月ごとのファイルにしたものです。</p>
@@ -100,7 +118,7 @@
 
     {% if stations %}
     <h3 id="dlp-places">地点ごと</h3>
-    <p>地点を探すと、その地点のファイルが出ます。日別値は全期間が 1 つのファイルです（Excel は前の月の終わりまで）。</p>
+    <p>地点を探すと、その地点のファイルが出ます。日別値は全期間が 1 つのファイルです（Excel は前の月の終わりまで）。{% if has_station_hourly %}1 時間ごとの値も、全期間が 1 つのファイルです。{% endif %}</p>
     <input type="search" id="dlp-search" placeholder="地点の名前・よみ・番号" aria-label="地点を探す" autocomplete="off" hidden>
     <div id="dlp-found" aria-live="polite"></div>
     <div id="dlp-station" aria-live="polite"></div>
@@ -124,6 +142,7 @@
         <li>空欄（NetCDF では欠測値）は「観測していない」か「値がない」です。0 ではありません。</li>
         <li>品質が 4 以下の値は観測が足りないので、平均や順位の計算に使わないでください。Excel では赤い文字、NetCDF と Parquet では <code>_q</code> の付く変数です。</li>
         <li>直近の月は、翌月の初めに気象庁の確定値へ置き換わります。</li>
+        {% if hourly_base %}<li>1 時間ごとの値の時刻は日本時間で、その時刻「まで」の値です。24 時は翌日の 0 時です。</li>{% endif %}
     </ul>
     <p>詳しくは{% if pages.daily %} <a href="/data/daily/">日別の観測データ</a>{% endif %}{% if pages.amedas %}・<a href="/data/amedas/">アメダス 10 分値</a>{% endif %}{% if pages.normals %}・<a href="/data/normals/">平年値</a>{% endif %}・<a href="/data/">データの一覧</a>へ。</p>
     {% if pages.custom %}<p>地点・期間・項目を選んで作るときは<a href="/data/custom/">条件を指定して作る</a>へ。</p>{% endif %}

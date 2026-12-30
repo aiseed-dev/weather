@@ -59,6 +59,17 @@
             box.appendChild(daily);
             var hours = el("div");
             box.appendChild(hours);
+            // 時別の NetCDF と Excel（R2）。s[9]〜s[11] = NetCDF の大きさ、Excel の大きさ、期間
+            if (s[9]) {
+                hours.appendChild(el("h4", { text: "1 時間ごとの値（全期間 " + s[11] + "）" }));
+                var files = el("div", { "class": "dlp-files" });
+                var at = HBASE + "stations/" + s[0];
+                if (s[10]) files.appendChild(link(at + ".xlsx", "1 時間ごとの全期間 Excel", s[10], "dl_hourly_station_xlsx", "f-x"));
+                files.appendChild(link(at + ".nc", "1 時間ごとの全期間 NetCDF", s[9], "dl_hourly_station_nc", s[10] ? "f-n" : ""));
+                hours.appendChild(files);
+                return;
+            }
+            // files.json が読めていないか、この地点が無いときは、年ごとの CSV
             loadHourly().then(function (index) {
                 var got = index && index.stations && index.stations[s[0]];
                 if (!got || turn !== shown) return;
