@@ -504,7 +504,7 @@ rsync -a deb2:dev/weather/WeatherStatic/data/hourly_obs/ WeatherStatic/data/hour
 ```
 
 - **上の `r2 sync` は `dist/hourly/` を丸ごと上げるので、これを作ったあとは一緒に上がる。**
-  上げてよいと決まるまでは `--out` で別の場所に作る（1991〜2020 年の気温で約 1.6GB）。
+  上げてよいと決まるまでは `--out` で別の場所に作る（1991〜2020 年の気温で約 1.7GB）。
 - `--years` の外のファイルは、出力の場所から消える。
 - 控えは出力の隣の `.hourly.files.state.json` と `.hourly.files.cache/`（約 0.3GB）。
   消せば全部作り直す。`export_hourly.py` と同じロックなので、同時には動かない。
