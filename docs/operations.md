@@ -495,6 +495,21 @@ rsync -a deb2:dev/weather/WeatherStatic/data/hourly_obs/ WeatherStatic/data/hour
   読めないときは前の控え（`dist/hourly_index.json`）を使う。出したくないときは
   `WEATHER_HOURLY_BASE=` を空で設定する。
 
+**NetCDF と Excel**（`export_hourly_files.py`。設計は `docs/plans/data-pages-2.md` の L-4）。
+同じ入力から `months/{年-月}.nc`・`stations/{地点}.nc`・`stations/{地点}.xlsx` と
+一覧の `files.json` を、同じ `dist/hourly/` に作る。気象庁にもどこにも通信しない。
+
+```bash
+.venv/bin/python WeatherStatic/export_hourly_files.py --years 1991-2020   # 省くと入力の全部
+```
+
+- **上の `r2 sync` は `dist/hourly/` を丸ごと上げるので、これを作ったあとは一緒に上がる。**
+  上げてよいと決まるまでは `--out` で別の場所に作る（1991〜2020 年の気温で約 1.6GB）。
+- `--years` の外のファイルは、出力の場所から消える。
+- 控えは出力の隣の `.hourly.files.state.json` と `.hourly.files.cache/`（約 0.3GB）。
+  消せば全部作り直す。`export_hourly.py` と同じロックなので、同時には動かない。
+- Excel には officework と polars が要る。無ければ NetCDF だけを作る。
+
 ## 資格情報の置き場所（値は書かない）
 
 **分ける軸はサービスではなくマシン。** トークンが漏れる単位はマシンなので、
