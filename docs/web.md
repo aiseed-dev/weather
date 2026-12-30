@@ -67,7 +67,7 @@
 | `/data/normals/` | 1 ＋ 配布ファイル | 平年値 1991–2020（月・年・日）と、時刻別の気温の平年（**当サイトの推定**） | generate（`build_data_normals`、書き出しは export_normals） | 元の平年値が変わったとき |
 | `/data/stations.json`・`.xlsx`・`/data/station/{番号}.json` | 一覧 2 ＋ 地点ごと 約 1,342 | 番号の対応と、1 地点を 1 回で読める JSON | generate（`build_data_stations`、書き出しは export_stations） | 日別値・観測所の情報が変わったとき |
 | `/data/daily/` | 1 ＋ 配布ファイル | **日別の観測データ**（気温・降水・日照、1880 年〜、廃止地点を含む。月ごと・年ごと・地点ごとの NetCDF、年ごとの Parquet、月ごと・地点ごとの Excel） | generate（書き出しは export_dist → export_tables → export_months → export_excel） | ストアの更新時 |
-| `/data/download/` | 1 ＋ `stations.json` | **気象データのダウンロード**。配っているファイル（月ごと・半月ごと・地点ごと・平年値・観測所）をそのまま並べる。リンクは HTML に書き、スクリプトは Excel/NetCDF の切り替えと地点を探すところだけ（`weatherlib/download_page.py`・`assets/js/download-page.js`）。`#station={番号}` でその地点が開く。前にこの URL にあった道具の引数（`?station=` など）が付いていれば `/data/custom/` へ送る | generate（`build_data_download`） | 毎時 |
+| `/data/download/` | 1 ＋ `stations.json` | **気象データのダウンロード**。配っているファイル（月ごと・半月ごと・地点ごと・平年値・観測所）をそのまま並べる。R2 の時別の値は、全国の月ごとの NetCDF（年代ごとに畳む）と、選んだ地点の全期間の Excel・NetCDF（下の「データの入口」の `files.json`）。リンクは HTML に書き、スクリプトは Excel/NetCDF の切り替えと地点を探すところだけ（`weatherlib/download_page.py`・`assets/js/download-page.js`）。`#station={番号}` でその地点が開く。前にこの URL にあった道具の引数（`?station=` など）が付いていれば `/data/custom/` へ送る | generate（`build_data_download`） | 毎時 |
 | `/data/custom/` | 1 | **条件を指定して作る**。地点・期間・項目を選んで Excel を保存する（書き出しは `assets/js/xlsx-write.js`）。気象庁の「過去の気象データ・ダウンロード」の代わり。すべてブラウザの中（`assets/js/data-download.js`）で、読むのは `/data/daily/stations/{code}.csv.gz` だけ。選んだ内容は URL に入る。環境変数 `WEATHER_HOURLY_BASE` に時別の値の置き場（`index.json` と `{code}/{年}.csv.gz`）を入れると「1時間ごと」が出る | generate（`build_data_download`） | 毎時 |
 | `/data/amedas/` | 1 ＋ 配布ファイル | **アメダス 10 分値アーカイブ**（半月ごとの NetCDF・索引・地点一覧） | generate | 10 分 |
 
@@ -126,7 +126,13 @@ schema.org の JSON-LD を作る。`/data/daily/` の例と `amedas-latest.json`
     作らず、ページにもその列を出さない。地点ごとの本は前の月の終わりまで。初回は冊数が多いので何回にも分かれる
 - **配る CSV は持たない**（2026-12-28 にやめた。人が開く物は Excel、プログラムと AI 向けは NetCDF）。
   残っている `daily/stations/{code}.csv.gz` は `/data/custom/` の道具が中で読む物で、案内に出さない。
-  1 時間ごとの値（R2）は、NetCDF と Excel ができるまで CSV を案内する
+  1 時間ごとの値（R2）も NetCDF と Excel を案内する。R2 の CSV は残すが、案内しない（`/data/custom/` の道具が中で読む）
+- **時別の NetCDF と Excel（R2）**は、手元のファイルではなく `{WEATHER_HOURLY_BASE}/files.json` を 6 時間ごとに読んで
+  出す（`portal.hourly_files`。控えは `dist/hourly_files.json`、読めなければ前の控え）。項目・年・地点・大きさは
+  そこから数えるので、R2 に足して上げれば頁に出る。
+  - `files.json` が一度も読めないうちは、前のままの CSV の案内（`datasets.HOURLY_CSV`。くわしいページは `/data/custom/`）
+  - `/data/download/` の地点の欄は、`files.json` に無い地点だけ年ごとの CSV のボタンになる（`index.json` をブラウザが読む）
+  - `WEATHER_HOURLY_BASE=`（空）なら、時別の値はどこにも出さない（`/data/custom/` の「1時間ごと」も出ない）
 - **記録**（`station/{番号}.json` の `records`）は配布の CSV から当サイトが計算する。品質 4 以下は除き、
   使った期間を添える。気象庁の「観測史上」ではないと明記する
 - 平年値の 2 月 29 日は、元に値があるときだけ行を作る
@@ -134,7 +140,7 @@ schema.org の JSON-LD を作る。`/data/daily/` の例と `amedas-latest.json`
   ヘッダをカンマでつなぐ**ので、1 つのファイルに同じヘッダが 2 回付かないように書く（`generate.py` の `HEADERS`）
 - 列や URL を変えるときは、`datasets.py` の `SCHEMA_VERSION` と `CHANGES` を足す
 - 利用の数は、ファイルのリンクと保存ボタンの押下（`data-ev`、kaiseki の出来事 `data`）だけ。ファイルの取得は数えない
-- テストは `tests/site/test_data_portal.py`
+- テストは `tests/site/test_data_portal.py`（時別の変数の表と例は、`export_hourly_files.py` で作った小さな物で確かめる）
 
 ## データの配布（/data/amedas/）
 

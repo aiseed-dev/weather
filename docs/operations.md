@@ -494,9 +494,9 @@ rsync -a deb2:dev/weather/WeatherStatic/data/hourly_obs/ WeatherStatic/data/hour
   なくなる（頁は先頭のバイトで見分けるので読めるが、pandas などは拡張子で展開して失敗する）。
 - バケットは `weather-data`、公開の URL は `https://data.time-j.net/hourly/`（2026-12-28 に上げた）。
   サイトはこの URL を既定で使う（`weatherlib/datasets.py` の `HOURLY_BASE`）。頁の項目・年・地点数は、
-  R2 の `index.json` を 6 時間ごとに読んで数えるので、**足したら上げるだけで頁に出る**。
-  読めないときは前の控え（`dist/hourly_index.json`）を使う。出したくないときは
-  `WEATHER_HOURLY_BASE=` を空で設定する。
+  R2 の `files.json`（NetCDF と Excel。下）と `index.json`（CSV）を 6 時間ごとに読んで数えるので、
+  **足したら上げるだけで頁に出る**。読めないときは前の控え（`dist/hourly_files.json`・`dist/hourly_index.json`）を
+  使う。すぐに出したいときは控えを消して作り直す。出したくないときは `WEATHER_HOURLY_BASE=` を空で設定する。
 
 **NetCDF と Excel**（`export_hourly_files.py`。設計は `docs/plans/data-pages-2.md` の L-4）。
 同じ入力から `months/{年-月}.nc`・`stations/{地点}.nc`・`stations/{地点}.xlsx` と
