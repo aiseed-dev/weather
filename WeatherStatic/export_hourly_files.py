@@ -66,7 +66,10 @@ NC_VARS = {
 }
 TIME_COMMENT = ("Japan Standard Time (UTC+09:00). Each value is for the time or for the hour ending at it. "
                 "時刻は日本時間で、その時刻「まで」の値。24 時は翌日の 00:00。"
-                "xarray などは時刻を UTC に直して表示するので、日本時間にするには 9 時間を足す。")
+                "xarray などは time を UTC に直して読むので、日本時間で選ぶときは time_jst を使う。"
+                "気象庁の 1 日は 1 時から 24 時なので、日ごとにまとめるときは time_jst から 1 時間を引いた日付を使う。")
+TIME_JST_NAME = ("local time in Japan (JST, UTC+09:00), written without an offset; "
+                 "each value is up to (ending at) this time")
 NOTE = ("値は気象庁の時別値。品質情報（_q）は 8 = 正常値、5 = 準正常値、4 = 資料不足値、2 = 疑問値、"
         "1 = 欠測。4 以下の値は統計に入れないこと。欠測は 0 ではない。"
         "temp_homog は気温の均質番号（番号が違う期間は単純に比べられない）")
@@ -134,18 +137,24 @@ def write_netcdf(path: Path, title: str, stations: list[dict], units_from: str, 
             v = ds.createVariable(key, "f4", ("station",), fill_value=np.float32(np.nan))
             v.units = unit
             v[:] = np.array([np.nan if s[key] is None else float(s[key]) for s in stations], np.float32)
-        # 全期間の本では時刻だけで 1MB になるので、時刻も圧縮する
-        v = ds.createVariable("time", "i4", ("time",), zlib=True, complevel=5, shuffle=True,
-                              chunksizes=(chunk[1],))
-        v.units = f"minutes since {units_from}:00+09:00"       # 毎正時の amedas/hourly/ と同じ持ち方
-        v.long_name = "time (end of the hour)"
-        v.comment = TIME_COMMENT
-        v[:] = minutes
+        def put_time(name: str, units: str, long_name: str):
+            # 全期間の本では時刻だけで 1MB になるので、時刻も圧縮する
+            v = ds.createVariable(name, "i4", ("time",), zlib=True, complevel=5, shuffle=True,
+                                  chunksizes=(chunk[1],))
+            v.units = units
+            v.long_name = long_name
+            v[:] = minutes
+            return v
+
+        # time は毎正時の amedas/hourly/ と同じ持ち方。time_jst は同じ時刻を時差を付けずに書いた補助の座標
+        put_time("time", f"minutes since {units_from}:00+09:00", "time (end of the hour)").comment = TIME_COMMENT
+        put_time("time_jst", f"minutes since {units_from.replace('T', ' ')}:00", TIME_JST_NAME)
 
         def put(name: str, typ: str, fill, values: np.ndarray):
             var = ds.createVariable(name, typ, ("station", "time"), fill_value=fill,
                                     zlib=True, complevel=5, shuffle=True, chunksizes=chunk)
             var.set_auto_maskandscale(False)        # 整数のまま素通しで置く
+            var.coordinates = "time_jst"
             var[:, :] = values
             return var
 

@@ -194,6 +194,33 @@ def test_xarray(made):
         assert ds.temp.attrs["units"] == "degC"
 
 
+def test_time_jst(tmp_path):
+    """time_jst は日本時間の座標。日ごとのまとめは、1 時間を引いた日付で気象庁の 1 日（1〜24 時）になる。"""
+    xr = pytest.importorskip("xarray")
+    values = {t: ((i * 37) % 301 / 10 - 10, 8) for i, t in enumerate(hours(1996, 1996))}
+    write_npz(tmp_path / "data", 47895, 1996, 1996, values)
+    out = run(tmp_path)
+    with xr.open_dataset(out / "months" / "1996-07.nc") as ds:
+        assert "time_jst" in ds.coords and ds.time_jst.dims == ("time",)
+        assert str(ds.time_jst.values[0])[:16] == "1996-07-01T01:00"
+        assert str(ds.time_jst.values[-1])[:16] == "1996-08-01T00:00"
+        assert "time_jst" in ds.temp.coords and "time_jst" in ds.temp_q.coords
+        day = ds.swap_dims(time="time_jst").sel(time_jst="1996-07-15")
+        assert [str(t)[:16] for t in day.time_jst.values] == [f"1996-07-15T{h:02d}:00" for h in range(24)]
+
+        temp = ds.temp.isel(station=0)
+        date_of = (temp.time_jst - np.timedelta64(1, "h")).dt.floor("D").rename("day")
+        blocks = temp.values.reshape(31, 24)                  # 1 日 01:00 から 24 時間ずつ
+        for name in ("max", "min"):
+            got = getattr(temp.groupby(date_of), name)()
+            assert str(got.day.values[0])[:10] == "1996-07-01" and got.sizes["day"] == 31
+            np.testing.assert_array_equal(got.values, getattr(blocks, name)(axis=1))
+    with netCDF4.Dataset(out / "stations" / "47895.nc") as ds:
+        assert ds["time_jst"].units == "minutes since 1996-01-01 00:00:00"
+        assert ds["time_jst"].dtype == ds["time"].dtype and ds["time_jst"].filters() == ds["time"].filters()
+        assert np.array_equal(ds["time_jst"][:], ds["time"][:])
+
+
 def snapshot(out: Path) -> dict:
     return {p.relative_to(out).as_posix(): (hashlib.sha256(p.read_bytes()).hexdigest(), p.stat().st_mtime_ns)
             for p in out.rglob("*") if p.is_file()}
