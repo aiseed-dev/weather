@@ -103,6 +103,8 @@ cron が止まっているときや、deb2 を経由せず確かめたいとき�
 8-59/10 * * * * cd $HOME/dev/weather/WeatherStatic && { ../.venv/bin/python fetch_points.py; ../.venv/bin/python fetch_data.py --current-only; ../.venv/bin/python fetch_data.py --points-only && ../.venv/bin/python build_site.py --publish; } >> $HOME/dev/weather/logs/status.log 2>&1
 # 毎時52分: 最新CSV・予報・現在天気 → サイト再生成 → 公開
 52 * * * * cd $HOME/dev/weather/WeatherStatic && { ../.venv/bin/python fetch_data.py && ../.venv/bin/python build_site.py --publish; } >> $HOME/dev/weather/logs/publish.log 2>&1
+# 毎時13分: 世界の天気（time-j.net の都市ページ用）。METAR は毎時、予報は都市ごとに約 5 時間おき（operations-forecast.md）
+13 * * * * cd $HOME/dev/weather/WeatherStatic && ../.venv/bin/python fetch_world.py >> $HOME/dev/weather/logs/world.log 2>&1
 # 日次 1:30: 統計の蓄積（気象庁の 1 時更新の後）
 30 1 * * * cd $HOME/dev/weather/WeatherStatic && ../.venv/bin/python accumulate.py >> $HOME/dev/weather/logs/accumulate.log 2>&1
 # 毎月2日 03:30: 前月分を etrn 確定値で置換

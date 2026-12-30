@@ -336,16 +336,21 @@ correction_log   (logged_at, amedas, date, field, old_value, new_value)
 
 fetch_world.py が生成(2026-07-07 追加)。都市マスターは `master/world_cities.json`
 (**worldtime-web 側の tools/export_world_cities.py が生成**。都市の一次管理は worldtime)。
-出力は `data/world/` → `public/data/world/` に同期する。`public/_headers` の
-`/data/world/*`(`Access-Control-Allow-Origin: *`、max-age=600)は **generate.py が書く**
+fetch_world.py は `data/world/` だけに書き、`public/data/world/` へは **generate.py が毎回写す**
+(中身が変わったものだけ書き、元に無いものは消す。`data/world/` が無ければ何もしない)。
+**パスは全部小文字**(例 `metar/rjtt.json`、`forecast/america/argentina/buenos_aires.json`)。
+サイトは URL を小文字にそろえていて、大文字のファイルは消され、大文字の URL の 301 には CORS が付かない。
+中身の `icao`・`place` と `index.json` の一覧は大文字まじりのままなので、読む側は小文字にして URL を作る。
+`public/_headers` の
+`/data/world/*`(max-age=600。`Access-Control-Allow-Origin: *` は `/data/*` の項)は **generate.py が書く**
 (2026-10-09 まで fetch_world.py が追記していたが、generate.py が毎回 _headers を書き直すため
 公開のたびに消えていた)。www.time-j.net のブラウザが直接 fetch する。
 `master/world_cities.json` は master/ で唯一 git 管理し、sync_to_server.py で deb2 へ送る。
 
-### data/world/forecast/{place}.json(日本以外の全都市 515、ソース中立スキーマ)
+### data/world/forecast/{place を小文字}.json(日本以外の全都市 515、ソース中立スキーマ)
 
 日本域の都市(東京)は **意図的に予報を出さない**(worldtime 側 K12、2026-10-09。気象業務法の線引き)。
-world_cities.json の forecast=false で表現し、fetch_world.py は見ない。
+world_cities.json の forecast=false で表現し、fetch_world.py はその都市を聞かない(残っていたファイルは消す)。
 
 ```json
 {
@@ -362,7 +367,7 @@ world_cities.json の forecast=false で表現し、fetch_world.py は見ない�
 - daily は都市のタイムゾーンで集計(tmin/tmax=instant 気温の min/max、pre=next_1h 優先の降水量合計、sym=現地正午に最も近い時点の symbol_code)。
 - ソース差し替え(Open-Meteo 等)をしても worldtime 側が壊れないよう、met.no 固有の構造は持ち込まない(sym は met.no symbol_code 語彙)。
 
-### data/world/metar/{icao}.json(385局)
+### data/world/metar/{icao を小文字}.json(マスターの局は 382。2026-12-30)
 
 ```json
 {"icao": "RJTT", "time": "…Z", "temp": 23, "dewp": 19, "wdir": 20, "wspd_kt": 10,
@@ -370,15 +375,25 @@ world_cities.json の forecast=false で表現し、fetch_world.py は見ない�
  "flt_cat": "VFR", "raw": "METAR RJTT …", "source": "aviationweather.gov", "fetched": "…"}
 ```
 
-- 通報の無い局(3割弱)はファイルを更新しない(前回値を残す)。初回から通報が無い局はファイル自体が無い → 404 は worldtime 側で許容。
+- 通報の無い局はファイルを更新しない(前回値を残す)。初回から通報が無い局はファイル自体が無い → 404 は worldtime 側で許容。
+- `time` は局が通報した時刻。止まっている局は 1〜2 日前の値が返ることがあるので、古さは読む側が `time` で見る。
 
 ### data/world/index.json
 
 `{"forecast": [place…], "forecast_updated": "…", "metar": [icao…], "metar_updated": "…"}`
 
+- 一覧はファイルがある物の全部(この回に取れた分だけではない)。
+- `forecast_updated`・`metar_updated` は、その種類が 1 つでも取れた(予報は 304 も含む)回の時刻。
+
 ### 運用
 
-- cron(deb2、毎時40分): `fetch_world.py`(全量で約4分、met.no 515リクエスト(0.3秒間隔)+aviationweather 4リクエスト)。公開は既存の `build_site.py --publish`(10分ごと)が public/data/world/ ごと上げる。行は docs/operations-forecast.md の一覧。
-- `generate.py --clean` 後は `fetch_world.py --sync-only` で public/ に再同期する。
+- cron(deb2、毎時 13 分): `fetch_world.py`。行は docs/operations-forecast.md の一覧。公開は既存の `build_site.py --publish`(10分ごと)が運ぶ。
+- METAR は毎回全局(aviationweather 4 リクエスト)。
+- 予報は、最後に確かめてから 5 時間以上たった都市を古い順に 1 回 110 都市まで。まだファイルが無い都市は上限の外(初回は全部で 4 分以上)。
+- met.no の決まり: 応答の `Expires` の前は聞かない。`Last-Modified` を `If-Modified-Since` に付け、304 なら中身はそのまま。間隔 0.3 秒以上、緯度経度は小数 4 桁まで。403・429 はその回の予報をやめる。
+- 1 都市の失敗は前の値を残して次へ。続けて 5 都市失敗したら、その回の予報はやめる。METAR と予報は片方が失敗してももう片方は進める。
+- 都市ごとの控えは `data/world_state.json`、二重起動よけは `data/world.lock`(どちらも公開しない)。
+- 都市マスターから無くなった都市と局のファイルは消す(マスターが読めないか空なら、何も消さずに止まる)。
+- データの一覧(catalog.json・llms.txt・ダウンロードの頁)には載せない(time-j.net のための中継ぎ)。
 
 (data/world/map.json は worldtime の天気地図とともに 2026-10-09 に廃止)
