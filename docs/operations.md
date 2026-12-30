@@ -683,14 +683,16 @@ tgsvr は main PC に転用する予定なので、転用後は観測データ�
 
 ### 控え用の写し（`WeatherStatic/hikae/`）
 
-> **2026-12-28 の時点で、weather は夜の控えに入っていない。** 観測データの写しは、手で取ったもの
-> （下の「手で丸ごと取る」）だけ。控えの機械が写し始めたら、この注を消す。
+2026-12-29 から、`WeatherStatic/` が毎晩 3 時の控えに入っている（除くのは `public/`・`dist/`・
+`.venv/`・`store/weather.sqlite-shm`）。控えの側の手順は aiai の `kanri/backup/docs/manual.adoc` の 3.3。
+控えの機械の中のファイルは、こちらからは見られない。写しができたかは `logs/snapshot.log` と
+`snapshot_store.py --check hikae`、控えが成功したかは aiai の担当の報告で確かめる。
 
 控えの機械は毎晩 3 時に deb2 を読むだけで写す（rsnapshot。deb2 では何も動かせない）。
 `store/` をそのまま写すと、書込の最中の半端な `weather.sqlite`（本体と `-wal` が別の瞬間）や、
 `observations.nc` と `ingest_log` のずれを拾う。そこで 3 時より前に
-`snapshot_store.py` がロックを取ってそろった写しを作り、**控えの機械は `store/` の
-代わりに `hikae/` を写す**。`data/`・`master/`・`public_amedas/` は書込が
+`snapshot_store.py` がロックを取ってそろった写しを作る。控えには `store/` も入るが、
+**戻すときは `store/` の写しを使わず、`hikae/` の写しを使う**。`data/`・`master/`・`public_amedas/` は書込が
 写して rename なので、そのまま写してよい。
 
 | `hikae/` の中身 | |
