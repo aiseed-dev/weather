@@ -284,8 +284,12 @@ def ranges(years: list[int]) -> list[list[int]]:
     return out
 
 
-def build_station(code: int, name: str, paths: list[Path], out: Path) -> dict:
-    """1 地点を読んで、年ごとのファイルを書く（子プロセスで動く）。"""
+def read_station(paths: list[Path]) -> tuple[int, int, dict[str, tuple], set[str]]:
+    """1 地点の入力を読んで、1 時間ごとの配列にする（export_hourly_files.py も使う）。
+
+    戻り値は（最初の年, 最後の年, {項目: (値, 品質, 均質)}, 知らない項目の見出し）。
+    配列の先頭は最初の年の 1 月 1 日 01:00。値は ×10 の整数（風向は DIRECTIONS の番号）。
+    """
     spans = [span_of(p) for p in paths]
     y0, y1 = min(a for a, _ in spans), max(z for _, z in spans)
     base = date(y0, 1, 1).toordinal()
@@ -304,6 +308,13 @@ def build_station(code: int, name: str, paths: list[Path], out: Path) -> dict:
             take = (v != FILL) | (q > 0)        # 何も言っていない時刻は、前の入力を残す
             for dst, src in zip(arrays[eid], (v, q, h)):
                 dst[pos[take]] = src[take]
+    return y0, y1, arrays, unknown
+
+
+def build_station(code: int, name: str, paths: list[Path], out: Path) -> dict:
+    """1 地点を読んで、年ごとのファイルを書く（子プロセスで動く）。"""
+    y0, y1, arrays, unknown = read_station(paths)
+    base = date(y0, 1, 1).toordinal()
 
     folder = out / str(code)
     have: dict[str, list[int]] = {}
@@ -341,15 +352,30 @@ def log(msg: str) -> None:
     print(msg, flush=True)
 
 
-def station_names(data: Path, given: Path | None) -> dict[int, str]:
-    """公開している stations.json の名前。fetch_obsdl が取った控えがあれば、通信しない。"""
+def lock_out(out: Path):
+    """出力の場所のロック。取れなければ None（ほかの書き出しが動いている）。"""
+    lock = open(out.with_name(f".{out.name}.lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        lock.close()
+        return None
+    return lock
+
+
+def station_list(data: Path, given: Path | None) -> list[dict]:
+    """公開している stations.json の地点。fetch_obsdl が取った控えがあれば、通信しない。"""
     path = given or data / "obsdl" / "_stations.json"
     if given or path.is_file():
         st = json.loads(path.read_text(encoding="utf-8"))["stations"]
     else:
         import fetch_obsdl
         st = fetch_obsdl.stations()
-    return {int(s["code"]): s["name"] for s in st}
+    return st
+
+
+def station_names(data: Path, given: Path | None) -> dict[int, str]:
+    return {int(s["code"]): s["name"] for s in station_list(data, given)}
 
 
 def export(data: Path, out: Path, names: dict[int, str], jobs: int) -> int:
@@ -361,10 +387,8 @@ def export(data: Path, out: Path, names: dict[int, str], jobs: int) -> int:
         log(f"時別の入力がありません（{data}）。何も変えません")
         return 1
     out.mkdir(parents=True, exist_ok=True)
-    lock = open(out.with_name(f".{out.name}.lock"), "w")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
+    lock = lock_out(out)
+    if lock is None:
         log("ほかの export_hourly が動いています。二重には動かしません")
         return 1
     for tmp in out.glob("**/.*.tmp"):          # 前に途中で止められた残り
