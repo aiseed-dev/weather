@@ -389,7 +389,7 @@ world_cities.json の forecast=false で表現し、fetch_world.py はその都�
 
 - cron(deb2、毎時 13 分): `fetch_world.py`。行は docs/operations-forecast.md の一覧。公開は既存の `build_site.py --publish`(10分ごと)が運ぶ。
 - METAR は毎回全局(aviationweather 4 リクエスト)。
-- 予報は、最後に確かめてから 5 時間以上たった都市を古い順に 1 回 110 都市まで。まだファイルが無い都市は上限の外(初回は全部で 4 分以上)。
+- 予報は、最後に確かめてから 5 時間以上たった都市を古い順に 1 回 110 都市まで。まだファイルが無い都市は上限の外(初回は全部なので 10 分ほど)。
 - met.no の決まり: 応答の `Expires` の前は聞かない。`Last-Modified` を `If-Modified-Since` に付け、304 なら中身はそのまま。間隔 0.3 秒以上、緯度経度は小数 4 桁まで。403・429 はその回の予報をやめる。
 - 1 都市の失敗は前の値を残して次へ。続けて 5 都市失敗したら、その回の予報はやめる。METAR と予報は片方が失敗してももう片方は進める。
 - 都市ごとの控えは `data/world_state.json`、二重起動よけは `data/world.lock`(どちらも公開しない)。
