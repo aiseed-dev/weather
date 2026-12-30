@@ -506,6 +506,8 @@ rsync -a deb2:dev/weather/WeatherStatic/data/hourly_obs/ WeatherStatic/data/hour
 .venv/bin/python WeatherStatic/export_hourly_files.py --years 1991-2020   # 省くと入力の全部
 ```
 
+- 2026-12-30 に、1991〜2020 年の気温（2,183 個、1.66GB）を `weather-data/hourly/` に上げた（本人の了解）。
+  手元の元は `~/.local/share/weather-work/hourly/out/hourly/`。足すときは同じ `--out` で作り直してから上げる。
 - **上の `r2 sync` は `dist/hourly/` を丸ごと上げるので、これを作ったあとは一緒に上がる。**
   上げてよいと決まるまでは `--out` で別の場所に作る（1991〜2020 年の気温で約 1.7GB）。
 - `--years` の外のファイルは、出力の場所から消える。
