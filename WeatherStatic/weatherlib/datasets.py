@@ -79,7 +79,7 @@ CONVENTIONS = {
         "10 分値と amedas-latest.json の鍵はこちらです。移転などで変わることがあるので、長い期間の統計には"
         f" station_code を使います。対応は {data_url('stations.json')} にあります。"),
     "missing": ("値がないところは、NetCDF では欠測値（_FillValue）、Excel では空欄、Parquet・JSON では null です。"
-                "0 ではありません。1 時間ごとの CSV では空欄です。"),
+                "0 ではありません。"),
     "quality": (
         "日別値の品質（_q の列）: 8 = 正常値、5 = 準正常値、4 = 資料不足値。4 以下は、平均や順位の計算から"
         "外します（_q が空欄の値は使えます）。10 分値の _q は意味が違い、0 が正常です。"),
@@ -95,7 +95,8 @@ GOALS = (
     ("1 つの地点の昔の気温・降水量を調べる", "daily", "地点ごとの NetCDF（stations/{code}.nc）・Excel（{code}.xlsx）"),
     ("ある月の全国の地点を比べる", "daily", "月ごとの NetCDF（months/{yyyy}-{mm}.nc）・Excel"),
     ("ある 1 年の全国の地点を比べる", "daily", "年ごとの NetCDF（years/{year}.nc）・Parquet"),
-    ("1 時間ごとの値を調べる", "hourly", "地点 × 年の CSV（{code}/{year}.csv.gz）"),
+    ("1 時間ごとの値を調べる", "hourly",
+     "地点ごとの NetCDF（stations/{code}.nc）・Excel（{code}.xlsx）、全国は月ごとの NetCDF（months/{yyyy}-{mm}.nc）"),
     ("平年と比べる（平年差を出す）", "normals", "normals.nc・daily.parquet を station_code で結ぶ"),
     ("時刻ごとの平年（当サイトの推定）と比べる", "normals-hourly", "hourly.parquet"),
     ("この 9 日より前の 10 分値を見る", "amedas-10min", "半月ごとの NetCDF"),
@@ -475,28 +476,101 @@ DATASETS = (
         ),
     },
     {
-        # 時別値は R2 にある（HOURLY_BASE）。項目ごとの年と地点数は、置いた index.json から数える（portal.py）
-        "id": "hourly", "title": "1 時間ごとの観測値", "page": "data/custom/", "md": "data/hourly.md",
-        "summary": "気象庁の 1 時間ごとの値（地点 × 年の CSV）。項目と年は順に増やしている途中で、まだ無い項目の列は空欄。",
+        # 時別値は R2 にある（HOURLY_BASE）。項目ごとの年と地点数・大きさは、置いた files.json から数える（portal.py）。
+        # files.json が一度も読めないサーバーでは、下の HOURLY_CSV で上書きする
+        "id": "hourly", "title": "1 時間ごとの観測値", "page": "data/download/", "md": "data/hourly.md",
+        "summary": "気象庁の 1 時間ごとの値。全国の月ごとの NetCDF と、地点ごとの全期間の NetCDF・Excel。項目と年は順に増やしている途中。",
         "update": "取り込みが進むたび",
         "source": "気象庁「過去の気象データ・ダウンロード」の時別値",
-        "processing": "形式の変換と、地点 × 年の分割。",
+        "processing": "形式の変換と、月ごと・地点ごとの集約。",
         "citation": CITATION.format(what="時別の観測データ"),
-        "columns": (),        # export_hourly.py の column_docs() から（portal.py）
+        "columns": (),        # hourly_nc_columns()。ある項目だけ（portal.py）
+        "task": ("ある地点の 1 時間ごとの値を見る → hourly の stations/{code}.nc（全期間）。ある時刻の全国は "
+                 "months/{yyyy}-{mm}.nc（URL は「1 時間ごとの観測値」の項）。日本時間は time_jst。あるファイルは files.json"),
         "notes": (
-            "どの地点・項目に何年の値があるかは index.json を見てください。",
-            "time はその時刻「まで」です。降水量と日照は前 1 時間の合計です。",
+            "どの地点・月のファイルがあるかは files.json を見てください。",
+            "時刻は日本時間で、その時刻「まで」の値です。24 時は翌日の 0 時です。降水量と日照は前 1 時間の合計です。",
+            "xarray は time を UTC に直して読みます。日本時間で選ぶときは time_jst を使ってください。",
+            "気象庁の 1 日は 1 時から 24 時です。日ごとにまとめるときは、time_jst から 1 時間を引いた日付を使います。",
             "品質（_q）が 4 以下の値は統計に使わないでください。",
         ),
         "examples": (
-            {"title": "pandas で 1 地点の 1 年を読む", "lang": "python", "code":
-                'import pandas as pd\n\n'
-                '# このドメインは User-Agent の指定が要らない\n'
-                'df = pd.read_csv("{hourly_base}/{code}/{hourly_year}.csv.gz", parse_dates=["time"])\n'
-                'print(df[["time", "temp", "temp_q"]].head())'},
+            {"title": "xarray で、1 地点の全期間から日最高気温を作る", "lang": "python", "code":
+                'import urllib.request\nimport numpy as np\nimport xarray as xr\n\n'
+                '# このドメインは User-Agent の指定が要らない。丸ごと取ってから開く\n'
+                'urllib.request.urlretrieve("{hourly_base}/stations/{h_station}.nc", "{h_station}-hourly.nc")\n'
+                'ds = xr.open_dataset("{h_station}-hourly.nc").isel(station=0)\n'
+                'day = (ds["time_jst"] - np.timedelta64(1, "h")).dt.floor("D")   # 1 日は 1 時から 24 時\n'
+                't = ds["temp"].where(ds["temp_q"] >= 5)                        # 品質 5 以上だけ\n'
+                'tmax = t.groupby(day.rename("date")).max()\n'
+                '# 正時の値の最高なので、気象庁の日最高気温より低いことがある\n'
+                'print(tmax.to_series().tail().round(1))'},
+            {"title": "xarray で、ある時刻の気温が高い 5 地点を出す", "lang": "python", "code":
+                'import urllib.request\nimport xarray as xr\n\n'
+                'urllib.request.urlretrieve("{hourly_base}/months/{h_ym}.nc", "{h_ym}.nc")\n'
+                'ds = xr.open_dataset("{h_ym}.nc")                              # 全地点 × 1 か月\n'
+                'one = ds.swap_dims(time="time_jst").sel(time_jst="{h_ym}-15T14:00")   # 日本時間\n'
+                't = one["temp"].where(one["temp_q"] >= 5)\n'
+                'for i, v in t.to_series().nlargest(5).items():\n'
+                '    print(ds["station_name"].values[i], round(float(v), 1))'},
         ),
     },
 )
+
+# files.json がまだ読めないときの「1 時間ごとの観測値」（地点 × 年の CSV。/data/custom/ の道具が読む物）
+HOURLY_CSV = {
+    "page": "data/custom/",
+    "summary": "気象庁の 1 時間ごとの値（地点 × 年の CSV）。項目と年は順に増やしている途中で、まだ無い項目の列は空欄。",
+    "processing": "形式の変換と、地点 × 年の分割。",
+    "goal": "地点 × 年の CSV（{code}/{year}.csv.gz）",
+    "task": ("ある地点の 1 時間ごとの気温を見る → hourly/{code}/{year}.csv.gz（URL は「1 時間ごとの観測値」の項）。"
+             "年の範囲は index.json で確かめる"),
+    "fetch_note": "1 時間ごとの値の .csv.gz は、gzip 圧縮の CSV（UTF-8）です。",
+    "notes": (
+        "どの地点・項目に何年の値があるかは index.json を見てください。",
+        "time はその時刻「まで」です。降水量と日照は前 1 時間の合計です。",
+        "値がないところは、CSV では空欄です。",
+        "品質（_q）が 4 以下の値は統計に使わないでください。",
+    ),
+    "examples": (
+        {"title": "pandas で 1 地点の 1 年を読む", "lang": "python", "code":
+            'import pandas as pd\n\n'
+            '# このドメインは User-Agent の指定が要らない\n'
+            'df = pd.read_csv("{hourly_base}/{code}/{hourly_year}.csv.gz", parse_dates=["time"])\n'
+            'print(df[["time", "temp", "temp_q"]].head())'},
+    ),
+}
+
+# 時別の NetCDF の項目: (意味, 単位)。export_hourly_files.py の変数と合うことを試験する
+HOURLY_NC_ELEMENTS = {
+    "temp": ("気温", "℃"), "precip": ("前 1 時間の降水量", "mm"), "sun": ("前 1 時間の日照時間", "時間"),
+    "wind_speed": ("風速（その時刻までの 10 分間の平均）", "m/s"), "wind_dir": ("風向（16 方位の番号と静穏。名前は flag_meanings）", ""),
+    "humidity": ("相対湿度", "%"), "pressure": ("現地気圧", "hPa"),
+}
+
+
+def hourly_nc_columns(elements: list[str]) -> list[dict]:
+    """時別の NetCDF の変数の表。elements は、ファイルにある項目。"""
+    out = [
+        _col("station_code", "地点番号（次元は station）", type_="int32", missing="なし"),
+        _col("station_name", "地点の名前", type_="string", missing="なし"),
+        _col("lat", "緯度", "度", "float32"), _col("lon", "経度", "度", "float32"), _col("alt", "標高", "m", "float32"),
+        _col("time", "時刻（日本時間、時差 +09:00 つき。その時刻「まで」の値）", type_="int32", missing="なし"),
+        _col("time_jst", "同じ時刻を日本時間のまま時差なしで書いた補助の座標。24 時は翌日の 00:00",
+             type_="int32", missing="なし"),
+    ]
+    for eid in elements:
+        if eid not in HOURLY_NC_ELEMENTS:
+            continue
+        meaning, unit = HOURLY_NC_ELEMENTS[eid]
+        number = eid == "wind_dir"
+        out.append(_col(eid, meaning, unit, "int16" if number else "int16（倍率 0.1）", "欠測値（_FillValue）"))
+        out.append(_col(f"{eid}_q", f"{meaning.split('（')[0]}の品質（8 = 正常値、5 = 準正常値、4 以下は使わない）",
+                        type_="int8", missing="欠測値（_FillValue）"))
+        if eid == "temp":
+            out.append(_col("temp_homog", "気温の均質番号（番号が違う期間は単純に比べられない）", type_="int8",
+                            missing="欠測値（_FillValue）"))
+    return out
 
 
 def by_id(dataset_id: str) -> dict:

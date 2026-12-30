@@ -256,25 +256,75 @@ HOURLY_JA = {"temp": "気温", "precip": "降水量", "sun": "日照時間", "wi
 HOURLY_INDEX_AGE = 6 * 3600      # R2 の index.json を読み直す間隔（秒）
 
 
-def hourly_index(base: str, cache: Path) -> dict | None:
-    """R2 に置いた index.json。読めないときは前の控え、それも無ければ None（頁は出す）。
+def _r2_copy(url: str, cache: Path, check, what: str):
+    """R2 に置いた一覧の控えを返す。HOURLY_INDEX_AGE より古ければ読み直し、読めないときは前の控え。
+    それも無ければ None。check が例外を出す中身は、控えに入れない。
 
     作る機械と上げる機械が違うので、手元のファイルではなく、実際に配っているものを読む。"""
-    if not base:
-        return None
     if not cache.is_file() or time.time() - cache.stat().st_mtime > HOURLY_INDEX_AGE:
         try:
-            req = urllib.request.Request(f"{base}/index.json", headers={"User-Agent": "weather-site-build"})
+            req = urllib.request.Request(url, headers={"User-Agent": "weather-site-build"})
             with urllib.request.urlopen(req, timeout=8) as r:
                 raw = r.read()
-            json.loads(raw)["stations"]
+            check(json.loads(raw))
             cache.parent.mkdir(parents=True, exist_ok=True)
             tmp = cache.with_name(f".{cache.name}.tmp")
             tmp.write_bytes(raw)
             os.replace(tmp, cache)
-        except (OSError, ValueError, KeyError) as e:
-            print(f"  [data] 時別の一覧を読めませんでした（前の控えを使います）: {e!r}")
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+            print(f"  [data] 時別の{what}を読めませんでした（前の控えを使います）: {e!r}")
     return _json(cache)
+
+
+def hourly_index(base: str, cache: Path) -> dict | None:
+    """R2 の index.json（CSV の、地点・項目ごとの年の範囲）。読めなければ None（頁は出す）。"""
+    if not base:
+        return None
+    return _r2_copy(f"{base}/index.json", cache, lambda j: j["stations"], "一覧")
+
+
+def _check_files(raw) -> dict:
+    """files.json（export_hourly_files.py）から、頁に使える所だけを取り出す。使える物が無ければ例外。"""
+    months = {}
+    for ym, v in raw["months"].items():
+        if re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", ym) and isinstance(v.get("bytes"), int):
+            months[ym] = {"bytes": v["bytes"], "elements": {
+                e: n for e, n in v.get("elements", {}).items() if isinstance(n, int)}}
+    stations = {}
+    for code, v in raw["stations"].items():
+        if code.isdigit() and isinstance(v.get("nc"), int):
+            # last は「その時刻まで」の値の時刻なので、1 月 1 日 00:00 は前の年
+            last = datetime.fromisoformat(v["last"]) - timedelta(hours=1)
+            xlsx = v.get("xlsx")
+            stations[code] = {"nc": v["nc"], "xlsx": xlsx if isinstance(xlsx, int) else None,
+                              "years": (datetime.fromisoformat(v["first"]).year, last.year)}
+    if not months or not stations:
+        raise ValueError("ファイルが 1 つもありません")
+    return {"months": months, "stations": stations}
+
+
+def hourly_files(base: str, cache: Path) -> dict:
+    """R2 に置いた NetCDF と Excel の一覧。base が空か、一度も読めていなければ {}（CSV の案内のまま）。"""
+    base = base.rstrip("/")
+    if not base:
+        return {}
+    raw = _r2_copy(f"{base}/files.json", cache, _check_files, "ファイルの一覧")
+    try:
+        return _check_files(raw)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return {}
+
+
+def hourly_elements(files: dict) -> dict[str, tuple[int, int, int]]:
+    """NetCDF にある項目 → (最初の年, 最後の年, いちばん多い月の地点数)。datasets の順。"""
+    got: dict[str, tuple[int, int, int]] = {}
+    for ym, v in files["months"].items():
+        y = int(ym[:4])
+        for e, n in v["elements"].items():
+            y0, y1, most = got.get(e, (y, y, 0))
+            got[e] = (min(y0, y), max(y1, y), max(most, n))
+    order = list(HOURLY_JA)
+    return {e: got[e] for e in sorted(got, key=lambda e: order.index(e) if e in order else len(order))}
 
 
 def hourly_facts(index: dict | None) -> list[tuple[str, str]]:
@@ -295,10 +345,48 @@ def hourly_facts(index: dict | None) -> list[tuple[str, str]]:
     return out
 
 
+def _hourly_family(base: str, rel: str, sizes: dict, example: str, desc: str, fmt: str) -> dict:
+    """R2 にある同じ形のファイルの集まり。sizes は 鍵（年月・地点番号）→ 大きさ。"""
+    template = rel.replace("*", "{yyyy}-{mm}" if rel.startswith("months/") else "{code}")
+    biggest = max(sizes.values())
+    return {"description": desc, "url_template": f"{base}/{template}",
+            "example": f"{base}/{rel.replace('*', example)}", "example_bytes": sizes[example], "format": fmt,
+            "count": len(sizes), "bytes_max": biggest, "size": f"{len(sizes):,} 本、1 本は最大 {size_text(biggest)}"}
+
+
+def _hourly_netcdf(base: str, ctx: dict) -> dict:
+    listed = ctx["hourly_files"]
+    months, stations = listed["months"], listed["stations"]
+    elements = hourly_elements(listed)
+    xlsx = {c: s["xlsx"] for c, s in stations.items() if s["xlsx"]}
+    files = [
+        _hourly_family(base, "months/*.nc", {k: v["bytes"] for k, v in months.items()}, ctx["h_ym"],
+                       "月ごと（全地点 × 1 か月）", "NetCDF"),
+        _hourly_family(base, "stations/*.nc", {c: s["nc"] for c, s in stations.items()}, ctx["h_station"],
+                       "地点ごと（1 地点 × 全期間）", "NetCDF"),
+    ]
+    if xlsx:
+        ex = ctx["h_station"] if ctx["h_station"] in xlsx else min(xlsx, key=int)
+        files.append(_hourly_family(base, "stations/*.xlsx", xlsx, ex, "地点ごと（人が開く用）", "Excel"))
+    files += [
+        {"description": "どのファイルがあるか（大きさ・期間・項目ごとの地点の数）", "url": f"{base}/files.json",
+         "format": "JSON", "size": ""},
+        {"description": "地点・項目ごとの、値がある年の範囲", "url": f"{base}/index.json", "format": "JSON", "size": ""}]
+    facts = [(HOURLY_JA.get(e, e), f"{y0}〜{y1} 年、{n:,} 地点") for e, (y0, y1, n) in elements.items()]
+    first = min((y0 for y0, _, _ in elements.values()), default=None)
+    last = max((y1 for _, y1, _ in elements.values()), default=None)
+    return {"files": files, "facts": facts + [("地点ごとのファイル", f"{len(stations):,} 地点")],
+            "stations": len(stations), "columns": datasets.hourly_nc_columns(list(elements)), "sample": None,
+            **({"period": f"{first}-01-01/{last}-12-31"} if first else {})}
+
+
 def _hourly(data: Path, ctx: dict) -> dict | None:
     base = ctx["hourly_base"]
     if not base:
         return None
+    if ctx["hourly_files"]:
+        return _hourly_netcdf(base, ctx)
+    # files.json がまだ一度も読めていない: CSV の案内
     try:
         import export_hourly
         columns = export_hourly.column_docs()
@@ -316,7 +404,7 @@ _COLLECT = {"daily": _daily, "normals": _normals, "normals-hourly": _normals_hou
             "amedas-10min": _amedas, "latest": _latest, "stations": _stations, "hourly": _hourly}
 
 
-def context(public: Path, dist: Path, hourly_base: str) -> dict:
+def context(public: Path, dist: Path, hourly_base: str, listed: dict | None = None) -> dict:
     """例のコードに入れる実物の値（地点番号・年・ファイル）。"""
     data = public / "data"
     csvs = sorted(p.name[:-7] for p in (data / "daily" / "stations").glob("*.csv.gz"))
@@ -328,14 +416,20 @@ def context(public: Path, dist: Path, hourly_base: str) -> dict:
     complete = [y for y in years if y <= year]
     nm = _json(dist / "normals" / "meta.json")
     index = hourly_index(hourly_base.rstrip("/"), dist / "hourly_index.json")
+    if listed is None:
+        listed = hourly_files(hourly_base, dist / "hourly_files.json")
+    hs, hm = (listed or {}).get("stations", {}), sorted((listed or {}).get("months", {}))
+    # 時別の例の地点と月: 東京と、いちばん新しい 7 月（無ければ、あるうちの最初の地点・最新の月）
+    h_station = "47662" if "47662" in hs else min(hs, key=int, default="")
+    h_ym = ([m for m in hm if m.endswith("-07")] or hm or [""])[-1]
     am = _json(data / "amedas" / "index.json") or {}
     archive = sorted(am.get("archive", []), key=lambda a: a["start"])
     am_st = (_json(data / "amedas" / "station" / "index.json") or {}).get("stations", {})
     # 月ごとのファイルの例: 上の年の 7 月。無ければ、あるうちでいちばん新しい月
     months = sorted(p.stem for p in (data / "daily" / "months").glob("*.nc"))
     month = f"{year}-07" if f"{year}-07" in months or not months else months[-1]
-    listed = (_json(data / "stations.json") or {}).get("stations", [])
-    pref = next((s.get("pref") for s in listed if s.get("station_code") == code), None) or "東京都"
+    observed = (_json(data / "stations.json") or {}).get("stations", [])
+    pref = next((s.get("pref") for s in observed if s.get("station_code") == code), None) or "東京都"
     return {
         "month": month, "pref": pref,
         "data": datasets.DATA_BASE, "code": code, "year": year,
@@ -345,20 +439,23 @@ def context(public: Path, dist: Path, hourly_base: str) -> dict:
         "amedas_no": "44132" if "44132" in am_st or not am_st else sorted(am_st)[0],
         "normals_meta": nm, "stations_meta": _json(dist / "stations" / "meta.json"),
         "hourly_base": hourly_base.rstrip("/"), "hourly_index": index,
+        "hourly_files": listed if hourly_base else {}, "h_station": h_station, "h_ym": h_ym,
         "hourly_year": next((spans[-1][1] for spans in ((index or {}).get("stations", {})
                              .get(str(code)) or {}).values() if spans), 2020),
     }
 
 
-def collect(public: Path, dist: Path, hourly_base: str = "") -> list[dict]:
+def collect(public: Path, dist: Path, hourly_base: str = "", listed: dict | None = None) -> list[dict]:
     """出せるデータセットの一覧（定義 ＋ 実物の数）。頁も catalog も llms.txt も、これから作る。"""
-    ctx = context(public, dist, hourly_base)
+    ctx = context(public, dist, hourly_base, listed)
     data = public / "data"
     out = []
     for d in datasets.DATASETS:
         real = _COLLECT[d["id"]](data, ctx)
         if not real:
             continue
+        if d["id"] == "hourly" and not ctx["hourly_files"]:
+            d = {**d, **datasets.HOURLY_CSV}
         e = {k: d[k] for k in ("id", "title", "summary", "update", "processing", "citation")}
         e["source"] = {"name": d["source"], "url": datasets.SOURCE_URL}
         e["page"] = f"{datasets.SITE_ORIGIN}/{d['page']}"
@@ -373,12 +470,19 @@ def collect(public: Path, dist: Path, hourly_base: str = "") -> list[dict]:
         if d["id"] == "stations":
             e["json_fields"] = [{"name": n, "meaning": m} for n, m in datasets.STATION_JSON_FIELDS]
         e.update(real)
+        e.update({k: d[k] for k in ("goal", "task", "fetch_note") if k in d})
         out.append(e)
     # 例が指すファイルが無いデータセットの例は出さない（平年値の Parquet が無いサーバーなど）
     have = {f["path"] for e in out for f in e["files"] if f.get("path")}
     for e in out:
         e["examples"] = [x for x in e["examples"] if _example_ok(x["code"], public, have)]
     return out
+
+
+def goals(entries: list[dict]) -> list[tuple]:
+    """「目的からファイルを選ぶ」の表。データセットの側に goal があれば、そちらの文にする。"""
+    own = {e["id"]: e["goal"] for e in entries if e.get("goal")}
+    return [(want, i, own.get(i, file)) for want, i, file in datasets.GOALS]
 
 
 def _example_ok(code: str, public: Path, have: set) -> bool:
@@ -509,6 +613,10 @@ def _url_patterns(entries: list[dict], data: Path) -> list[str]:
     normals = data / "normals" / "normals.nc"
     if any(e["id"] == "normals" for e in entries) and normals.is_file():
         rows.append(f"- 全地点の平年値: {datasets.data_url('normals/normals.nc')} （{size_text(normals.stat().st_size)}）")
+    for what, suffix in (("全地点の 1 時間ごとの値 × 1 か月", "/months/{yyyy}-{mm}.nc"),
+                         ("1 地点の 1 時間ごとの値 × 全期間", "/stations/{code}.nc")):
+        rows += [f"- {what}: {url} （例 {f['example']} 、{size_text(f['example_bytes'])}）"
+                 for url, f in have.items() if url.endswith(suffix) and "example_bytes" in f]
     rows = [r for r in rows if r]
     if not rows:
         return []
@@ -536,7 +644,7 @@ def llms_txt(entries: list[dict], public: Path) -> str:
             '`storage_options={"User-Agent": "my-analysis"}` を付けてください（urllib は headers に指定）。',
             "- weather.time-j.net は Range（部分取得）に対応していません。ファイルは丸ごと取ります。",
             "- NetCDF は丸ごと取ってから、xarray などで開きます。単位・欠測・出典はファイルの中にあります。",
-            "- 1 時間ごとの値の .csv.gz は、gzip 圧縮の CSV（UTF-8）です。", ""]
+            *(f"- {by[i]['fetch_note']}" for i in by if by[i].get("fetch_note")), ""]
 
     if "stations" in by:
         ex = []
@@ -572,6 +680,10 @@ def llms_txt(entries: list[dict], public: Path) -> str:
             if late:
                 out.append(f"- 注意: 次の項目は、最近の値しか無い地点があります: {late}。")
             out.append("- 変数（NetCDF）: tmax, tmin, tavg, precip, sun, *_q（品質）。次元は station と time。Parquet の列も同じ名前")
+        if e["id"] == "hourly" and any(c["name"] == "time_jst" for c in e["columns"]):
+            names = ", ".join(c["name"] for c in e["columns"] if c["name"] not in (
+                "station_code", "station_name", "lat", "lon", "alt", "time", "time_jst"))
+            out.append(f"- 変数（NetCDF）: {names}。次元は station と time。日本時間は time_jst（time は UTC に直して読まれる）")
         if e["id"] == "normals":
             out.append("- 変数（NetCDF）: tavg・tmax・tmin・precip・sun に _month・_year・_day を付けた名前（tavg_month など）")
         out.append("")
@@ -581,8 +693,7 @@ def llms_txt(entries: list[dict], public: Path) -> str:
         tasks.append("ある地点の日ごとの値・日数を数える → daily/stations/{code}.nc を読み、time で絞る。"
                      "「35℃を超えた」は tmax > 35、猛暑日（35℃以上）は tmax >= 35")
     if "hourly" in by:
-        tasks.append("ある地点の 1 時間ごとの気温を見る → hourly/{code}/{year}.csv.gz（URL は「1 時間ごとの観測値」の項）。"
-                     "年の範囲は index.json で確かめる")
+        tasks.append(by["hourly"]["task"])
     if "daily" in by and "normals" in by:
         tasks.append("ある年の月平均を平年と比べる → daily の tavg を月ごとに平均し、normals/normals.nc の"
                      "同じ地点の tavg_month と引き算する")
