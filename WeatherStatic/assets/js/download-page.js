@@ -92,7 +92,9 @@
         if (!q) { out.textContent = ""; return; }
         load().then(function (rows) {
             if (q !== search.value.trim()) return;
-            var hit = rows.filter(function (s) { return s[1].indexOf(q) >= 0 || s[2].indexOf(q) >= 0 || s[3].indexOf(q) === 0 || String(s[0]) === q; });
+            // よみはカタカナで入っているので、ひらがなで探しても見つかるようにする
+            var kana = q.replace(/[ぁ-ゖ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); });
+            var hit = rows.filter(function (s) { return s[1].indexOf(q) >= 0 || s[2].indexOf(kana) >= 0 || s[3].indexOf(q) === 0 || String(s[0]) === q; });
             hit.sort(function (a, b) { return b[4] - a[4] || (b[1] === q) - (a[1] === q); });
             out.textContent = "";
             hit.slice(0, 30).forEach(function (s) {
@@ -104,7 +106,7 @@
                 });
                 out.appendChild(b);
             });
-            if (!hit.length) out.textContent = "見つかりません。名前か、よみ（カタカナ）か、地点番号で探せます。";
+            if (!hit.length) out.textContent = "見つかりません。名前か、よみか、地点番号で探せます。";
             else if (hit.length > 30) out.appendChild(el("span", { "class": "dlp-note", text: "ほか " + (hit.length - 30) + " 地点" }));
         }).catch(function () {});
     }

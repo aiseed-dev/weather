@@ -37,10 +37,12 @@ def data_url(rel: str) -> str:
     return f"{DATA_BASE}/{rel}"
 
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 SITE_NAME = "個人開発気象統計"
 # 変更の記録（新しいものを上に）。列や URL を変えたら SCHEMA_VERSION を上げて足す
 CHANGES = (
+    ("2026-12-30", 3, "1 時間ごとの値の NetCDF（月ごと・地点ごと）と Excel（地点ごと）、一覧の files.json を追加。"
+                      "地点 × 年の CSV は案内から外した（URL はそのまま使える）"),
     ("2026-12-28", 2, "月ごとの NetCDF、平年値の NetCDF、Excel を追加。stations.csv・station_changes.csv・"
                       "daily/stations.csv・平年値の CSV をやめた（NetCDF・JSON・Excel に替えた）"),
     ("2026-12-28", 1, "平年値（月・年・日・時刻別）、観測所の一覧、1 地点の JSON、catalog.json、llms.txt を追加"),

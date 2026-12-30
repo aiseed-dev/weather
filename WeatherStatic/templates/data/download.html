@@ -118,7 +118,7 @@
 
     {% if stations %}
     <h3 id="dlp-places">地点ごと</h3>
-    <p>地点を探すと、その地点のファイルが出ます。日別値は全期間が 1 つのファイルです（Excel は前の月の終わりまで）。{% if has_station_hourly %}1 時間ごとの値も、全期間が 1 つのファイルです。{% endif %}</p>
+    <p>地点を探すと、その地点のファイルが出ます。日別値は全期間が 1 つのファイルです（Excel は前の月の終わりまで）。{% if has_station_hourly %}1 時間ごとの値も、全期間が 1 つのファイルです。{{ hourly.have }}{% endif %}</p>
     <input type="search" id="dlp-search" placeholder="地点の名前・よみ・番号" aria-label="地点を探す" autocomplete="off" hidden>
     <div id="dlp-found" aria-live="polite"></div>
     <div id="dlp-station" aria-live="polite"></div>
