@@ -32,6 +32,7 @@ from weatherlib import events as site_events
 from weatherlib import kaiseki
 from weatherlib import portal
 from weatherlib import siteurl
+from weatherlib import world
 from weatherlib.season import is_season, is_summer, winter_start
 from weatherlib.stations import MAIN_STATIONS
 
@@ -2480,7 +2481,7 @@ HEADERS = (
     "  Cache-Control: public, max-age=86400",
     f"/{AMEDAS_URL}/index.json",
     "  Cache-Control: public, max-age=600",
-    # 世界の天気(fetch_world.py が public/data/world/ に置く。www.time-j.net の
+    # 世界の天気(build_world が public/data/world/ へ写す。www.time-j.net の
     # ブラウザが直接 fetch する)。毎時更新なので短めに持たせる
     "/data/world/*",
     "  Cache-Control: public, max-age=600",
@@ -2577,6 +2578,20 @@ def sweep_uppercase() -> None:
         print(f"  [seo] 大文字を含む古いパス {n} 件を片付けました（URL は小文字）")
 
 
+def build_world() -> None:
+    """世界の天気(fetch_world.py が data/world/ に取る)を public/data/world/ へ写す。
+
+    失敗しても、サイトのほかの部分は止めない。"""
+    try:
+        got = world.sync_world(DATA / "world", PUBLIC / "data" / "world")
+    except Exception as e:
+        print(f"  [data] 世界の天気を写せませんでした（ほかの頁はそのまま出します）: {e!r}")
+        return
+    if got:
+        total, written, removed = got
+        print(f"  [data] world/ {total} ファイル（書いた {written}、消した {removed}）")
+
+
 def build_data(env: Environment, targets: list) -> None:
     """配布ファイル → ダウンロードの頁 → 入口（/data/・llms.txt など） → 各データの頁、の順に作る。
 
@@ -2642,6 +2657,7 @@ def main() -> None:
         build_season_pages(env, meta, stations, hist)
         # データのファイルと入口を先に作る。地点のページと雨温図は、できたファイルにだけリンクするため
         build_data(env, targets)
+        build_world()
         build_climate(env, stations)
         build_stations(env, stations, hist)
         build_monthly(env, stations, hist)
