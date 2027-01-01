@@ -631,7 +631,9 @@ def llms_txt(entries: list[dict], public: Path) -> str:
     data = public / "data"
     out = [f"# {datasets.SITE_NAME}（weather.time-j.net）", "",
            "> 気象庁の観測データ（日本の気温・降水量・日照など）を加工して、ファイルで配る非公式の個人サイト。"
-           "予報は扱わない。登録もキーも不要。", "",
+           + ("配るのは観測のデータで、予報は入っていない。" if os.environ.get("WEATHER_CHARTS_BASE", "").strip()
+              else "予報は扱わない。")
+           + "登録もキーも不要。", "",
            f"- 全部の定義（列・単位・件数・最終更新）: {o}/data/catalog.json",
            f"- 人向けの一覧: {o}/data/ （Markdown: {o}/data/index.md）",
            f"- {datasets.NOT_FOR_SAFETY}", ""]

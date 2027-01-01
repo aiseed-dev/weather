@@ -32,6 +32,17 @@
 データ源を選び、自分の手元で取得・生成するため。予報を見たい人は
 デスクトップ版を使う。
 
+### 数値予報の地図を公開するとき（`WEATHER_CHARTS_BASE` を設定したとき）
+
+上の「予報は載せない」は、次の方針に変わる（利用者の判断、2027-01-01。
+[plans/forecast-map-web.md](plans/forecast-map-web.md)）:
+
+> 独自の予報はしない。発表された予報と数値予報の結果を、変えずに出どころを付けて載せる。
+
+警報・注意報などの防災情報を扱わないことは変わらない。`generate.py` は、設定があるときだけ
+`/forecast/` のページとメニューを作り、`/forecast` の転送を外し、`/about/`・フッター・
+`/gfs-guide/`・`/app/forecast/`・`llms.txt` の文を差し替える。設定が無ければ出力は前のまま。
+
 ## ページの構成
 
 **URL はすべて小文字**（下の「旧サイトの URL との互換」）。
@@ -62,6 +73,7 @@
 | `/kaiseki/` `/kaiseki.js` | 1 | 自前のアクセス解析（aiai-pro の kaiseki）の知らせ（外部送信規律）とスクリプト。`WEATHER_KAISEKI_TO` があるときだけ作り、全ページの `</head>` の前にスクリプトを入れる。無ければ消す（weatherlib/kaiseki.py） | generate（`build_kaiseki`） | 毎時 |
 | `/app/develop/` | 1 | **アプリの開発マニュアル**（環境構築・構成・スキル・設計原則） | generate | 毎時 |
 | `/app/forecast/` | 1 | **数値予報の天気図をアプリで描く使い方**（描ける図・旧サイトの GFS の図との対応・入れ方・取得元の選び方・画面の操作）。画面の例は解析（T+0）だけを写す（`wwwroot/Images/App/`） | generate（`build_app`） | 毎時 |
+| `/forecast/` | 1（設定したときだけ） | **数値予報の地図**（ECMWF IFS 0.25° の日本周辺と北極の 10 製品、10 日先まで）。`{WEATHER_CHARTS_BASE}/latest.json` を読んで図を出すだけ。図は R2。[forecast-charts.md](forecast-charts.md) の「サイトの地図」 | generate（`build_forecast`）／図は `tools/publish_site_charts.py` | 図は 1 日 2 回 |
 | `/gfs-guide/` | 1 | **GFS の天気図を探す人の案内**（GFS とは・掲載終了・予報図を見られる外部サイト（NOAA MAG・Windy・NCEP の資料）・アプリは ECMWF で GFS は描かないこと）。旧サイトの `/Gfs/…` の行き先。予報図は載せない。`/gfs/` に置かないのは転送の `/gfs/*` が自分にも当たるから | generate（`build_gfs_guide`） | 毎時 |
 | `/data/` | 1 ＋ `.md`・`llms.txt`・`catalog.json` | **データの入口**。データセットの一覧・早見・決まり・約束。下の「データの入口」 | generate（`build_data_portal`） | 10 分（中身が同じ説明は書き換えない） |
 | `/data/normals/` | 1 ＋ 配布ファイル | 平年値 1991–2020（月・年・日）と、時刻別の気温の平年（**当サイトの推定**） | generate（`build_data_normals`、書き出しは export_normals） | 元の平年値が変わったとき |

@@ -30,10 +30,16 @@
     <h2>数値予報の天気図は、デスクトップアプリで</h2>
     <p class="lede">地上天気図（気圧配置）、500 hPa 高度、850 hPa 気温、ジェット気流、降水量 —
        ECMWF の数値予報を自分の PC に取得して、全球から日本周辺まで描きます。</p>
+{% if charts_base %}
+    <p>ECMWF の数値予報の地図は、<a href="/Forecast/" style="color:#fff;text-decoration:underline;">このサイトでも見られます</a>。
+       アプリを使うと、同じ ECMWF の数値予報で、10日先までの図を自分のパソコンに描けます。
+       GFS の予報図は終わりました。見られる所は<a href="/Gfs-Guide/" style="color:#fff;text-decoration:underline;">GFS の天気図の案内</a>にまとめています。</p>
+{% else %}
     <p>以前ここにあった GFS（アメリカ海洋大気庁 NOAA の数値予報）の予報図は、気象業務法のため終了しました。
        代わりに、ヨーロッパ中期予報センター（ECMWF）の数値予報で、同じ種類の図を10日先まで、
        デスクトップアプリ AIseed Weather で自分のパソコンに描けます。
        GFS の予報図を見られる所は<a href="/Gfs-Guide/" style="color:#fff;text-decoration:underline;">GFS の天気図の案内</a>にまとめています。</p>
+{% endif %}
     <p class="app-cta">
         {% include "app/_windows_button.html" %}
         <a class="app-btn" href="#steps">使い方を見る</a>

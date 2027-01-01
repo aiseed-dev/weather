@@ -1,109 +1,122 @@
 {#
-  数値予報チャート（旧 Gfs セクションの後継）。charts/latest.json を 1 回 fetch し、
-  モデル切替（ECMWF 既定 / GFS / アンサンブル降水）＋製品タブ＋ステップスライダー。
-  画像は publish_charts.py が生成（コンテキスト: charts_base）。
+  数値予報の地図（/forecast/）。WEATHER_CHARTS_BASE を設定したときだけ作る（generate.py）。
+  {charts_base}/latest.json を 1 回読み、図（tools/publish_site_charts.py が作る）を出すだけ。
+  スマホの幅を先に。図の枠は縦横の比を決めてあるので、製品や時刻を変えても位置が動かない。
 #}
 {% extends "_layout.html" %}
+{% set description = "ECMWF の数値予報モデルの計算結果の地図（日本周辺と北極）。気圧と降水、気温、風を10日先まで。気象庁の予報ではありません。" %}
 
 {% block head_extra %}
 <style>
-    #model-seg, #product-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 10px 0; }
-    #model-seg a, #product-tabs a { padding: 5px 14px; border-radius: 16px; font-size: 13px;
-        background: var(--card); border: 1px solid var(--border); color: var(--accent-dark); cursor: pointer; }
-    #model-seg a.active, #product-tabs a.active { background: var(--accent); color: #fff; font-weight: 600; }
-    #chart-wrap { margin: 12px 10px; background: var(--card); border: 1px solid var(--border);
-        border-radius: 12px; padding: 10px; box-shadow: 0 1px 4px rgba(30,60,90,.06); }
-    #chart-img { width: 100%; max-width: 1100px; height: auto; display: block; margin: 0 auto; }
-    #step-bar { display: flex; align-items: center; gap: 10px; margin: 8px 4px; }
-    #step-bar input[type=range] { flex: 1; }
-    #step-label { min-width: 9em; font-variant-numeric: tabular-nums; font-size: 13.5px; }
-    #play { padding: 4px 14px; border-radius: 16px; border: 1px solid var(--border);
-        background: var(--accent-light); cursor: pointer; }
-    #run-info { color: var(--muted); font-size: 12.5px; margin: 4px 12px; }
+    .fc { max-width: 720px; margin: 0 auto 24px; padding: 0 8px; }
+    .fc h2 { font-size: 21px; margin: 6px 0 8px; }
+    .fc-warn { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid #c62828;
+        border-radius: 8px; padding: 8px 10px; font-size: 14px; line-height: 1.6; margin: 0 0 10px; }
+    .fc-row { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+    .fc select { width: 100%; min-height: 44px; font-size: 16px; }
+    .fc button { min-width: 48px; min-height: 44px; font-size: 16px; border-radius: 10px;
+        border: 1px solid var(--border); background: var(--card); color: var(--accent-dark); cursor: pointer; }
+    #fc-time { flex: 1; min-width: 0; text-align: center; font-size: 15px; line-height: 1.4; height: 2.8em;
+        overflow: hidden; font-variant-numeric: tabular-nums; }
+    #fc-slider { flex: 1; min-width: 0; min-height: 44px; }
+    .fc-frame { display: block; width: 100%; aspect-ratio: 960 / 1250; background: #fff;
+        border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    #fc-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .fc-note { font-size: 13px; line-height: 1.7; color: var(--muted); }
+    /* スマホでは枠の余白を詰めて、図をできるだけ大きく */
+    @media (max-width: 600px) {
+        .main-section { padding-left: 4px; padding-right: 4px; }
+        .fc { padding: 0; }
+    }
 </style>
 {% endblock %}
 
 {% block content %}
-<h2>数値予報チャート <a href="#info"><span class="glyphicon glyphicon-info-sign"></span></a></h2>
-<p>ECMWF（欧州中期予報センター IFS）と アメリカ GFS の数値予報を切り替えて表示できます。
-   雨量はアンサンブル（ECMWF ENS 51 メンバー）の確率も見られます。</p>
+<div class="fc">
+    <h2>数値予報の地図</h2>
+    <p class="fc-warn">数値予報モデルの計算結果です。大きな誤差を含むことがあります。気象庁の予報ではありません。
+        防災の判断には<a href="//www.jma.go.jp/bosai/">気象庁の発表</a>を使ってください。</p>
 
-<div id="model-seg"></div>
-<div id="product-tabs"></div>
-<div id="chart-wrap">
-    <div id="step-bar">
-        <button id="play">▶ 再生</button>
-        <input type="range" id="step-slider" min="0" max="0" value="0">
-        <span id="step-label"></span>
+    <div class="fc-row"><select id="fc-product" aria-label="地図の種類"></select></div>
+    <div class="fc-row">
+        <button type="button" id="fc-prev" aria-label="前の時刻">◀</button>
+        <div id="fc-time" aria-live="polite">読み込み中…</div>
+        <button type="button" id="fc-next" aria-label="次の時刻">▶</button>
     </div>
-    <img id="chart-img" alt="数値予報チャート">
-    <div id="run-info"></div>
+    <div class="fc-row">
+        <input type="range" id="fc-slider" min="0" max="0" value="0" aria-label="時刻">
+        <button type="button" id="fc-play">再生</button>
+    </div>
+    <a class="fc-frame" id="fc-link" target="_blank" rel="noopener"><img id="fc-img" width="960" height="1250" alt=""></a>
+    <p class="fc-note">図を押すと大きく表示します。<br>
+        <span id="fc-run"></span><br>
+        出典: <a href="https://www.ecmwf.int/en/forecasts/datasets/open-data" rel="noopener">ECMWF Open Data</a>
+        （<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="noopener">CC BY 4.0</a>）を加工して作図。
+        格子の値は平らにならしたり補ったりせず、そのまま色と線にしています。降水量は期間ごとの量です。
+        このサイトは独自の予報をしません。</p>
 </div>
+{% endblock %}
 
-<div id="info">
-    <h5>データについての説明</h5>
-    <p>ECMWF Open Data（CC-BY-4.0）と NOAA GFS（パブリックドメイン）から生成しています。
-       アンサンブルは ECMWF ENS 51 メンバーによる 24 時間降水量の平均と閾値超過確率です。
-       画像下部に出典とラン（初期時刻）を表示しています。</p>
-</div>
-
+{% block add_script %}
 <script>
 (function () {
-    var BASE = "{{ charts_base }}";
-    var LABELS = {"msl-precip": "気圧・降水", "t2m": "地上気温", "t850": "気温850hPa",
-        "t500": "気温500hPa", "t925": "気温925hPa", "wind10m": "地上風",
-        "wind300": "風300hPa", "wind500": "風500hPa",
-        "t500-polar": "北極500hPa", "t850-polar": "北極850hPa",
-        "ens-tp-mean": "24h降水量(平均)", "ens-tp-prob1": "降水確率≥1mm",
-        "ens-tp-prob30": "大雨確率≥30mm"};
-    var MODELS = [["ecmwf", "ECMWF"], ["gfs", "GFS"], ["ens", "アンサンブル降水"]];
-    var data = null, model = "ecmwf", product = null, idx = 0, timer = null;
-
+    var BASE = {{ charts_base|tojson }};
+    var data = null, idx = 0, timer = null, ahead = {};
     function el(id) { return document.getElementById(id); }
-    function m() { return data.models[model]; }
-    function url() {
-        var s = String(m().steps[idx]).padStart(3, "0");
-        return BASE + "/" + model + "/" + product + "/" + s + ".png";
+    var fmt = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric",
+        weekday: "short", hour: "numeric" });
+    function url(i) {
+        return BASE + "/" + data.dir + "/" + el("fc-product").value + "/" +
+            String(data.steps[i]).padStart(3, "0") + ".webp";
     }
     function draw() {
-        el("chart-img").src = url();
-        var s = m().steps[idx];
-        el("step-label").textContent = (model === "ens" ? "T+" + (s - 24) + "〜" + s + "h" : "T+" + s + "h");
-        el("run-info").textContent = "ラン: " + m().run + " ／ " + m().attribution;
+        var step = data.steps[idx];
+        var src = url(idx);
+        var when = fmt.format(new Date(Date.parse(data.run) + step * 3600e3));
+        var name = el("fc-product").selectedOptions[0].textContent;
+        el("fc-img").src = src;
+        el("fc-img").alt = name + " " + when + "（日本時間）の数値予報の地図";
+        el("fc-link").href = src;
+        el("fc-time").innerHTML = "";
+        el("fc-time").append(when, document.createElement("br"), "日本時間（＋" + step + "時間）");
+        el("fc-slider").value = idx;
+        el("fc-prev").disabled = idx === 0;
+        el("fc-next").disabled = idx === data.steps.length - 1;
+        // 先読みは前後の 1 枚だけ
+        ahead = {};
+        [idx - 1, idx + 1].forEach(function (i) {
+            if (i >= 0 && i < data.steps.length) { ahead[i] = new Image(); ahead[i].src = url(i); }
+        });
     }
-    function pick(newModel, newProduct) {
-        model = newModel;
-        var ps = m().products;
-        product = (newProduct && ps.indexOf(newProduct) >= 0) ? newProduct
-                  : (ps.indexOf(product) >= 0 ? product : ps[0]);
-        idx = Math.min(idx, m().steps.length - 1);
-        el("step-slider").max = m().steps.length - 1;
-        el("step-slider").value = idx;
-        el("model-seg").innerHTML = MODELS.filter(function (x) { return data.models[x[0]]; })
-            .map(function (x) { return '<a data-m="' + x[0] + '" class="' + (x[0] === model ? "active" : "") + '">' + x[1] + "</a>"; }).join("");
-        el("product-tabs").innerHTML = ps.map(function (p) {
-            return '<a data-p="' + p + '" class="' + (p === product ? "active" : "") + '">' + (LABELS[p] || p) + "</a>"; }).join("");
-        draw();
-    }
-    document.addEventListener("click", function (e) {
-        if (e.target.dataset && e.target.dataset.m) pick(e.target.dataset.m, null);
-        if (e.target.dataset && e.target.dataset.p) pick(model, e.target.dataset.p);
-    });
-    el("step-slider").addEventListener("input", function () { idx = +this.value; draw(); });
-    el("play").addEventListener("click", function () {
-        if (timer) { clearInterval(timer); timer = null; this.textContent = "▶ 再生"; return; }
-        this.textContent = "⏸ 停止";
-        timer = setInterval(function () {
-            idx = (idx + 1) % m().steps.length;
-            el("step-slider").value = idx; draw();
-        }, 700);
-    });
-    fetch(BASE + "/latest.json").then(function (r) { return r.json(); }).then(function (j) {
+    function move(i) { idx = Math.max(0, Math.min(data.steps.length - 1, i)); draw(); }
+    function stop() { clearInterval(timer); timer = null; el("fc-play").textContent = "再生"; }
+
+    fetch(BASE + "/latest.json", { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+    }).then(function (j) {
         data = j;
-        if (!data.models.ecmwf) model = data.models.gfs ? "gfs" : "ens";
-        pick(model, null);
+        data.products.forEach(function (p) { el("fc-product").add(new Option(p.label, p.key)); });
+        el("fc-slider").max = data.steps.length - 1;
+        el("fc-run").textContent = "初期時刻: " + fmt.format(new Date(Date.parse(data.run))) + "（日本時間）";
+        // 今より後の最初の時刻から見せる
+        var now = Date.now();
+        var first = data.steps.findIndex(function (s) { return Date.parse(data.run) + s * 3600e3 >= now; });
+        idx = first < 0 ? 0 : first;
+        el("fc-product").addEventListener("change", draw);
+        el("fc-slider").addEventListener("input", function () { stop(); move(+this.value); });
+        el("fc-prev").addEventListener("click", function () { stop(); move(idx - 1); });
+        el("fc-next").addEventListener("click", function () { stop(); move(idx + 1); });
+        el("fc-play").addEventListener("click", function () {
+            if (timer) { stop(); return; }
+            this.textContent = "停止";
+            timer = setInterval(function () {
+                if (el("fc-img").complete) move((idx + 1) % data.steps.length);
+            }, 800);
+        });
+        draw();
     }).catch(function () {
-        el("run-info").textContent = "チャートデータの読み込みに失敗しました。";
+        el("fc-time").textContent = "地図を読み込めませんでした。";
     });
 })();
 </script>

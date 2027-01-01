@@ -20,6 +20,7 @@
     <h2>GFS（アメリカ海洋大気庁 NOAA）の天気図を見るには</h2>
     <p class="lede">NOAA の天気図をお探しの方へ。GFS の予報図は、下の外部サイトで見られます。</p>
     <p class="app-cta">
+        {% if charts_base %}<a class="app-btn app-btn-main" href="/Forecast/">ECMWF の数値予報の地図を見る</a>{% endif %}
         <a class="app-btn app-btn-main" href="#view">GFS の予報図を見られる所</a>
         <a class="app-btn" href="#app">自分のパソコンで天気図を描く</a>
     </p>
@@ -39,8 +40,13 @@
 <div class="app-sec">
     <h3>このサイトの GFS の予報図は終わりました</h3>
     <p style="font-size:14px; line-height:1.8;">
+{% if charts_base %}
+        このサイトには以前、GFS の予報図（850 hPa 気温など）を載せていました。GFS の図は終わりましたが、
+        今は<a href="/Forecast/">ECMWF の数値予報の地図</a>（850 hPa 気温、風、気圧と降水など）を載せています。
+{% else %}
         このサイトには以前、GFS の予報図（850 hPa 気温など）を載せていました。気象業務法のため、
         予報図の掲載は終了しました。
+{% endif %}
     </p>
 </div>
 
