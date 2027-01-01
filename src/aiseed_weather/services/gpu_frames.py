@@ -296,6 +296,14 @@ def _message_table(path_str: str, mtime_ns: int, size: int) -> dict[Need, tuple[
     return table
 
 
+def _from_greenwich(values: np.ndarray, first_lon: float) -> np.ndarray:
+    """Roll columns so that column 0 is longitude 0°, which GpuDomain.crop assumes.
+
+    ECMWF files start at 180°, so the array as stored is half a turn away.
+    """
+    return np.roll(values, int(round(first_lon / RES)) % values.shape[1], axis=1)
+
+
 def _read_grib(path: Path, needs: set[Need]) -> dict[Need, np.ndarray]:
     import eccodes
 
@@ -315,7 +323,8 @@ def _read_grib(path: Path, needs: set[Need]) -> dict[Need, np.ndarray]:
                 missing = eccodes.codes_get(h, "missingValue")
                 if eccodes.codes_get(h, "bitmapPresent"):
                     vals[vals == missing] = np.nan
-                out[need] = vals
+                first_lon = eccodes.codes_get(h, "longitudeOfFirstGridPointInDegrees")
+                out[need] = _from_greenwich(vals, first_lon)
             finally:
                 eccodes.codes_release(h)
     return out
@@ -341,7 +350,7 @@ def _read_pack(path: Path, kind: str, needs: set[Need]) -> dict[Need, np.ndarray
             arr = np.asarray(var.values, dtype=np.float32)
             while arr.ndim > 2:
                 arr = arr[0]
-            out[need] = arr
+            out[need] = _from_greenwich(arr, float(ds["longitude"].values[0]))
     finally:
         ds.close()
     return out
