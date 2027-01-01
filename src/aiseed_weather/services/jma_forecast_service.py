@@ -25,6 +25,11 @@ representative AMeDAS stations of each class10 area:
 ``{office: [{"class10", "amedas": [station id, …], "class20"}, …]}``.
 See ``resolve_area``.
 
+Inside a forecast file an area may cover several class10 areas, and JMA
+changes the grouping with the season (青森 is 津軽・下北 on some days and
+下北・三八上北 on others). ``week_area05.json`` lists, per class10, the area
+codes to look for. Another area's forecast is never shown in its place.
+
 Cache window is 1 hour: JMA's official update cadence is 05:00 /
 11:00 / 17:00 JST so a short cache window is enough to dedupe a
 session's repeated reads without serving anything materially stale.
@@ -53,6 +58,8 @@ logger = logging.getLogger(__name__)
 
 CACHE_WINDOW_SECONDS = 60 * 60
 AREA_TABLE_CACHE_DAYS = 30
+# Offices without a forecast file of their own (404), and the file that holds them.
+FORECAST_FILE_OF = {"014030": "014100", "460040": "460100"}
 
 
 @dataclass(frozen=True)
@@ -107,6 +114,7 @@ class JmaForecastService:
         self._cache_dir.mkdir(parents=True, exist_ok=True)
         self._area_table_path = self._cache_dir / "area.json"
         self._forecast_area_path = self._cache_dir / "forecast_area.json"
+        self._week_area_path = self._cache_dir / "week_area05.json"
         self._fetch_lock = asyncio.Lock()
 
     # ── public API ───────────────────────────────────────────────
@@ -120,6 +128,19 @@ class JmaForecastService:
         return await self._table(
             self._forecast_area_path, jma_endpoints.FORECAST_AREA,
         )
+
+    async def week_areas(self, class10_code: str) -> tuple[str, ...]:
+        """Area codes that may hold ``class10_code``, in JMA's order.
+
+        Empty when the table cannot be had: then only an exact or a single
+        area is shown.
+        """
+        try:
+            table = await self._table(self._week_area_path, jma_endpoints.WEEK_AREA05)
+            return tuple(str(c) for c in table.get(class10_code) or ())
+        except (httpx.HTTPError, OSError, ValueError):
+            logger.warning("week_area05.json unavailable", exc_info=True)
+            return ()
 
     async def resolve_area(
         self,
@@ -180,12 +201,15 @@ class JmaForecastService:
         self, office_code: str, class10_code: str, *,
         force: bool = False,
     ) -> ForecastBundle:
-        cache_path = self._cache_dir / f"forecast_{office_code}.json"
+        file_code = FORECAST_FILE_OF.get(office_code, office_code)
+        cache_path = self._cache_dir / f"forecast_{file_code}.json"
+        candidates = await self.week_areas(class10_code)
         if not force and self._forecast_cache_is_fresh(cache_path):
             try:
                 return self._parse_forecast(
                     json.loads(cache_path.read_text("utf-8")),
                     office_code=office_code, class10_code=class10_code,
+                    candidates=candidates,
                 )
             except (OSError, json.JSONDecodeError, KeyError):
                 logger.exception(
@@ -196,10 +220,11 @@ class JmaForecastService:
                 return self._parse_forecast(
                     json.loads(cache_path.read_text("utf-8")),
                     office_code=office_code, class10_code=class10_code,
+                    candidates=candidates,
                 )
             return await self._download_forecast(
                 office_code=office_code, class10_code=class10_code,
-                cache_path=cache_path,
+                cache_path=cache_path, candidates=candidates,
             )
 
     # ── cache helpers ────────────────────────────────────────────
@@ -238,8 +263,11 @@ class JmaForecastService:
 
     async def _download_forecast(
         self, *, office_code: str, class10_code: str, cache_path: Path,
+        candidates: tuple[str, ...],
     ) -> ForecastBundle:
-        url = jma_endpoints.FORECAST_OFFICE.format(office_code=office_code)
+        url = jma_endpoints.FORECAST_OFFICE.format(
+            office_code=FORECAST_FILE_OF.get(office_code, office_code),
+        )
         headers = {"User-Agent": jma_endpoints.USER_AGENT}
         logger.info("Fetching JMA forecast for office %s", office_code)
         async with httpx.AsyncClient(timeout=30.0, headers=headers) as client:
@@ -254,6 +282,7 @@ class JmaForecastService:
             logger.exception("Could not persist forecast cache: %s", cache_path)
         return self._parse_forecast(
             raw, office_code=office_code, class10_code=class10_code,
+            candidates=candidates,
         )
 
     # ── parsing ──────────────────────────────────────────────────
@@ -261,6 +290,7 @@ class JmaForecastService:
     def _parse_forecast(
         self, raw: list[dict[str, Any]],
         *, office_code: str, class10_code: str,
+        candidates: tuple[str, ...] = (),
     ) -> ForecastBundle:
         """Pick the entries for our class10 area out of the two
         publishers in the JMA response. The schema is verbose but
@@ -275,16 +305,17 @@ class JmaForecastService:
         report_dt = datetime.fromisoformat(head["reportDatetime"])
 
         short_term = self._extract_short_term(
-            head.get("timeSeries") or [], class10_code,
+            head.get("timeSeries") or [], (class10_code, *candidates),
         )
         week_ahead: list[DailyForecast] = []
         if len(raw) > 1:
             week_series = raw[1].get("timeSeries") or []
-            week_ahead = self._extract_week_ahead(week_series, class10_code)
+            week_codes = (*candidates, class10_code)
+            week_ahead = self._extract_week_ahead(week_series, week_codes)
             week_ahead = _fill_tomorrow(
                 week_ahead, short_term, report_dt.date() + timedelta(days=1),
                 head.get("timeSeries") or [],
-                _week_station(week_series, class10_code),
+                _week_station(week_series, week_codes),
             )
 
         return ForecastBundle(
@@ -299,7 +330,7 @@ class JmaForecastService:
         )
 
     def _extract_short_term(
-        self, time_series: list[dict[str, Any]], class10_code: str,
+        self, time_series: list[dict[str, Any]], codes: tuple[str, ...],
     ) -> list[DailyForecast]:
         # The first publisher block typically has three rows:
         #  row 0: weather codes (6-hourly cadence, indexed by class10)
@@ -314,15 +345,15 @@ class JmaForecastService:
                 datetime.fromisoformat(t)
                 for t in row.get("timeDefines", [])
             ]
-            area = _find_area(row.get("areas") or [], class10_code)
+            area = _find_area(row.get("areas") or [], codes)
             if area is not None:
-                codes = area.get("weatherCodes") or []
+                day_codes = area.get("weatherCodes") or []
                 texts = area.get("weathers") or []
                 for i, ts in enumerate(times):
                     day = ts.date()
                     if day in weather_by_day:
                         continue
-                    code = _safe_int(codes[i]) if i < len(codes) else None
+                    code = _safe_int(day_codes[i]) if i < len(day_codes) else None
                     text = (
                         str(texts[i]) if i < len(texts) and texts[i] else None
                     )
@@ -334,7 +365,7 @@ class JmaForecastService:
                 datetime.fromisoformat(t)
                 for t in row.get("timeDefines", [])
             ]
-            area = _find_area(row.get("areas") or [], class10_code)
+            area = _find_area(row.get("areas") or [], codes)
             if area is not None:
                 pops = area.get("pops") or []
                 for i, ts in enumerate(times):
@@ -365,7 +396,7 @@ class JmaForecastService:
         return out
 
     def _extract_week_ahead(
-        self, time_series: list[dict[str, Any]], class10_code: str,
+        self, time_series: list[dict[str, Any]], codes_to_find: tuple[str, ...],
     ) -> list[DailyForecast]:
         # The second publisher block has two rows:
         #  row 0: per-day weather codes + pops + reliability for the
@@ -381,7 +412,7 @@ class JmaForecastService:
                 datetime.fromisoformat(t)
                 for t in row.get("timeDefines", [])
             ]
-            area = _find_area(row.get("areas") or [], class10_code)
+            area = _find_area(row.get("areas") or [], codes_to_find)
             if area is not None:
                 codes = area.get("weatherCodes") or []
                 pops = area.get("pops") or []
@@ -406,7 +437,7 @@ class JmaForecastService:
                 datetime.fromisoformat(t)
                 for t in row.get("timeDefines", [])
             ]
-            area = _week_station(time_series, class10_code)
+            area = _week_station(time_series, codes_to_find)
             if area is not None:
                 tmins = area.get("tempsMin") or []
                 tmaxs = area.get("tempsMax") or []
@@ -435,25 +466,26 @@ class JmaForecastService:
 
 
 def _week_station(
-    week_series: list[dict[str, Any]], class10_code: str,
+    week_series: list[dict[str, Any]], codes: tuple[str, ...],
 ) -> dict[str, Any] | None:
-    """The weekly temperature station that belongs to the class10 area.
+    """The weekly temperature station of the chosen weekly area.
 
-    Its code is a station id, not an area code. Where an office has several
-    weekly areas (東京地方, 伊豆諸島…, 小笠原諸島) the two rows list areas and
-    stations in the same order; otherwise there is one station to take.
+    Its code is a station id, not an area code. The two rows list areas and
+    stations in the same order; with a single area or station there is one
+    to take. Otherwise none, rather than another area's.
     """
     if len(week_series) < 2:
         return None
     areas = week_series[0].get("areas") or []
     stations = week_series[1].get("areas") or []
-    if not stations:
+    index = _area_index(areas, codes)
+    if index is None or not stations:
         return None
     if len(stations) == len(areas):
-        for area, station in zip(areas, stations):
-            if area.get("area", {}).get("code") == class10_code:
-                return station
-    return stations[0]
+        return stations[index]
+    if len(areas) == 1 or len(stations) == 1:
+        return stations[0]
+    return None
 
 
 def _fill_tomorrow(
@@ -500,17 +532,22 @@ def _fill_tomorrow(
     return [filled(day) for day in week_ahead]
 
 
+def _area_index(
+    areas: list[dict[str, Any]], codes: tuple[str, ...],
+) -> int | None:
+    """Index of the first of ``codes`` present; a lone area is taken as it is."""
+    present = [str((a.get("area") or {}).get("code")) for a in areas]
+    for code in codes:
+        if code in present:
+            return present.index(code)
+    return 0 if len(areas) == 1 else None
+
+
 def _find_area(
-    areas: list[dict[str, Any]], class10_code: str,
+    areas: list[dict[str, Any]], codes: tuple[str, ...],
 ) -> dict[str, Any] | None:
-    for area in areas:
-        info = area.get("area") or {}
-        if str(info.get("code")) == class10_code:
-            return area
-    # Some publishers only emit one area for the entire office; fall
-    # back to the first one rather than dropping the forecast on the
-    # floor.
-    return areas[0] if areas else None
+    index = _area_index(areas, codes)
+    return None if index is None else areas[index]
 
 
 def _safe_int(value: Any) -> int | None:

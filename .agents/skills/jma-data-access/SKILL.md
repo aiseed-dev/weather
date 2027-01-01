@@ -43,7 +43,12 @@ Implications:
 - `bosai/forecast/const/forecast_area.json`: `{office: [{"class10",
   "amedas": [station id], "class20"}]}`, the representative AMeDAS stations
   of each class10 area (58 offices, 173 stations; checked 2026-12-28)
-- Both are cached for 30 days in `<data_dir>/jma/forecast/`
+- `bosai/forecast/const/week_area05.json`: `{class10: [area code, …]}`, the
+  areas of the weekly forecast that may hold a class10. JMA merges areas for
+  part of the year; never show another area's forecast instead
+- 014030 (十勝) and 460040 (奄美) have no forecast file: they are inside
+  014100 and 460100
+- The three tables are cached for 30 days in `<data_dir>/jma/forecast/`
 - A point is resolved by `JmaForecastService.resolve_area`: the nearest
   AMeDAS station's first two digits (the prefecture; the region in Hokkaido),
   then the nearest representative with those digits, else the nearest of all.

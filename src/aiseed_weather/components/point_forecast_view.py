@@ -875,7 +875,7 @@ def _jma_forecast_card(forecast) -> ft.Control:
                     size=10, color=ft.Colors.GREY,
                 ),
             ]),
-            *short_rows,
+            *(short_rows or [ft.Text("今日・明日の予報なし", color=ft.Colors.GREY)]),
             ft.Divider(),
             ft.Text("週間予報", size=12, weight=ft.FontWeight.BOLD),
             ft.Row(controls=week_cards, spacing=4, wrap=False,

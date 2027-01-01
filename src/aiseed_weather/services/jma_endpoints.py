@@ -59,6 +59,9 @@ AREA_TABLE = "https://www.jma.go.jp/bosai/common/const/area.json"
 # FORECAST_AREA: {office: [{class10, amedas: [station id], class20}]}, the
 # representative AMeDAS stations of each forecast area.
 FORECAST_AREA = "https://www.jma.go.jp/bosai/forecast/const/forecast_area.json"
+# WEEK_AREA05: {class10: [area code, …]}, the areas of the weekly forecast that
+# may hold a class10. JMA merges areas for part of the year.
+WEEK_AREA05 = "https://www.jma.go.jp/bosai/forecast/const/week_area05.json"
 FORECAST_OFFICE = (
     "https://www.jma.go.jp/bosai/forecast/data/forecast/{office_code}.json"
 )
