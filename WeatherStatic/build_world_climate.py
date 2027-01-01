@@ -40,6 +40,9 @@ EXTREME_COUNTRIES = {
 # 上の国でも、最高と平均気温の差がふつうの地点は使う。ほかの国の中央値は 8 度より小さく、
 # この 5 か国の中央値は 11〜16 度
 EXTREME_ABOVE_MEAN = 8.0
+# どの国でも、これより離れていれば除く。都市に結んだ 1,548 地点では、乾いた高地（アメリカのビショップ）の 10.6 度が
+# いちばん大きく、その上はメキシコの 2 地点（ドゥランゴ、サルティーヨ。どちらも 13.6 度）だけが飛び離れている
+TOO_FAR_ABOVE_MEAN = 12.0
 DIM = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 ELEMENTS = {"TMAX": "tmax", "TMIN": "tmin", "PRCP": "prcp", "TAVG": "tavg", "DP01": "days", "TSUN": "sun"}
 REQUIRED = ("tmax", "tmin", "prcp")
@@ -101,9 +104,12 @@ def read_stations(folder: Path) -> tuple[dict, list[list]]:
 
     for key, s in list(stations.items()):
         why = EXTREME_COUNTRIES.get(s["country"])
-        if not why:
-            continue
         mean = s.get("tavg")
+        if not why:
+            if mean and None not in mean and sum(h - m for h, m in zip(s["tmax"], mean)) / 12 > TOO_FAR_ABOVE_MEAN:
+                out(s, "全部", "最高が平均気温から離れすぎている（月の極値と見られる）")
+                del stations[key]
+            continue
         if mean is None or None in mean or sum(h - m for h, m in zip(s["tmax"], mean)) / 12 > EXTREME_ABOVE_MEAN:
             out(s, "全部", f"最高・最低が月平均でなく極値に近い（{s['country']}: {why}）")
             del stations[key]
@@ -172,7 +178,7 @@ def link(places: list[list], stations: dict, wwis: dict, wmo_of: dict) -> tuple[
                         "url": info.get("url") or ""}
             entry["w"] = wmo
             review.append([pid, name, "WWIS " + wmo, info.get("city_name", ""), "", "", "期間不明"])
-        if entry:
+        if "s" in entry or "w" in entry:               # 統計が無ければ、機関名だけを残さない
             links[pid] = entry
     return links, used, old, review
 

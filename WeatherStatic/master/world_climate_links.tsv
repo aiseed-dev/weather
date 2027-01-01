@@ -829,7 +829,6 @@ g:MX/Guerrero/Acapulco	アカプルコ	Mexico/00076805/Acapulco	Mexico	20.3	3	�
 g:MX/Quintana Roo/Cancún	カンクン	WWIS 179/c01209	Cancun			期間不明
 g:MX/Chihuahua/Chihuahua	チワワ	Mexico/00076225/Chihuahua	Mexico	6.6	1372	都市の標高が不明・地点が高い
 g:MX/Chihuahua/Ciudad Juárez	シウダードファレス	United_States/00072270/EL_PASO_INTL_AP	United_States	13.3	1194	都市の標高が不明・地点が高い
-g:MX/Durango/Durango	ドランゴ	Mexico/00076423/Durango	Mexico	9.6	1872	都市の標高が不明・地点が高い
 g:MX/Jalisco/Guadalajara	グアダラハラ	WWIS 179/c01206	Guadalajara			期間不明
 g:MX/Sonora/Hermosillo	エルモシージョ	WWIS 179/c01283	Hermosillo			期間不明
 g:MX/Colima/Manzanillo	マンサニヨ	Mexico/00076654/Manzanillo	Mexico	1.6	3	都市の標高が不明
@@ -839,7 +838,6 @@ g:MX/Distrito Federal/Mexico City	メキシコシティ	Mexico/00076680/Tacubaya
 g:MX/Nuevo León/Monterrey	モンテレイ	Mexico/00076393/Monterrey	Mexico	4.8	500	都市の標高が不明・地点が高い
 g:MX/Michoacán/Morelia	Morelia	Mexico/00076665/Morelia	Mexico	7.4	1913	都市の標高が不明・地点が高い
 g:MX/Yucatán/Mérida	メリダ	WWIS 179/c01290	Merida			期間不明
-g:MX/Coahuila/Saltillo	サルティヨ	Mexico/00076390/Saltillo	Mexico	7.7	1790	都市の標高が不明・地点が高い
 g:MX/Chiapas/Tapachula	タパチュラ	Guatemala/99999999/Catarina_NA	Guatemala	22.9	233	都市の標高が不明
 g:MX/Baja California/Tijuana	ティフアナ	United_States/00072290/SAN_DIEGO_LINDBERGH_FLD	United_States	27.2	5	都市の標高が不明
 g:MX/México/Toluca	トルカ	Mexico/00076675/Toluca	Mexico	4.9	2726	都市の標高が不明・地点が高い

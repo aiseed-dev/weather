@@ -153,9 +153,10 @@ def test_obviously_wrong_values_are_removed_and_listed(tmp_path):
 
 
 def test_extremes_are_removed_only_where_there_is_evidence(tmp_path):
-    wide = {"tmax": [27.0] * 12, "tmin": [1.0] * 12, "tavg": [14.0] * 12}   # 差 26 度
+    wide = {"tmax": [24.6] * 12, "tmin": [3.4] * 12, "tavg": [14.0] * 12}   # 実際のビショップと同じ 10.6 度
     got, _ = read(tmp_path, [
         {"name": "bishop", "country": "United_States", **wide},            # 乾いた土地: 残す
+        {"name": "durango", "country": "Mexico", **wide, "tmax": [27.6] * 12},   # 13.6 度: 月の極値
         {"name": "erbent", "country": "Turkmenistan", **wide},
         {"name": "bereket", "country": "Turkmenistan", "tavg": [15.0] * 12},
     ])
@@ -235,3 +236,14 @@ def test_committed_tables_agree():
     with (MASTER / "world_climate_links.tsv").open(encoding="utf-8") as f:
         listed = {r["place"] for r in csv.DictReader(f, delimiter="\t")}
     assert listed == {p for p, v in climate["places"].items() if "s" in v or "w" in v}
+
+
+def test_published_climate_has_no_extremes_and_no_bare_agency():
+    """同梱する表に、極値の入った地点と、統計の無い機関名だけの都市が無い。"""
+    import json
+    from pathlib import Path
+    doc = json.loads((Path(__file__).parents[2] / "WeatherStatic/master/world_climate.json").read_text(encoding="utf-8"))
+    assert all("s" in v or "w" in v for v in doc["places"].values())
+    for s in doc["stations"].values():
+        if s.get("tavg") and None not in s["tavg"]:
+            assert sum(h - m for h, m in zip(s["tmax"], s["tavg"])) / 12 <= 12, s["name"]
