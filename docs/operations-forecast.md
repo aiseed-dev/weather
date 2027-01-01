@@ -31,6 +31,46 @@ ECMWF 数値予報の配信、観測データの配布、世界天気の取得�
 **deb2 の venv は repo 直下の `../.venv` だけ**（operations.md の一覧と同じ。
 `./.venv` は deb2 に無く、書くと毎時 exec 失敗する。2026-10-09 まで一覧がその形だった）。
 
+## サイトの数値予報の地図（/forecast/）
+
+作り方と決まりは [forecast-charts.md](forecast-charts.md) の「サイトの地図」。**まだ公開していない。**
+
+deb2 に入れる物（repo 直下の `../.venv` と apt）:
+
+```bash
+../.venv/bin/pip install -r ../tools/requirements-site-charts.txt   # numpy pillow contourpy eccodes
+sudo apt install fonts-noto-cjk                                      # 無ければ
+```
+
+初回（R2 へ送る前に量を見せて、利用者の OK を取る）:
+
+```bash
+cd $HOME/dev/weather
+./.venv/bin/python tools/publish_site_charts.py --out $HOME/wxpub/site-charts
+./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-forecast/site-charts --exclude latest.json --dry-run
+# 図を先に送り、latest.json は後。2 回目の sync で latest.json が替わり、古いランが消える
+./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-forecast/site-charts --exclude latest.json
+./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-forecast/site-charts --delete
+```
+
+R2 の側で要ること: バケットの公開 URL（独自ドメイン）と、CORS で
+`https://weather.time-j.net` からの GET を許すこと（ページが `latest.json` を fetch する）。
+その URL を `WEATHER_CHARTS_BASE`（例 `https://…/site-charts`）にして生成すると、
+ページとメニューが出る。`generate.py` と `generate_status.py`（10 分ごと）の両方に同じ値を
+渡すこと（片方だけだと、ページによってメニューとフッターが違う）。
+
+cron の例（**足すのは利用者**。作り終わっていれば何もしないので、多めに回してよい）:
+
+```cron
+30 5,6,17,18 * * * cd $HOME/dev/weather && \
+  ./.venv/bin/python tools/publish_site_charts.py --out $HOME/wxpub/site-charts >> $HOME/dev/weather/logs/site-charts.log 2>&1 && \
+  ./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-forecast/site-charts --exclude latest.json && \
+  ./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-forecast/site-charts --delete
+```
+
+- そろわなかった回は終了コード 1 で、sync はしない。前のランが出たまま。次の回に足りない分だけ作る
+- 取り直したいときは `$HOME/wxpub/site-charts/latest.json` を消して実行する
+
 ## 世界天気（worldtime-web 向け）
 
 - 都市マスター `WeatherStatic/master/world_cities.json` は **worldtime-web 側**の
