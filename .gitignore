@@ -228,6 +228,10 @@ WeatherStatic/public/
 WeatherStatic/master/*
 # world_cities.json だけは worldtime-web が生成する原本(deb2 へ sync_to_server.py で送る)
 !WeatherStatic/master/world_cities.json
+# /travel/ の地点と気候の表(build_travel_places.py・build_world_climate.py が PC で作る)
+!WeatherStatic/master/travel_places.json
+!WeatherStatic/master/world_climate.json
+!WeatherStatic/master/world_climate_links.tsv
 # ただし観測所情報は git で管理する（下の stations/ を参照）。
 # master/ は再生成できる派生物の置き場、stations/ は履歴を残す原本。
 WeatherStatic/logs/

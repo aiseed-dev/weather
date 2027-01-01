@@ -1,0 +1,2113 @@
+place	name	station	country	km	station_m	note
+w:America/Lower_Princes	シント・マールテン	/00078866/PRINCESS_JULIANA_INTERNATIONAL		7.0	4	都市の標高が不明
+g:AF/Kabul	カブール	WWIS 115/c00219	Kabul			期間不明
+g:DZ/Algiers	アルジェ	Algeria/00060390/AlgerDarElBeida	Algeria	16.9	25	都市の標高が不明
+g:DZ/Annaba	アナバ	Algeria/00060360/Annaba	Algeria	9.3	3	都市の標高が不明
+g:DZ/Bechar	ベシャール	Algeria/00060571/Bechar	Algeria	5.3	809	都市の標高が不明・地点が高い
+g:DZ/Constantine	コンスタンチン	Algeria/00060419/Constantine	Algeria	9.7	685	都市の標高が不明・地点が高い
+g:DZ/Dar el Beida	Dar el Beida	Algeria/00060390/AlgerDarElBeida	Algeria	2.6	25	都市の標高が不明
+g:DZ/Djanet	ジャネ	Algeria/00060670/Djanet	Algeria	29.4	968	都市の標高が不明・地点が高い
+g:DZ/Ghardaia	Ghardaia	Algeria/00060566/Ghardaia	Algeria	15.4	466	都市の標高が不明
+g:DZ/Hassi Messaoud	Hassi Messaoud	Algeria/00060581/HassiMessaoud	Algeria	9.5	140	都市の標高が不明
+g:DZ/I-n-Salah	I-n-Salah	Algeria/00060630/InSalah	Algeria	6.1	268	都市の標高が不明
+g:DZ/Jijel	Jijel	Algeria/00060351/JijelAeroport	Algeria	9.8	8	都市の標高が不明
+g:DZ/Oran	Oran	Algeria/00060490/OranSennia	Algeria	7.5	90	都市の標高が不明
+g:DZ/Sidi Bel Abbes	シディ・ベル・アベス	Algeria/00060520/SidiBelAbbes	Algeria	4.8	482	都市の標高が不明
+g:DZ/Tamanrasset	Tamanrasset	Algeria/00060680/Tamanrasset	Algeria	8.5	1372	都市の標高が不明・地点が高い
+g:DZ/Tiaret	ティアレト	Algeria/00060511/Tiaret	Algeria	14.4	977	都市の標高が不明・地点が高い
+g:DZ/Timimoun	チミムン	Algeria/00060607/Timimoun	Algeria	3.4	312	都市の標高が不明
+g:DZ/Tlemcen	Tlemcen	Algeria/00060531/TlemcenZenata	Algeria	19.6	246	都市の標高が不明
+g:AS/Pago Pago	パゴパゴ	United_States/00091765/PAGO_PAGO_WSO_AP	United_States	6.0	4	都市の標高が不明
+g:AI/The Valley	バレー	/00078866/PRINCESS_JULIANA_INTERNATIONAL		20.5	4	都市の標高が不明
+g:AG/Saint John's	セント・ジョンズ	WWIS 041/c00151	St. John's Antigua			期間不明
+g:AR/Bahía Blanca	Bahía Blanca	Argentina/00087750/BAHIA_BLANCA_AERO	Argentina	8.9	83	都市の標高が不明
+g:AR/Buenos Aires	ブエノス・アイレス	Argentina/00087575/CASTELAR_INTA	Argentina	2.0	22	都市の標高が不明
+w:America/Argentina/Catamarca	カタマルカ	Argentina/00087222/CATAMARCA_AERO	Argentina	10.4	454	都市の標高が不明
+g:AR/Comodoro Rivadavia	コモドロリバダビア	Argentina/00087860/COMODORO_RIVADAVIA_AERO	Argentina	8.8	46	都市の標高が不明
+g:AR/Corrientes	コリエンテス	Argentina/00087166/CORRIENTES_AERO	Argentina	7.5	62	都市の標高が不明
+g:AR/Córdoba	コルドバ	Argentina/00087345/CORDOBA_OBSERVATORIO	Argentina	2.7	425	都市の標高が不明
+g:AR/El Palomar	El Palomar	Argentina/00087575/CASTELAR_INTA	Argentina	8.7	22	都市の標高が不明
+g:AR/Ezeiza	Ezeiza	Argentina/00087576/EZEIZA_AERO	Argentina	3.2	20	都市の標高が不明
+g:AR/Formosa	フォルモサ	Argentina/00087162/FORMOSA_AERO	Argentina	5.6	60	都市の標高が不明
+g:AR/La Plata	La Plata	Argentina/00087593/LA_PLATA_AERO	Argentina	8.4	23	都市の標高が不明
+w:America/Argentina/La_Rioja	ラ・リオハ	Argentina/00087217/LA_RIOJA_AERO	Argentina	8.9	429	都市の標高が不明
+g:AR/Mar del Plata	Mar del Plata	Argentina/00087692/MAR_DEL_PLATA_AERO	Argentina	8.0	21	都市の標高が不明
+g:AR/Mendoza	マセドニア	Argentina/00087418/MENDOZA_AERO	Argentina	4.8	704	都市の標高が不明・地点が高い
+g:AR/Neuquén	Neuquén	Argentina/00087715/NEUQUEN_AERO	Argentina	6.1	271	都市の標高が不明
+g:AR/Paraná	パラナ	Argentina/00087374/PARANA_AERO	Argentina	7.8	78	都市の標高が不明
+g:AR/Posadas	Posadas	Argentina/00087178/POSADAS_AERO	Argentina	8.3	125	都市の標高が不明
+g:AR/Puerto Iguazú	Puerto Iguazú	Argentina/00087097/IGUAZU_AERO	Argentina	20.3	270	都市の標高が不明
+g:AR/Reconquista	レコンキスタ	Argentina/00087270/RECONQUISTA_AERO	Argentina	7.4	53	都市の標高が不明
+g:AR/Resistencia	Resistencia	Argentina/00087155/RESISTENCIA_AERO	Argentina	6.3	52	都市の標高が不明
+g:AR/Rosario	ロザリオ	Argentina/00087480/ROSARIO_AERO	Argentina	11.8	25	都市の標高が不明
+g:AR/Río Gallegos	リオ・ガエゴス	Argentina/00087925/RIO_GALLEGOS_AERO	Argentina	6.8	19	都市の標高が不明
+g:AR/Río Grande	リオ・グランデ	Argentina/00087934/RIO_GRANDE_B_A	Argentina	3.9	22	都市の標高が不明
+g:AR/Salta	サルタ	Argentina/00087047/SALTA_AERO	Argentina	9.0	1221	都市の標高が不明・地点が高い
+g:AR/San Carlos de Bariloche	サン・カルロス de Bariloche	Argentina/00087765/BARILOCHE_AERO	Argentina	11.4	840	都市の標高が不明・地点が高い
+g:AR/San Fernando	サン・フェルナンド	Argentina/00087553/SAN_FERNANDO_AERO	Argentina	1.3	3	都市の標高が不明
+w:America/Argentina/San_Juan	サンフアン	Argentina/00087311/SAN_JUAN_AERO	Argentina	10.2	598	都市の標高が不明・地点が高い
+w:America/Argentina/San_Luis	サンルイス	Argentina/00087436/SAN_LUIS_AERO	Argentina	6.1	713	都市の標高が不明・地点が高い
+g:AR/San Miguel de Tucumán	San Miguel de Tucumán	Argentina/00087121/TUCUMAN_AERO	Argentina	10.8	450	都市の標高が不明
+g:AR/San Salvador de Jujuy	サン・サルバドル de Jujuy	Argentina/00087043/JUJUY_U_N	Argentina	2.7	1302	都市の標高が不明・地点が高い
+g:AR/Santa Fe	サンタフェ	Argentina/00087371/SAUCE_VIEJO_AERO	Argentina	13.0	18	都市の標高が不明
+w:America/Argentina/Tucuman	トゥクマン	Argentina/00087121/TUCUMAN_AERO	Argentina	9.7	450	都市の標高が不明
+g:AR/Ushuaia	ウスアイア	WWIS 050/c00859	Ushuaia			期間不明
+g:AR/Viedma	Viedma	Argentina/00087791/VIEDMA_AERO	Argentina	5.8	7	都市の標高が不明
+g:AM/Yerevan	エレバン	WWIS 018/c00066	Yerevan			期間不明
+g:AW/Oranjestad	オラニエスタッド	WWIS 181/c01829	Oranjestad			期間不明
+g:AU/South Australia/Adelaide	アデレード	Australia/00094672/AdelaideAirport	Australia	7.6	2	都市の標高が不明
+g:AU/Northern Territory/Alice Springs	アリス・スプリングス	Australia/00094326/AliceSpringsAirport	Australia	10.6	546	都市の標高が不明・地点が高い
+g:AU/Queensland/Brisbane	ブリスベン	Australia/00094578/BrisbaneAero	Australia	16.3	5	都市の標高が不明
+w:Australia/Broken_Hill	ブロークンヒル	Australia/00094691/BrokenHill	Australia	5.9	281	都市の標高が不明
+g:AU/Western Australia/Broome	ブルーメ	Australia/00094203/BroomeAirport	Australia	2.1	7	都市の標高が不明
+g:AU/Western Australia/Bullsbrook	Bullsbrook	Australia/00094610/PerthAirport	Australia	29.0	15	都市の標高が不明
+g:AU/Queensland/Cairns	ケアンズ	Australia/00094287/CairnsAero	Australia	5.2	2	都市の標高が不明
+g:AU/Australian Capital Territory/Canberra	キャンベラ	Australia/00094926/CanberraAirport	Australia	3.2	577	都市の標高が不明・地点が高い
+g:AU/Queensland/Coolangatta	Coolangatta	Australia/00094582/Murwillumbah	Australia	24.3	8	都市の標高が不明
+w:Australia/Currie	カレー（キング島）	Australia/00094850/KIngIslandAirport	Australia	6.2	35	都市の標高が不明
+g:AU/Northern Territory/Darwin	ダーウィン	Australia/00094120/DarwinAirport	Australia	8.0	30	都市の標高が不明
+g:AU/New South Wales/Dubbo	ダボ	Australia/00095719/DubboAirport	Australia	5.1	284	都市の標高が不明
+w:Australia/Eucla	ユークラ	Australia/00094647/Eucla	Australia	4.9	93	都市の標高が不明
+g:AU/Tasmania/Hobart	ホバート	Australia/00094970/Hobart	Australia	3.0	51	都市の標高が不明
+g:AU/Western Australia/Kalgoorlie	カルガリー	Australia/00094637/Kalgoorlie-BoulderAirport	Australia	4.1	365	都市の標高が不明
+g:AU/Northern Territory/Katherine	カサリン	Australia/00094131/Tindal	Australia	14.0	134	都市の標高が不明
+g:AU/Western Australia/Kununurra	カナナラ	Australia/00094216/KununurraAero	Australia	3.0	44	都市の標高が不明
+g:AU/Tasmania/Launceston	ローンセストン	Australia/00095966/LauncestonAirport	Australia	11.6	167	都市の標高が不明
+g:AU/Western Australia/Learmonth	Learmonth	Australia/00094302/LearmonthAirport	Australia	1.7	5	都市の標高が不明
+w:Australia/Lindeman	ハミルトン島	Australia/00094368/HamiltonIslandAirport	Australia	12.0	59	都市の標高が不明
+w:Australia/Lord_Howe	ロード・ハウ島	Australia/00094995/LordHoweIslandAero	Australia	1.0	5	都市の標高が不明
+w:Antarctica/Macquarie	マッコーリー島	Australia/00094998/MacquarieIsland	Australia	0.8	6	都市の標高が不明
+g:AU/Victoria/Melbourne	メルボルン	Australia/00095936/MelbourneOlympicPark	Australia	1.7	7	都市の標高が不明
+g:AU/Queensland/Mount Isa	Mount Isa	Australia/00094332/MountIsaAero	Australia	6.3	340	都市の標高が不明
+g:AU/Western Australia/Perth	パース	Australia/00094610/PerthAirport	Australia	13.5	15	都市の標高が不明
+g:AU/New South Wales/Richmond	リッチモンド	Australia/00095753/RichmondRAAF	Australia	0.9	19	都市の標高が不明
+g:AU/Queensland/Rockhampton	ロックハンプトン	Australia/00094374/RockhamptonAero	Australia	2.5	10	都市の標高が不明
+g:AU/New South Wales/Sydney	シドニー	Australia/00094768/SydneyObservatoryHill	Australia	2.7	39	都市の標高が不明
+g:AU/Queensland/Townsville	タウンズビル	Australia/00094294/TownsvilleAero	Australia	3.6	4	都市の標高が不明
+g:AU/South Australia/Woomera	ウーメラ	Australia/00094659/Woomera	Australia	0.8	167	都市の標高が不明
+g:AT/Graz	グラーツ	Austria/00011240/Graz_Flughafen	Austria	9.6	340	都市の標高が不明
+g:AT/Hohenems	Hohenems	Switzerland/00006681/StGallen	Switzerland	22.4	776	都市の標高が不明・地点が高い
+g:AT/Innsbruck	インスブルック	Austria/00011120/Innsbruck_Flugplatz	Austria	3.3	578	都市の標高が不明・地点が高い
+g:AT/Klagenfurt	クラーゲンフルト	Austria/00011231/Klagenfurt	Austria	2.8	450	都市の標高が不明
+g:AT/Linz	リンツ	Austria/00011012/Kremsmuenster	Austria	30.0	382	都市の標高が不明
+g:AT/Tulln	ツルン	Austria/00011035/Wien_Hohe_Warte	Austria	24.5	198	都市の標高が不明
+g:AT/Vienna	ウィーン	Austria/00011035/Wien_Hohe_Warte	Austria	5.5	198	都市の標高が不明
+g:AZ/Baku	バクー	WWIS 007/c00018	Baku			期間不明
+g:BS/Nassau	ナッソー	Bahamas/00078073/LyndenPindlingIntlAirport	Bahamas	12.4	8	都市の標高が不明
+g:BH/Al Hadd	ハッド	Bahrain/00041150/BahrainInternationalAirport	Bahrain	2.4	2	都市の標高が不明
+g:BH/Manama	マナーマ	Bahrain/00041150/BahrainInternationalAirport	Bahrain	7.5	2	都市の標高が不明
+g:BD/Chittagong	チッタゴン	Bangladesh/00041977/Ambagan_CTG	Bangladesh	2.7	-876	都市の標高が不明
+g:BD/Dhaka	ダッカ	Bangladesh/00041923/Dhaka	Bangladesh	5.5	8	都市の標高が不明
+g:BD/Solpur	Solpur	Bangladesh/00041923/Dhaka	Bangladesh	9.4	8	都市の標高が不明
+g:BB/Bridgetown	ブリッジタウン	Barbados/00078954/Charnocks	Barbados	14.1	56	都市の標高が不明
+g:BB/Paragon	Paragon	Barbados/00078954/Charnocks	Barbados	2.1	56	都市の標高が不明
+g:BY/Brest	ブレスト	Belarus/00033008/BREST	Belarus	2.1	142	都市の標高が不明
+g:BY/Homyel'	Homyel'	Belarus/00033041/GOMEL	Belarus	4.6	125	都市の標高が不明
+g:BY/Hrodna	Hrodna	Belarus/00026825/GRODNO	Belarus	18.2	133	都市の標高が不明
+g:BY/Mahilyow	Mahilyow	Belarus/00026863/MOGILEV	Belarus	17.2	192	都市の標高が不明
+g:BY/Minsk	ミンスク	Belarus/00026850/MINSK	Belarus	5.5	156	都市の標高が不明
+g:BY/Vitsyebsk	Vitsyebsk	Belarus/00026666/VITEBSK	Belarus	7.6	174	都市の標高が不明
+g:BE/Antwerp/Antwerp	アントワープ	Belgium/00006450/ANTWERPENDEURNE	Belgium	4.1	12	都市の標高が不明
+g:BE/Brussels, Flemish and Walloon Brabant/Beauvechain	Beauvechain	Belgium/00006458/BEAUVECHAIN	Belgium	4.2	113	都市の標高が不明
+g:BE/Liège/Bierset	Bierset	Belgium/00006478/BIERSET	Belgium	1.7	201	都市の標高が不明
+g:BE/Brussels, Flemish and Walloon Brabant/Brussels	ブリュッセル	Belgium/00006447/UCCLE	Belgium	4.4	99	都市の標高が不明
+g:BE/Liège/Elsenborn	Elsenborn	Belgium/00006496/ELSENBORN	Belgium	4.4	565	都市の標高が不明・地点が高い
+g:BE/Namur/Florennes	Florennes	Belgium/00006456/FLORENNES	Belgium	3.1	285	都市の標高が不明
+g:BE/Hainaut/Gosselies	Gosselies	Belgium/00006449/CHARLEROIGOSSELIES	Belgium	2.2	187	都市の標高が不明
+g:BE/Limburg/Kleine-Brogel	Kleine-Brogel	Belgium/00006479/KLEINEBROGEL	Belgium	2.1	61	都市の標高が不明
+g:BE/West-Flanders/Koksijde	Koksijde	Belgium/00006400/KOKSIJDE	Belgium	1.4	6	都市の標高が不明
+g:BE/West-Flanders/Oostende	Oostende	Belgium/00006407/OOSTENDEAIRPORT	Belgium	2.8	3	都市の標高が不明
+g:BZ/Belize City	ベリーズ・シティ	Belize/00078583/PhillipGoldsonAirport	Belize	13.6	5	都市の標高が不明
+g:BJ/Cotonou	コトヌー	Benin/00065344/Cotonou	Benin	5.6	7	都市の標高が不明
+g:BJ/Porto-Novo	ポルトノボ	Benin/00065344/Cotonou	Benin	29.8	7	都市の標高が不明
+g:BM/Hamilton	ハミルトン	Bermuda/00078016/BermudaWeatherService	Bermuda	12.9	6	都市の標高が不明
+g:BM/Saint George	セント・ジョージ	Bermuda/00078016/BermudaWeatherService	Bermuda	1.6	6	都市の標高が不明
+g:BT/Thimphu	ティンプー	WWIS 191/c01273	Paro			期間不明
+g:BA/Banja Luka	バニャルーカ	Bosnia_and_Herzegovina_Srpska/00014542/Banjaluka	Bosnia_and_Herzegovina_Srpska	2.6	153	都市の標高が不明
+g:BA/Mostar	モスタル	Bosnia_and_Herzegovina/00014648/MOSTAR	Bosnia_and_Herzegovina	1.4	99	都市の標高が不明
+g:BA/Sarajevo	サラエボ	Bosnia_and_Herzegovina/00014654/SARAJEVO	Bosnia_and_Herzegovina	3.8	630	都市の標高が不明・地点が高い
+g:BR/Sergipe/Aracaju	アラカジュ	Brazil/00083096/ARACAJU	Brazil	4.3	4	都市の標高が不明
+w:America/Araguaina	アラグアイーナ	Brazil/00082659/ARAGUAINA	Brazil	10.7	232	都市の標高が不明
+g:BR/Mato Grosso/Barra do Garças	Barra do Garças	Brazil/00083368/ARAGARCAS	Brazil	2.3	327	都市の標高が不明
+g:BR/Minas Gerais/Belo Horizonte	ベロオリゾンテ	Brazil/00083587/BELO_HORIZONTE	Brazil	2.7	916	都市の標高が不明・地点が高い
+g:BR/Pará/Belém	ベレン	Brazil/00082191/BELEM	Brazil	5.4	7	都市の標高が不明
+g:BR/Bahia/Bom Jesus da Lapa	ボン・ジーズス・ダ・ラパ	Brazil/00083288/BOM_JESUS_DA_LAPA	Brazil	1.3	448	都市の標高が不明
+g:BR/Distrito Federal/Brasília	ブラジリア	Brazil/00083377/BRASILIA	Brazil	1.2	1161	都市の標高が不明・地点が高い
+g:BR/Mato Grosso do Sul/Campo Grande	カンポグランデ	WWIS 136/c01064	Campo Grande			期間不明
+g:BR/Rio Grande do Sul/Canoas	Canoas	Brazil/00083967/PORTO_ALEGRE	Brazil	14.7	41	都市の標高が不明
+g:BR/Pará/Conceição do Araguaia	Conceição do Araguaia	Brazil/00082861/CONCEICAO_DO_ARAGUAIA	Brazil	4.1	179	都市の標高が不明
+g:BR/Mato Grosso/Cuiabá	クイアバ	WWIS 136/c01065	Cuiaba			期間不明
+g:BR/Paraná/Curitiba	クリティバ	Brazil/00083842/CURITIBA	Brazil	4.1	924	都市の標高が不明・地点が高い
+g:BR/Ceará/Fortaleza	フォルタレザ	Brazil/00082397/FORTALEZA	Brazil	11.7	30	都市の標高が不明
+g:BR/Paraná/Foz do Iguaçu	Foz do Iguaçu	Argentina/00087097/IGUAZU_AERO	Argentina	22.7	270	都市の標高が不明
+g:BR/Paraíba/João Pessoa	João Pessoa	Brazil/00082798/JOAO_PESSOA	Brazil	3.1	10	都市の標高が不明
+g:BR/Minas Gerais/Juiz de Fora	ジュイスデフォラ	Brazil/00083692/JUIZ_DE_FORA	Brazil	2.3	937	都市の標高が不明・地点が高い
+g:BR/Santa Catarina/Lages	Lages	Brazil/00083891/LAGES	Brazil	2.3	953	都市の標高が不明・地点が高い
+g:BR/Alagoas/Maceió	マセイオ	WWIS 136/c01072	Maceio			期間不明
+g:BR/Amazonas/Manaus	マナウス	Brazil/00082331/MANAUS	Brazil	1.5	61	都市の標高が不明
+g:BR/Paraná/Maringá	Maringá	Brazil/00083767/MARINGA	Brazil	1.9	542	都市の標高が不明・地点が高い
+g:BR/Minas Gerais/Montes Claros	Montes Claros	Brazil/00083437/MONTES_CLAROS	Brazil	4.2	646	都市の標高が不明・地点が高い
+g:BR/Rio Grande do Norte/Natal	ナタール	Brazil/00082598/NATAL	Brazil	6.0	48	都市の標高が不明
+g:BR/Pernambuco/Petrolina	ペトロリナ	Brazil/00082983/PETROLINA	Brazil	2.8	372	都市の標高が不明
+g:BR/Mato Grosso do Sul/Ponta Porã	ポンタポラン	Paraguay/00086097/Pedro_Juan_Caballero	Paraguay	16.8	563	都市の標高が不明・地点が高い
+g:BR/Rio Grande do Sul/Porto Alegre	ポルト・アレグレ	Brazil/00083967/PORTO_ALEGRE	Brazil	3.3	41	都市の標高が不明
+g:BR/Rondônia/Porto Velho	ポルト・ベーリョ	WWIS 136/c01077	Porto Velho			期間不明
+g:BR/Pernambuco/Recife	レシフェ	Brazil/00082900/RECIFE_CURADO	Brazil	6.6	11	都市の標高が不明
+g:BR/Acre/Rio Branco	リオ・ブランコ	Brazil/00082915/RIO_BRANCO	Brazil	7.6	161	都市の標高が不明
+g:BR/Rio de Janeiro/Rio de Janeiro	リオ・デ・ジャネイロ	WWIS 136/c01080	Rio De Janeiro			期間不明
+g:BR/Bahia/Salvador	サルバドル	Brazil/00083229/SALVADOR_ONDINA	Brazil	2.8	47	都市の標高が不明
+g:BR/Rio Grande do Sul/Santa Maria	サンタ・マリア	Brazil/00083936/SANTA_MARIA	Brazil	8.9	103	都市の標高が不明
+g:BR/Espírito Santo/Serra	Serra	Brazil/00083648/VITORIA	Brazil	21.2	36	都市の標高が不明
+g:BR/São Paulo/São Paulo	サンパウロ	WWIS 136/c01083	Sao Paulo			期間不明
+g:BR/Minas Gerais/Uberaba	ウベラバ	Brazil/00083577/UBERABA	Brazil	3.8	753	都市の標高が不明・地点が高い
+g:BR/Rio Grande do Sul/Uruguaiana	ウルグアイアナ	Argentina/00087289/PASO_DE_LOS_LIBRES_AERO	Argentina	9.2	70	都市の標高が不明
+g:BR/Espírito Santo/Vila Velha	Vila Velha	Brazil/00083648/VITORIA	Brazil	3.0	36	都市の標高が不明
+g:BR/Espírito Santo/Vitória	Vitória	Brazil/00083648/VITORIA	Brazil	3.4	36	都市の標高が不明
+g:BN/Bandar Seri Begawan	バンダレ・スリ・ブガワン	Brunei_Darussalam/00096315/BRUNEI	Brunei_Darussalam	7.4	-876	都市の標高が不明
+w:Asia/Brunei	ブルネイ	Brunei_Darussalam/00096315/BRUNEI	Brunei_Darussalam	2.6	-876	都市の標高が不明
+g:BG/Burgas	ブルガス	Bulgaria/00015655/Burgas	Bulgaria	1.5	21	都市の標高が不明
+g:BG/Sofia	ソフィア	Bulgaria/00015614/Sofia	Bulgaria	6.3	586	都市の標高が不明・地点が高い
+g:BG/Varna	バルナ	Bulgaria/00015552/Varna	Bulgaria	2.9	39	都市の標高が不明
+g:KH/Phnom Penh	プノン・ペン	WWIS 145/c00348	Phnom Penh - Pochentong			期間不明
+g:CM/Douala	ドゥアラ	WWIS 055/c00257	Yaounde			期間不明
+g:CA/Quebec/Bagotville	バゴットヴイル	Canada/00071727/Bagotville_A	Canada	7.9	159	都市の標高が不明
+g:CA/Alberta/Calgary	カルガリー	WWIS 056/c00622	Calgary, Alberta			期間不明
+g:CA/Nunavut/Cambridge Bay	ケンブリッジ湾	Canada/00071288/Cambridge_Bay_Gsn	Canada	3.5	19	都市の標高が不明
+g:CA/Newfoundland and Labrador/Cartwright	カートライト	Canada/00071818/Cartwright_A	Canada	2.6	17	都市の標高が不明
+g:CA/Alberta/Cold Lake	コールドレイク	Canada/00071120/Cold_Lake_A	Canada	9.1	541	都市の標高が不明・地点が高い
+g:CA/Alberta/Edmonton	エドモートン	Canada/00071155/Edmonton_International_Cs	Canada	27.9	705	都市の標高が不明・地点が高い
+g:CA/Saskatchewan/Estevan	エステバン	Canada/00071559/Estevan	Canada	6.6	578	都市の標高が不明・地点が高い
+g:CA/Nunavut/Eureka	ユリーカ	Canada/00071613/Eureka_Climate	Canada	25.8	10	都市の標高が不明
+g:CA/Northwest Territories/Fort Simpson	Fort Simpson	Canada/00071365/Fort_Simpson_Climate	Canada	11.5	168	都市の標高が不明
+g:CA/Northwest Territories/Fort Smith	フォート・スミス	Canada/00071362/Fort_Smith_Climate	Canada	3.8	205	都市の標高が不明
+g:CA/Newfoundland and Labrador/Gander	ガンダー	Canada/00071742/Gander_Airport_Cs	Canada	1.3	151	都市の標高が不明
+g:CA/Ontario/Geraldton	ジェラルトン	Canada/00071834/Geraldton_A	Canada	7.2	348	都市の標高が不明
+g:CA/Newfoundland and Labrador/Goose Bay	グース・ベイ	Canada/00071816/Goose_A	Canada	1.8	49	都市の標高が不明
+g:CA/Nova Scotia/Halifax	ハリファックス	WWIS 056/c00637	Halifax, Nova Scotia			期間不明
+g:CA/Northwest Territories/Hay River	ヘー川	Canada/00071361/Hay_River_Climate	Canada	4.3	164	都市の標高が不明
+g:CA/Northwest Territories/Inuvik	イヌヴィック	WWIS 056/c00643	Inuvik, Northwest Territories			期間不明
+g:CA/Nunavut/Iqaluit	イカルイト	WWIS 056/c00613	Iqaluit, Nunavut			期間不明
+g:CA/Quebec/Jonquière	Jonquière	Canada/00071727/Bagotville_A	Canada	21.7	159	都市の標高が不明
+g:CA/British Columbia/Kamloops	カムループス	Canada/00071741/Kamloops_Aut	Canada	8.4	344	都市の標高が不明
+g:CA/Ontario/Kapuskasing	カパスケーシング	Canada/00071299/Kapuskasing_Cda_On	Canada	1.5	223	都市の標高が不明
+g:CA/Nunavut/Kugaaruk	Kugaaruk	Canada/00071407/Kugaaruk_Climate	Canada	1.2	16	都市の標高が不明
+g:CA/Nunavut/Kugluktuk	ヌナブット	Canada/00071332/Kugluktuk_Climate	Canada	2.8	23	都市の標高が不明
+g:CA/Quebec/Kuujjuaq	Kuujjuaq	Canada/00071906/Kuujjuaq_A	Canada	10.5	40	都市の標高が不明
+g:CA/Quebec/La Baie	La Baie	Canada/00071727/Bagotville_A	Canada	8.8	159	都市の標高が不明
+g:CA/Saskatchewan/La Ronge	La Ronge	Canada/00071586/La_Ronge_Rcs	Canada	5.5	377	都市の標高が不明
+g:CA/Quebec/Montreal	モントリオール	WWIS 056/c00634	Montreal, Quebec			期間不明
+g:CA/Northwest Territories/Norman Wells	ノーマンウェルズ	Canada/00071480/Norman_Wells_Climate	Canada	4.5	92	都市の標高が不明
+g:CA/British Columbia/North Kamloops	North Kamloops	Canada/00071741/Kamloops_Aut	Canada	5.5	344	都市の標高が不明
+g:CA/Ontario/Ottawa	オタワ	WWIS 056/c00265	Ottawa, Ontario			期間不明
+g:CA/Saskatchewan/Regina	レジーナ	WWIS 056/c00629	Regina, Saskatchewan			期間不明
+g:CA/Nunavut/Resolute	レゾルート	Canada/00071018/Resolute_Cs	Canada	3.2	45	都市の標高が不明
+g:CA/Newfoundland and Labrador/Saint John's	セント・ジョンズ	WWIS 056/c00642	St Johns, Newfoundland			期間不明
+g:CA/New Brunswick/Saint Leonard	セント・レオナルド	United_States/99999999/LIMESTONE_4_NNW	United_States	23.1	225	都市の標高が不明
+g:CA/Manitoba/The Pas	ザパー	Canada/00071695/The_Pas_Climate	Canada	20.0	272	都市の標高が不明
+g:CA/Manitoba/Thompson	トムソン	Canada/00071079/Thompson_A	Canada	6.1	224	都市の標高が不明
+g:CA/Ontario/Thunder Bay	サンダーベイ	WWIS 056/c00631	Thunder Bay, Ontario			期間不明
+g:CA/Ontario/Toronto	トロント	WWIS 056/c00264	Toronto, Ontario			期間不明
+g:CA/British Columbia/Vancouver	バンクーバー	WWIS 056/c00266	Vancouver, British Columbia			期間不明
+g:CA/Yukon Territory/Whitehorse	ホワイトホース	WWIS 056/c00614	Whitehorse, Yukon Territories			期間不明
+g:CA/Ontario/Windsor	ウィンザー	United_States/00072537/DETROIT_METRO_AP	United_States	27.0	192	都市の標高が不明
+g:CA/Manitoba/Winnipeg	ウィニペグ	WWIS 056/c00630	Winnipeg, Manitoba			期間不明
+g:CA/Northwest Territories/Yellowknife	イエローナイフ	WWIS 056/c00615	Yellowknife, Northwest Territories			期間不明
+w:Atlantic/Cape_Verde	プライア	Cabo_Verde_Republic/00008589/PRAIA	Cabo_Verde_Republic	2.6	70	都市の標高が不明
+g:CV/Preguiça	Preguiça	Cabo_Verde_Republic/00008594/SAL	Cabo_Verde_Republic	2.6	54	都市の標高が不明
+g:KY/George Town	ジョージ・タウン	Cayman_Islands/00078384/OwenRobertIntlAirport	Cayman_Islands	2.8	3	都市の標高が不明
+g:KY/Red Bay Estate	Red Bay Estate	Cayman_Islands/00078384/OwenRobertIntlAirport	Cayman_Islands	1.3	3	都市の標高が不明
+g:CF/Bangui	バンギ	Central_African_Republic/00064650/Bangui	Central_African_Republic	8.2	365	都市の標高が不明
+g:CF/Berberati	ベルベラティ	Central_African_Republic/00064600/Berberati	Central_African_Republic	5.5	583	都市の標高が不明・地点が高い
+g:CL/Antofagasta	アントファガスタ	Chile/00085442/Cerromorenoaeropuertoantofagas	Chile	22.3	112	都市の標高が不明
+g:CL/Arica	アリカ	Chile/00085406/Chacallutaaeropuertoarica	Chile	14.2	50	都市の標高が不明
+g:CL/Balmaceda	Balmaceda	Chile/00085874/Balmacedaad	Chile	0.4	517	都市の標高が不明・地点が高い
+g:CL/Concepción	コンセプシオン	Chile/00085682/Carrielsuraeropuertoconcepcion	Chile	6.0	13	都市の標高が不明
+g:CL/Concón	Concón	Chile/00085560/Rodelillovinadelmarad	Chile	16.3	330	都市の標高が不明
+g:CL/Hanga Roa	ハンガ・ロア	Chile/00085469/Isladepascuaad	Chile	1.0	44	都市の標高が不明
+g:CL/La Serena	ラセレナ	Chile/00085488/LafloridaaerodromolaSerena	Chile	4.6	137	都市の標高が不明
+g:CL/Puerto Montt	Puerto Montt	Chile/00085799/EltepualaeropuertopuertoMontt	Chile	13.5	87	都市の標高が不明
+g:CL/Punta Arenas	プンタ・アレーナス	Chile/00085934/Carlosibanezaeropuertopuntaare	Chile	17.3	36	都市の標高が不明
+g:CL/Quilpué	Quilpué	Chile/00085560/Rodelillovinadelmarad	Chile	10.8	330	都市の標高が不明
+g:CL/Santa Teresa de Lo Ovalle	Santa Teresa de Lo Ovalle	Chile/00085574/Pudahuelaeropuertosantiago	Chile	0.7	482	都市の標高が不明
+g:CL/Santiago	サンチアゴ	Chile/00085577/Quintanormalsantiago	Chile	1.6	520	都市の標高が不明・地点が高い
+g:CL/Temuco	テムコ	Chile/00085743/Maquehueaerodromotemuco	Chile	4.8	86	都市の標高が不明
+g:CL/Valparaíso	Valparaíso	Chile/00085560/Rodelillovinadelmarad	Chile	6.3	330	都市の標高が不明
+g:CL/Viña del Mar	Viña del Mar	Chile/00085560/Rodelillovinadelmarad	Chile	4.5	330	都市の標高が不明
+g:CN/Beijing/Beijing	北京	China/00054511/BEIJING	China	9.2	32	都市の標高が不明
+g:CN/Jilin/Changchun	チャンチュン	China/00054161/CHANGCHUN	China	8.5	238	都市の標高が不明
+g:CN/Hunan/Changsha	長沙	China/00057687/CHANGSHA	China	20.4	119	都市の標高が不明
+g:CN/Sichuan/Chengdu	成都	China/00056187/WENJIANG	China	21.0	555	都市の標高が不明・地点が高い
+g:CN/Chongqing/Chongqing	重慶	China/00057516/CHONGQING	China	8.2	260	都市の標高が不明
+g:CN/Liaoning/Dalian	ダリアン	China/00054662/DALIAN	China	2.8	97	都市の標高が不明
+g:CN/Fujian/Fuzhou	福州	China/00058847/FUZHOU	China	3.3	85	都市の標高が不明
+g:CN/Guangdong/Guangzhou	広州	China/00059287/GUANGZHOU	China	26.2	72	都市の標高が不明
+g:CN/Guangxi/Guilin	桂林	China/00057957/GUILIN	China	5.5	166	都市の標高が不明
+g:CN/Zhejiang/Hangzhou	Hangzhou	China/00058457/HANGZHOU	China	2.8	43	都市の標高が不明
+g:CN/Heilongjiang/Harbin	哈爾浜	China/00050953/HARBIN	China	21.0	118	都市の標高が不明
+g:CN/Inner Mongolia/Hohhot	呼和浩徳	China/00053463/HOHHOT	China	8.2	1154	都市の標高が不明・地点が高い
+g:CN/Shandong/Jinan	済南	China/00054823/JINAN	China	4.7	169	都市の標高が不明
+g:CN/Xinjiang/Kashi	カシュガル	China/00051709/KASHI	China	19.9	1387	都市の標高が不明・地点が高い
+g:CN/Yunnan/Kunming	昆明	China/00056778/KUNMING	China	4.4	1892	都市の標高が不明・地点が高い
+g:CN/Jiangsu/Nanjing	南京	China/00058238/NANJING	China	18.6	32	都市の標高が不明
+g:CN/Guangxi/Nanning	Nanning	China/00059431/NANNING	China	24.3	152	都市の標高が不明
+g:CN/Shandong/Qingdao	青島	China/00054857/QINGDAO	China	4.9	77	都市の標高が不明
+g:CN/Hainan/Sanya	サンヤ	China/00059948/SANYA	China	8.3	420	都市の標高が不明
+g:CN/Shanghai/Shanghai	上海	China/00058362/SHANGHAI__BAOSHAN	China	22.0	9	都市の標高が不明
+g:CN/Guangdong/Shantou	汕頭	China/00059316/SHANTOU	China	5.0	3	都市の標高が不明
+g:CN/Liaoning/Shenyang	瀋陽	China/00054342/SHENYANG	China	10.0	49	都市の標高が不明
+g:CN/Guangdong/Shenzhen	深川	Hong_Kong,_China/00045005/HongKongObservatory	Hong_Kong,_China	26.1	32	都市の標高が不明
+g:CN/Shanxi/Taiyuan	台南	China/00053772/TAIYUAN	China	27.8	777	都市の標高が不明・地点が高い
+g:CN/Tianjin/Tianjin	天津	WWIS 001/c00353	Tianjin			期間不明
+g:CN/Xinjiang/Urumqi	烏魯木斉	China/00051463/WU_LU_MU_QI	China	5.8	936	都市の標高が不明・地点が高い
+g:CN/Hubei/Wuhan	武漢	China/00057494/WUHAN	China	20.8	24	都市の標高が不明
+g:CN/Shaanxi/Xi'an	西安	China/00057131/JINGHE	China	19.5	411	都市の標高が不明
+g:CN/Fujian/Xiamen	シアメン	China/00059134/XIAMEN	China	0.2	139	都市の標高が不明
+g:CN/Henan/Zhengzhou	鄭州	China/00057083/ZHENGZHOU	China	4.2	111	都市の標高が不明
+g:CX/Drumsite	Drumsite	Australia/00096995/ChristmasIslandAero	Australia	2.1	261	都市の標高が不明
+g:CX/Flying Fish Cove	クリスマス島	Australia/00096995/ChristmasIslandAero	Australia	4.9	261	都市の標高が不明
+g:CC/Bantam Village	Bantam Village	Australia/00096996/CocosIslandAirport	Australia	9.7	3	都市の標高が不明
+w:Indian/Cocos	ココス諸島	Australia/00096996/CocosIslandAirport	Australia	9.3	3	都市の標高が不明
+g:CO/Armenia	アルメニア	Colombia/26125061/Aeropuerto_El_Eden__AUT_	Colombia	10.7	1229	都市の標高が不明・地点が高い
+g:CO/Barranquilla	バランキヤ	Colombia/29045190/Aeropuerto_E_Cortissoz__AUT_	Colombia	5.4	14	都市の標高が不明
+g:CO/Bogotá	ボゴタ	Colombia/21205791/El_Dorado_Catam__AUT_	Colombia	14.0	2547	都市の標高が不明・地点が高い
+g:CO/Bucaramanga	ブカラマンガ	Colombia/23195502/Aeropuerto_Palonegro	Colombia	6.5	1189	都市の標高が不明・地点が高い
+g:CO/Cali	カリ	Colombia/26075040/Aeropuerto_Alfonso_Bonilla	Colombia	18.7	970	都市の標高が不明・地点が高い
+g:CO/Cartagena	カルタヘナ	Colombia/14015080/Aeropuerto_Rafael_Nunez	Colombia	5.3	2	都市の標高が不明
+g:CO/Cúcuta	Cúcuta	Colombia/16015010/Aeropuerto_Camilo_Daza	Colombia	5.2	250	都市の標高が不明
+g:CO/Ibagué	イバゲ	Colombia/21245040/Aeropuerto_Perales	Colombia	6.0	943	都市の標高が不明・地点が高い
+g:CO/Ipiales	イピアレス	Colombia/52055230/Aeropuerto_San_Luis__AUT_	Colombia	6.2	2961	都市の標高が不明・地点が高い
+g:CO/Leticia	レチシア	Colombia/48015050/Aeropuerto_Vasquez_Cobo	Colombia	2.4	84	都市の標高が不明
+g:CO/Medellín	メリデン	Colombia/27015330/Olaya_Herrera__AUT_	Colombia	3.8	1490	都市の標高が不明・地点が高い
+g:CO/Monteria	モンテリア	Colombia/13035501/Aeropuerto_los_Garzones	Colombia	10.1	20	都市の標高が不明
+g:CO/Pasto	パスト	Colombia/52045010/Obonuco	Colombia	3.9	2710	都市の標高が不明・地点が高い
+g:CO/Pereira	ペレイラ	Colombia/26135040/Aeropuerto_Matecana	Colombia	4.5	1342	都市の標高が不明・地点が高い
+g:CO/Popayán	ポパヤン	Colombia/26025100/Tunia	Colombia	26.8	1822	都市の標高が不明・地点が高い
+g:CO/Quibdó	キブド	Colombia/11045010/Aeropuerto_El_Carano	Colombia	1.3	75	都市の標高が不明
+g:CO/Riohacha	リオアチャ	Colombia/15065180/Aeropuerto_Almirante_Padilla_	Colombia	1.8	4	都市の標高が不明
+g:CO/Rionegro	リオネグロ	Colombia/23085270/Aeropuerto_Jose_Maria_Cordova_	Colombia	4.8	2157	都市の標高が不明・地点が高い
+g:CO/San Andrés	San Andrés	Colombia/17015010/Aeropuerto_Sesquicentenario	Colombia	5.8	1	都市の標高が不明
+g:CO/Santa Marta	サンタ・マルタ	Colombia/15015050/Aeropuerto_Simon_Bolivar	Colombia	13.6	4	都市の標高が不明
+g:CO/Villavicencio	ビヤビセンシオ	Colombia/35035020/Aeropuerto_Vanguardia	Colombia	2.2	422	都市の標高が不明
+g:KM/Moroni	モロニ	WWIS 058/c00311	Moroni			期間不明
+g:CD/Kinshasa	キンシャサ	Dem._Rep._Congo/00064450/BRAZZAVILLE	Dem._Rep._Congo	11.4	315	都市の標高が不明
+g:CG/Brazzaville	ブラザビル	Dem._Rep._Congo/00064450/BRAZZAVILLE	Dem._Rep._Congo	4.0	315	都市の標高が不明
+g:CR/Alajuela	アラフエラ	Costa_Rica/00078762/JuanSantamariaInternationalAir	Costa_Rica	6.6	913	都市の標高が不明・地点が高い
+g:CR/Liberia	リベリア	Costa_Rica/00078774/DanielOduberInternationalAirpo	Costa_Rica	12.2	70	都市の標高が不明
+g:CR/Mata de Palo	Mata de Palo	Costa_Rica/00078764/TobiasBolanosPalmaAirport	Costa_Rica	1.9	997	都市の標高が不明・地点が高い
+g:CR/Puerto Limón	Puerto Limón	Costa_Rica/00078767/PuertoLimon	Costa_Rica	5.8	5	都市の標高が不明
+g:CR/San José	サンホセ	Costa_Rica/00078764/TobiasBolanosPalmaAirport	Costa_Rica	5.8	997	都市の標高が不明・地点が高い
+g:HR/Dubrovnik	ドゥブロブニク	Bosnia_and_Herzegovina_Srpska/00014668/Trebinje	Bosnia_and_Herzegovina_Srpska	21.8	300	都市の標高が不明
+g:HR/Jelovice	Jelovice	Italy/00016110/Trieste	Italy	28.3	3	都市の標高が不明
+g:HR/Zagreb	ザグレブ	Croatia/00014240/ZagrebMaksimir	Croatia	3.6	123	都市の標高が不明
+g:CU/Havana	ハバナ	WWIS 131/c00280	Havana			期間不明
+g:CY/Larnaca	Larnaca	Cyprus/00017609/LarnakaAirport	Cyprus	4.9	2	都市の標高が不明
+g:CY/Nicosia	ニコシア	Cyprus/00017607/AthalassaRadiosonde	Cyprus	4.0	162	都市の標高が不明
+g:CY/Paphos	Paphos	Cyprus/00017600/PafosAirport	Cyprus	9.2	9	都市の標高が不明
+g:CY/Tymbou	Tymbou	Cyprus/00017607/AthalassaRadiosonde	Cyprus	10.5	162	都市の標高が不明
+g:CZ/Brno	ブルノ	Czech_Republic/00011723/BrnoTurany	Czech_Republic	6.6	241	都市の標高が不明
+g:CZ/Holešov	Holešov	Czech_Republic/00011774/Holesov	Czech_Republic	1.7	222	都市の標高が不明
+g:CZ/Hradec Králové	Hradec Králové	Czech_Republic/00011652/Pardubice	Czech_Republic	22.5	225	都市の標高が不明
+g:CZ/Jihlava	Jihlava	Czech_Republic/00011659/Pribyslav	Czech_Republic	23.8	532	都市の標高が不明・地点が高い
+g:CZ/Karlovy Vary	カルロビバリ	Czech_Republic/00011414/KarlovyVary	Czech_Republic	1.9	603	都市の標高が不明・地点が高い
+g:CZ/Liberec	リベレッツ	Czech_Republic/00011603/Liberec	Czech_Republic	3.0	398	都市の標高が不明
+g:CZ/Olomouc	Olomouc	Czech_Republic/00011710/Luka	Czech_Republic	22.4	510	都市の標高が不明・地点が高い
+g:CZ/Ostrava	Ostrava	Czech_Republic/00011782/OstravaMosnov	Czech_Republic	19.9	253	都市の標高が不明
+g:CZ/Pardubice	Pardubice	Czech_Republic/00011652/Pardubice	Czech_Republic	3.8	225	都市の標高が不明
+g:CZ/Prague	プラハ	Czech_Republic/00011567/PrahaKbely	Czech_Republic	6.7	284	都市の標高が不明
+g:CZ/Zlín	Zlín	Czech_Republic/00011774/Holesov	Czech_Republic	12.0	222	都市の標高が不明
+g:CZ/Ústí nad Labem	Ústí nad Labem	Czech_Republic/00011502/UstiNadLabem	Czech_Republic	2.7	375	都市の標高が不明
+g:CZ/České Budějovice	České Budějovice	Czech_Republic/00011546/CeskeBudejoviceRoznov	Czech_Republic	2.5	395	都市の標高が不明
+g:DK/Copenhagen	コペンハーゲン	WWIS 173/c00190	Copenhagen			期間不明
+g:DK/Kastrup	Kastrup	Sweden/00002635/Malmo_A	Sweden	27.3	20	都市の標高が不明
+g:DJ/Djibouti	ジブチ	WWIS 126/c00250	Djibouti			期間不明
+g:DM/Marigot	Marigot	Dominica/00078905/DouglasCharlesAP	Dominica	0.0	12	都市の標高が不明
+g:DM/Roseau	ロゾー	Dominica/00078906/CanefieldAP	Dominica	16.4	5	都市の標高が不明
+g:DM/Saint Joseph	セント・ジョセフ	Dominica/00078906/CanefieldAP	Dominica	5.1	5	都市の標高が不明
+g:DO/Mancha Nueva	Mancha Nueva	Dominican_Republic/00078485/LasAmericas	Dominican_Republic	0.3	7	都市の標高が不明
+g:DO/Pantanal	Pantanal	Dominican_Republic/00078479/PuntaCana	Dominican_Republic	3.5	7	都市の標高が不明
+g:DO/Puerto Plata	Puerto Plata	Dominican_Republic/00078457/ALaUnion	Dominican_Republic	13.6	16	都市の標高が不明
+g:DO/Santiago	サンチアゴ	Dominican_Republic/00078460/Santiago	Dominican_Republic	11.9	170	都市の標高が不明
+g:DO/Santo Domingo	サントドミンゴ	Dominican_Republic/00078486/SantoDomingo	Dominican_Republic	3.1	14	都市の標高が不明
+g:EG/Cairo	カイロ	Egypt/00062366/CairoAP	Egypt	24.7	64	都市の標高が不明
+g:EG/Luxor	ルクソール	WWIS 059/c01271	Luxor			期間不明
+g:EG/Sharm ash Shaykh	Sharm ash Shaykh	Egypt/00062460/SharmElSheikhAP	Egypt	14.8	-876	都市の標高が不明
+g:EG/Taba	Taba	Israel/00040199/ELAT	Israel	8.6	22	都市の標高が不明
+g:SV/Comalapa	Comalapa	El_Salvador/00078663/ILOPANGO	El_Salvador	22.5	624	都市の標高が不明・地点が高い
+g:SV/Ilopango	Ilopango	El_Salvador/00078663/ILOPANGO	El_Salvador	1.0	624	都市の標高が不明・地点が高い
+g:SV/San Salvador	サン・サルバドル	El_Salvador/00078663/ILOPANGO	El_Salvador	9.3	624	都市の標高が不明・地点が高い
+w:Africa/Asmara	アスマラ	WWIS 042/c00155	Asmara			期間不明
+g:EE/Pärnu	Pärnu	Estonia/00026231/Parnu	Estonia	2.0	2	都市の標高が不明
+g:EE/Tallinn	タリン	Estonia/00026038/Tallinn-Harku	Estonia	8.1	33	都市の標高が不明
+g:EE/Tartu	タルトゥ	Estonia/00026242/Tartu-Toravere	Estonia	19.7	70	都市の標高が不明
+w:Africa/Addis_Ababa	アディスアベバ	WWIS 060/c00162	Addis Ababa			期間不明
+g:FO/Sørvágur	Sørvágur	Denmark_Faroe_Islands/00006011/Torshavn	Denmark_Faroe_Islands	28.3	54	都市の標高が不明
+g:FO/Tórshavn	フェロー諸島	Denmark_Faroe_Islands/00006011/Torshavn	Denmark_Faroe_Islands	0.7	54	都市の標高が不明
+g:FJ/Suva	スバ	Fiji/00091690/LaucalaBay	Fiji	1.4	6	都市の標高が不明
+g:FI/Halli	ハリー	Finland/00002945/Jamsa_Halli_Lentoasema	Finland	1.9	144	都市の標高が不明
+g:FI/Helsinki	ヘルシンキ	Finland/00002978/HelsinkiKaisaniemi	Finland	0.6	3	都市の標高が不明
+g:FI/Ivalo	イバロ	Finland/00002722/Inari_Saariselka_Matkailukesku	Finland	27.2	302	都市の標高が不明
+g:FI/Jyväskylä	Jyväskylä	Finland/00002935/Jyvaskyla_Lentoasema	Finland	18.5	139	都市の標高が不明
+g:FI/Kauhava	Kauhava	Finland/00002913/Kauhava_Lentokentta	Finland	3.0	42	都市の標高が不明
+g:FI/Kemi	ケミ	Sweden/00002197/Haparanda_A	Sweden	23.1	13	都市の標高が不明
+g:FI/Mikkeli	ミッケリ	Finland/00002947/MikkeliLentoasema	Finland	2.6	99	都市の標高が不明
+g:FI/Rovaniemi	ロバニエミ	Finland/00002845/RovaniemiLentoasema	Finland	8.7	189	都市の標高が不明
+g:FI/Savonlinna	サボンリンナ	Finland/00002778/SavonlinnaPunkaharjuLaukansaar	Finland	23.8	79	都市の標高が不明
+g:FI/Seinäjoki	Seinäjoki	Finland/00002833/Seinajoki_Pelmaa	Finland	23.2	26	都市の標高が不明
+g:FI/Tampere	Tampere	Finland/00002763/Tampere_Harmala	Finland	3.8	85	都市の標高が不明
+g:FI/Turku	トゥルク	Finland/00002828/Kaarina_Yltoinen	Finland	16.3	6	都市の標高が不明
+g:FI/Utti	Utti	Finland/00002830/KouvolaAnjala	Finland	21.9	31	都市の標高が不明
+g:FI/Vantaa	ヴァンター	Finland/00002978/HelsinkiKaisaniemi	Finland	24.1	3	都市の標高が不明
+g:FI/Varkaus	バルカウス	Finland/00002850/VarkausKosulanniemi	Finland	0.7	83	都市の標高が不明
+g:FR/Agen	アジャン	France/00007524/Agen_La_Garenne	France	4.4	58	都市の標高が不明
+g:FR/Ajaccio	アジャクシオ	France/00007761/AJACCIO	France	4.9	5	都市の標高が不明
+g:FR/Alençon	Alençon	France/00007139/ALENCON	France	2.4	143	都市の標高が不明
+g:FR/Auch	オーシュ	France/00007622/AUCH	France	4.6	122	都市の標高が不明
+g:FR/Aurillac	オーリヤック	France/00007549/AURILLAC	France	3.8	632	都市の標高が不明・地点が高い
+g:FR/Bastia	バスティア	France/00007790/BASTIA	France	18.2	10	都市の標高が不明
+g:FR/Beauvais	ボーベー	France/00007055/BEAUVAIS_TILLE	France	3.5	89	都市の標高が不明
+g:FR/Bergerac	ベルジュラック	France/00007530/BERGERAC	France	4.4	49	都市の標高が不明
+g:FR/Biarritz	ビアリッツ	France/00007602/BIARRITZ_PAYS_BASQUE	France	3.1	71	都市の標高が不明
+g:FR/Bordeaux	ボルドー	France/00007510/BORDEAUX_MERIGNAC	France	9.8	47	都市の標高が不明
+g:FR/Bourg-en-Bresse	ブール＝カン＝ブレス	France/00007482/AMBERIEU	France	26.7	250	都市の標高が不明
+g:FR/Bourges	ブールジュ	France/00007255/BOURGES	France	4.1	161	都市の標高が不明
+g:FR/Brest	ブレスト	France/00007110/BREST_GUIPAVAS	France	9.3	94	都市の標高が不明
+g:FR/Brive	ブリーブ	France/00007438/BRIVE	France	4.7	115	都市の標高が不明
+g:FR/Béziers	Béziers	France/00007638/BEZIERS_VIAS	France	8.9	15	都市の標高が不明
+g:FR/Caen	カン	France/00007027/CAEN_CARPIQUET	France	7.7	67	都市の標高が不明
+g:FR/Calvi	カルビ	France/00007754/CALVI	France	5.4	57	都市の標高が不明
+g:FR/Cannes	カンヌ	France/00007684/CANNES	France	5.3	2	都市の標高が不明
+g:FR/Carcassonne	カルカソンヌ	France/00007635/CARCASSONNE	France	4.4	128	都市の標高が不明
+g:FR/Chambéry	Chambéry	France/00007491/CHAMBERY_AIX	France	4.9	235	都市の標高が不明
+g:FR/Chartres	シャルトル	France/00007143/CHARTRES	France	1.2	155	都市の標高が不明
+g:FR/Cherbourg	シェルブール	France/00007024/GONNEVILLE	France	13.4	134	都市の標高が不明
+g:FR/Châteauroux	Châteauroux	France/00007354/CHATEAUROUX__DEOLS	France	6.7	158	都市の標高が不明
+g:FR/Clermont-Ferrand	クレルモンフェラン	France/00007460/CLERMONT_FD	France	5.1	331	都市の標高が不明
+g:FR/Cognac	コニャック	France/00007412/COGNAC	France	4.1	30	都市の標高が不明
+g:FR/Colmar	コルマール	France/00007197/COLMAR_MEYENHEIM	France	17.4	207	都市の標高が不明
+g:FR/Dax	ダクス	France/00007603/DAX	France	3.4	31	都市の標高が不明
+g:FR/Dijon	ディジョン	France/00007280/DIJON_LONGVIC	France	7.6	219	都市の標高が不明
+g:FR/Dinard	ディナード	France/00007125/DINARD	France	5.4	65	都市の標高が不明
+g:FR/Dole	ドール	France/00007386/TAVAUX_SA	France	8.3	195	都市の標高が不明
+g:FR/Dollemard	Dollemard	France/00007028/CAP_DE_LA_HEVE	France	0.9	100	都市の標高が不明
+g:FR/Hoëricourt	Hoëricourt	France/00007169/ST_DIZIER	France	0.4	139	都市の標高が不明
+g:FR/Hyères	Hyères	France/00007667/HYERES	France	3.5	2	都市の標高が不明
+g:FR/Istres	イストル	France/00007647/ISTRES	France	4.6	23	都市の標高が不明
+g:FR/La Roche-sur-Yon	ラ・ロシュ・シュル・ヨン	France/00007306/LA_ROCHE_SUR_YON	France	5.9	90	都市の標高が不明
+g:FR/La Rochelle	ラロシェル	France/00007316/LA_ROCHELLE_ILE_DE_RE	France	3.5	20	都市の標高が不明
+g:FR/Lannion	Lannion	France/00007118/LANNION_AERO	France	2.4	85	都市の標高が不明
+g:FR/Le Mans	Le Mans	France/00007235/LE_MANS	France	6.0	51	都市の標高が不明
+g:FR/Le Puy	ル・ピュイ	France/00007471/LE_PUY_LOUDES	France	10.4	833	都市の標高が不明・地点が高い
+g:FR/Lille	リール	France/00007015/LILLE_LESQUIN	France	7.4	47	都市の標高が不明
+g:FR/Limoges	Limoges	France/00007434/LIMOGES_BELLEGARDE	France	5.9	402	都市の標高が不明
+g:FR/Luxeuil-les-Bains	Luxeuil-les-Bains	France/00007292/LUXEUIL	France	3.6	271	都市の標高が不明
+g:FR/Lyon	リヨン	France/00007480/LYON_BRON	France	8.3	202	都市の標高が不明
+g:FR/Marseille	マルセイユ	France/00007650/MARIGNANE	France	21.4	9	都市の標高が不明
+g:FR/Melun	ムラン	France/00007153/MELUN	France	8.6	91	都市の標高が不明
+g:FR/Metz	メス	France/00007093/AEROPORT_METZ_NANCY_LORRAINE	France	18.0	260	都市の標高が不明
+g:FR/Mont-de-Marsan	Mont-de-Marsan	France/00007607/MONT_DE_MARSAN	France	3.0	59	都市の標高が不明
+g:FR/Montgauch	Montgauch	France/00007627/ST_GIRONS	France	2.0	414	都市の標高が不明
+g:FR/Montpellier	モンペリエ	France/00007643/MONTPELLIER_AEROPORT	France	7.1	1	都市の標高が不明
+g:FR/Montélimar	Montélimar	France/00007577/MONTELIMAR	France	2.1	73	都市の標高が不明
+g:FR/Mulhouse	ミュルーズ	France/00007299/BALE_MULHOUSE	France	3.5	263	都市の標高が不明
+g:FR/Mâcon	Mâcon	France/00007385/MACON	France	3.1	219	都市の標高が不明
+g:FR/Méné Guen	Méné Guen	France/00007205/LORIENT_LANN_BIHOUE	France	2.3	45	都市の標高が不明
+g:FR/Nancy	ナンシー	France/00007180/NANCY_ESSEY	France	1.6	212	都市の標高が不明
+g:FR/Nantes	ナント	France/00007222/NANTES_BOUGUENAIS	France	8.7	26	都市の標高が不明
+g:FR/Nevers	ヌベール	France/00007260/NEVERS_MARZY	France	4.4	175	都市の標高が不明
+g:FR/Nice	ニース	France/00007690/NICE	France	6.6	2	都市の標高が不明
+g:FR/Nîmes	Nîmes	France/00007645/NIMES_COURBESSAC	France	5.2	59	都市の標高が不明
+g:FR/Orange	オレンジ	France/00007579/ORANGE	France	5.0	57	都市の標高が不明
+g:FR/Orléans	Orléans	France/00007249/ORLEANS	France	12.3	123	都市の標高が不明
+g:FR/Paris	パリ	France/00007156/PARIS_MONTSOURIS	France	5.0	75	都市の標高が不明
+g:FR/Pau	ポー	France/00007610/PAU_UZEIN	France	10.3	183	都市の標高が不明
+g:FR/Perpignan	ペルピニャン	France/00007747/PERPIGNAN	France	6.0	42	都市の標高が不明
+g:FR/Poggiale	Poggiale	France/00007780/FIGARI	France	2.2	20	都市の標高が不明
+g:FR/Poitiers	ポインターズ	France/00007335/POITIERS_BIARD	France	1.9	125	都市の標高が不明
+g:FR/Quimper	Quimper	France/00007201/QUIMPER	France	5.4	82	都市の標高が不明
+g:FR/Rennes	Rennes	France/00007130/RENNES_ST_JACQUES	France	4.1	36	都市の標高が不明
+g:FR/Rodez	ロデーズ	France/00007552/RODEZ_AVEYRON	France	10.8	578	都市の標高が不明・地点が高い
+g:FR/Romorantin	ロモランタン	France/00007247/ROMORANTIN	France	7.0	83	都市の標高が不明
+g:FR/Rouen	ルーアン	France/00007037/ROUEN_BOOS	France	8.4	156	都市の標高が不明
+g:FR/Saint-Brieuc	Saint-Brieuc	France/00007120/ST_BRIEUC	France	5.5	135	都市の標高が不明
+g:FR/Saint-Quentin	サンカンタン	France/00007061/ST_QUENTIN	France	6.6	98	都市の標高が不明
+g:FR/Saint-Yan	Saint-Yan	France/00007379/ST_YAN	France	1.6	242	都市の標高が不明
+g:FR/Salon	サロン	France/00007648/SALON_DE_PROVENCE	France	3.3	58	都市の標高が不明
+g:FR/Strasbourg	Strasbourg	France/00007190/STRASBOURG_ENTZHEIM	France	8.9	150	都市の標高が不明
+g:FR/Tarbes	タルブ	France/00007621/TARBES_LOURDES_PYRENEES	France	8.4	360	都市の標高が不明
+g:FR/Toulouse	ツールーズ	France/00007630/TOULOUSE_BLAGNAC	France	5.0	151	都市の標高が不明
+g:FR/Tours	ツール	France/00007240/TOURS	France	7.5	108	都市の標高が不明
+g:FR/Trignac	Trignac	France/00007217/ST_NAZAIRE_MONTOIR	France	2.2	3	都市の標高が不明
+g:FR/Troyes	トロア	France/00007168/TROYES_BARBEREY	France	5.4	112	都市の標高が不明
+g:FR/Veauche	Veauche	France/00007475/ST_ETIENNE_BOUTHEON	France	0.9	395	都市の標高が不明
+g:FR/Vichy	ビシー	France/00007374/VICHY_CHARMEIL	France	5.8	249	都市の標高が不明
+g:FR/Vélizy	Vélizy	France/00007146/TOUSSUS_LE_NOBLE	France	7.4	154	都市の標高が不明
+g:FR/Évreux	Évreux	France/00007038/EVREUX_HUEST	France	5.3	138	都市の標高が不明
+g:FR/Évreux~2	Évreux	France/00007038/EVREUX_HUEST	France	5.3	138	都市の標高が不明
+g:GF/Cayenne	カイエンヌ	WWIS 187/c00305	Rochambeau			期間不明
+w:Pacific/Gambier	ガンビエ諸島	Fr._Polynesia/00091948/MANGAREVA	Fr._Polynesia	1.6	91	都市の標高が不明
+g:PF/Papeete	パペーテ	Fr._Polynesia/00091938/FAAA	Fr._Polynesia	5.6	2	都市の標高が不明
+g:GA/Libreville	リーブルビル	WWIS 128/c00255	Libreville			期間不明
+g:GM/Banjul	バンジュール	Gambia/00061711/BANJUL	Gambia	0.4	5	都市の標高が不明
+g:GE/Tbilisi/Tbilisi	トビリシ	Georgia/00037445/Tbilisi	Georgia	3.9	432	都市の標高が不明
+g:DE/North Rhine-Westphalia/Aachen	Aachen	Germany/00010501/Aachen	Germany	1.1	202	都市の標高が不明
+g:DE/Lower Saxony/Achum	Achum	Germany/00010335/Bueckeburg	Germany	0.4	68	都市の標高が不明
+g:DE/Thuringia/Altenburg	アルテンブルク	Germany/00010567/Gera-Leumnitz	Germany	25.2	311	都市の標高が不明
+g:DE/Bavaria/Augsburg	アウクスブルク	Germany/00010852/Augsburg	Germany	7.8	462	都市の標高が不明
+g:DE/North Rhine-Westphalia/Baal	Baal	Netherlands/00006375/Volkel	Netherlands	29.8	20	都市の標高が不明
+g:DE/Saxony-Anhalt/Bad Lauchstädt	Bad Lauchstädt	Germany/00010469/LeipzigHalle	Germany	29.2	131	都市の標高が不明
+g:DE/Berlin/Berlin	ベルリン	Germany/00010384/Berlin-Tempelhof	Germany	5.5	48	都市の標高が不明
+g:DE/Thuringia/Bindersleben	Bindersleben	Germany/00010554/Erfurt-Weimar	Germany	2.0	316	都市の標高が不明
+g:DE/North Rhine-Westphalia/Bonn	ボン	Germany/00010519/Koenigswinter-Heiderhof	Germany	7.3	147	都市の標高が不明
+g:DE/Saxony-Anhalt/Braunsbedra	Braunsbedra	Germany/00010565/Osterfeld	Germany	22.3	246	都市の標高が不明
+g:DE/Lower Saxony/Braunschweig	ブラウンシュワイク	Germany/00010348/Braunschweig	Germany	6.5	81	都市の標高が不明
+g:DE/Bremen/Bremen	ブレーメン	Germany/00010224/Bremen	Germany	4.3	4	都市の標高が不明
+g:DE/Rhineland-Palatinate/Büchel	Büchel	Germany/00010506/Nuerburg-Barweiler	Germany	26.3	485	都市の標高が不明
+g:DE/Lower Saxony/Celle	ツェレ	Germany/00010343/Celle	Germany	4.3	45	都市の標高が不明
+w:Europe/Cologne	ケルン	Germany/00010513/Koeln-Bonn	Germany	16.5	92	都市の標高が不明
+g:DE/Baden-Württemberg/Donaueschingen	Donaueschingen	Germany/00010818/Klippeneck	Germany	25.6	974	都市の標高が不明・地点が高い
+g:DE/Bavaria/Dorfgmünd	Dorfgmünd	Germany/00010688/Weiden	Germany	17.3	440	都市の標高が不明
+g:DE/Saxony/Dresden	ドレスデン	Germany/00010488/Dresden-Klotzsche	Germany	8.7	228	都市の標高が不明
+g:DE/Lower Saxony/Faßberg	Faßberg	Germany/00010235/Soltau	Germany	25.9	75	都市の標高が不明
+g:DE/Hesse/Frankfurt	フランクフルト	Germany/00010641/Offenbach-Wetterpark	Germany	7.9	119	都市の標高が不明
+g:DE/Baden-Württemberg/Freiburg im Breisgau	Freiburg im Breisgau	Germany/00010803/Freiburg	Germany	3.3	236	都市の標高が不明
+g:DE/Baden-Württemberg/Friedrichshafen	Friedrichshafen	Switzerland/00006621/Guettingen	Switzerland	16.2	440	都市の標高が不明
+g:DE/Hesse/Fritzlar	フリッツラー	Germany/00010438/Kassel	Germany	21.2	231	都市の標高が不明
+g:DE/North Rhine-Westphalia/Geilenkirchen	Geilenkirchen	Germany/00010501/Aachen	Germany	20.5	202	都市の標高が不明
+g:DE/Rhineland-Palatinate/Hahn	ハーン	Germany/00010616/Hahn	Germany	2.3	497	都市の標高が不明
+g:DE/Saxony-Anhalt/Halle (Saale)	Halle (Saale)	Germany/00010469/LeipzigHalle	Germany	19.5	131	都市の標高が不明
+g:DE/Hamburg/Hamburg	ハンブルグ	Germany/00010147/Hamburg-Fuhlsbuettel	Germany	9.3	11	都市の標高が不明
+g:DE/Lower Saxony/Hannover	ハノーファー	Germany/00010338/Hannover	Germany	11.1	55	都市の標高が不明
+g:DE/Baden-Württemberg/Heidelberg	Heidelberg	Germany/00010729/Mannheim	Germany	14.4	98	都市の標高が不明
+g:DE/Bavaria/Hof	Hof	Germany/00010685/Hof	Germany	2.9	565	都市の標高が不明・地点が高い
+g:DE/Schleswig-Holstein/Hohn	ホーン	Germany/00010038/Hohn	Germany	3.1	10	都市の標高が不明
+g:DE/North Rhine-Westphalia/Kalkum	Kalkum	Germany/00010400/Duesseldorf	Germany	0.5	37	都市の標高が不明
+g:DE/Baden-Württemberg/Karlsruhe	カルルスルーエ	Germany/00010727/Karlsruhe	Germany	4.0	112	都市の標高が不明
+g:DE/Hesse/Kassel	カッセル	Germany/00010438/Kassel	Germany	4.6	231	都市の標高が不明
+g:DE/Bavaria/Kempten im Allgäu	Kempten im Allgäu	Germany/00010946/Kempten	Germany	1.8	705	都市の標高が不明・地点が高い
+g:DE/Schleswig-Holstein/Kiel	キール	Germany/00010046/Kiel-Holtenau	Germany	4.9	28	都市の標高が不明
+g:DE/Rhineland-Palatinate/Koblenz	Koblenz	Germany/00010515/Bendorf	Germany	6.1	127	都市の標高が不明
+g:DE/Bavaria/Lager Lechfeld	Lager Lechfeld	Germany/00010852/Augsburg	Germany	29.5	462	都市の標高が不明
+g:DE/Baden-Württemberg/Lahr	ラール	Germany/00010805/Lahr	Germany	3.3	156	都市の標高が不明
+g:DE/Bavaria/Landsberg	Landsberg	Germany/00010962/Hohenpeissenberg	Germany	29.7	977	都市の標高が不明・地点が高い
+g:DE/Baden-Württemberg/Laupheim	Laupheim	Germany/00010838/Ulm	Germany	17.5	567	都市の標高が不明・地点が高い
+g:DE/Saxony/Leipzig	ライプチヒ	Germany/00010471/Leipzig-Holzhausen	Germany	8.0	138	都市の標高が不明
+g:DE/Rhineland-Palatinate/Liebenscheid	Liebenscheid	Germany/00010526/Marienberg-Bad	Germany	10.7	547	都市の標高が不明・地点が高い
+g:DE/Rhineland-Palatinate/Mainz	Mainz	Germany/00010637/FrankfurtMain	Germany	18.8	100	都市の標高が不明
+g:DE/Hesse/Marburg	Marburg	Germany/00010532/GiessenWettenberg	Germany	24.7	203	都市の標高が不明
+g:DE/Saxony-Anhalt/Merseburg	Merseburg	Germany/00010469/LeipzigHalle	Germany	19.3	131	都市の標高が不明
+g:DE/Baden-Württemberg/Meßstetten	Meßstetten	Germany/00010818/Klippeneck	Germany	18.0	974	都市の標高が不明・地点が高い
+g:DE/Bavaria/Munich	ミュンヘン	Germany/00010865/Muenchen-Stadt	Germany	3.3	515	都市の標高が不明・地点が高い
+g:DE/North Rhine-Westphalia/Mönchengladbach	Mönchengladbach	Germany/00010400/Duesseldorf	Germany	25.7	37	都市の標高が不明
+g:DE/Saxony-Anhalt/Mücheln	Mücheln	Germany/00010565/Osterfeld	Germany	25.3	246	都市の標高が不明
+g:DE/North Rhine-Westphalia/Münster	Münster	Germany/00010315/MuensterOsnabrueck	Germany	19.1	48	都市の標高が不明
+g:DE/Saxony-Anhalt/Naumburg (Saale)	Naumburg (Saale)	Germany/00010565/Osterfeld	Germany	10.8	246	都市の標高が不明
+g:DE/Bavaria/Neuburg an der Donau	ノイブルク/ドナウ	Germany/00010777/Gelbelsee	Germany	29.9	536	都市の標高が不明・地点が高い
+g:DE/Baden-Württemberg/Neuostheim	Neuostheim	Germany/00010729/Mannheim	Germany	4.5	98	都市の標高が不明
+g:DE/Lower Saxony/Nordholz	ノードホルツ	Germany/00010131/Cuxhaven	Germany	12.0	5	都市の標高が不明
+g:DE/Bavaria/Nuremberg	ニュルンベルク	Germany/00010763/Nuernberg	Germany	6.2	314	都市の標高が不明
+g:DE/Bavaria/Oberpfaffenhofen	Oberpfaffenhofen	Germany/00010865/Muenchen-Stadt	Germany	23.1	515	都市の標高が不明・地点が高い
+g:DE/North Rhine-Westphalia/Paderborn	Paderborn	Germany/00010430/Lippspringe-Bad	Germany	9.1	157	都市の標高が不明
+g:DE/Mecklenburg-Western Pomerania/Parchim	パルヒム	Germany/00010264/Marnitz	Germany	13.5	81	都市の標高が不明
+g:DE/Saxony-Anhalt/Querfurt	Querfurt	Germany/00010460/Artern	Germany	21.7	164	都市の標高が不明
+g:DE/North Rhine-Westphalia/Rheine	ライネ	Germany/00010315/MuensterOsnabrueck	Germany	23.6	48	都市の標高が不明
+g:DE/Bavaria/Roth	ロス	Germany/00010761/Weissenburg-Emetzheim	Germany	28.4	439	都市の標高が不明
+g:DE/Saarland/Saarbrücken	ザールブリュッケン	Germany/00010708/Saarbruecken-Ensheim	Germany	8.2	319	都市の標高が不明
+g:DE/Schleswig-Holstein/Schleswig	シュレースウィヒ	Germany/00010035/Schleswig	Germany	1.3	43	都市の標高が不明
+g:DE/Mecklenburg-Western Pomerania/Seebad Heringsdorf	Seebad Heringsdorf	Germany/00010193/Ueckermuende	Germany	25.6	1	都市の標高が不明
+g:DE/Rhineland-Palatinate/Spangdahlem	Spangdahlem	Germany/00010609/Trier-Petrisberg	Germany	26.2	261	都市の標高が不明
+g:DE/Baden-Württemberg/Stuttgart	シュトゥットガルト	Germany/00010739/Stuttgart-Schnarrenberg	Germany	6.9	314	都市の標高が不明
+g:DE/Schleswig-Holstein/Vorrade	Vorrade	Germany/00010156/Luebeck-Blankensee	Germany	1.8	15	都市の標高が不明
+g:DE/Saxony-Anhalt/Weißenfels	Weißenfels	Germany/00010565/Osterfeld	Germany	12.6	246	都市の標高が不明
+g:DE/Schleswig-Holstein/Westerland	ウェスターランド	Germany/00010020/List-auf-Sylt	Germany	14.3	25	都市の標高が不明
+g:DE/Hesse/Wiesbaden	ウィースバーデン	Germany/00010637/FrankfurtMain	Germany	20.4	100	都市の標高が不明
+g:DE/Lower Saxony/Wunstorf	Wunstorf	Germany/00010338/Hannover	Germany	18.0	55	都市の標高が不明
+g:DE/Bavaria/Würzburg	Würzburg	Germany/00010655/Wuerzburg	Germany	2.5	268	都市の標高が不明
+g:DE/Saxony-Anhalt/Zeitz	Zeitz	Germany/00010565/Osterfeld	Germany	15.0	246	都市の標高が不明
+g:DE/Rhineland-Palatinate/Zweibrücken	デブレツェン	Germany/00010708/Saarbruecken-Ensheim	Germany	19.2	319	都市の標高が不明
+g:GH/Accra	アクラ	Ghana/00065472/Accra	Ghana	7.8	62	都市の標高が不明
+g:GR/Athens	アセンズ	WWIS 063/c00177	Athens			期間不明
+g:GR/Chíos	Chíos	Turkiye/00017221/Cesme	Turkiye	21.8	5	都市の標高が不明
+g:GR/Kos	コス島	Turkiye/00017290/Bodrum	Turkiye	20.5	26	都市の標高が不明
+g:GR/Mytilíni	Mytilíni	Turkiye/00017175/Ayvalik	Turkiye	25.1	4	都市の標高が不明
+g:GR/Sámos	Sámos	Turkiye/00017232/Kusadasi	Turkiye	27.8	25	都市の標高が不明
+w:America/Danmarkshavn	デンマークシャウン	Denmark_Greenland/00004320/Danmarkshavn	Denmark_Greenland	0.3	11	都市の標高が不明
+g:GL/Dundas	ダンダス	Denmark_Greenland/00004202/MittarfikPituffik	Denmark_Greenland	3.3	77	都市の標高が不明
+g:GL/Godthåb	ヌーク	Denmark_Greenland/00004250/Nuuk	Denmark_Greenland	0.9	80	都市の標高が不明
+g:GL/Kulusuk	Kulusuk	Denmark_Greenland/00004360/Tasiilaq	Denmark_Greenland	21.4	54	都市の標高が不明
+g:GL/Narsarsuaq	Narsarsuaq	Denmark_Greenland/00004270/MittarfikNarsarsuaq	Denmark_Greenland	0.8	34	都市の標高が不明
+g:GL/Søndre Strømfjord	Søndre Strømfjord	Denmark_Greenland/00004231/MittarfikKangerlussuaq	Denmark_Greenland	1.6	50	都市の標高が不明
+g:GD/Bamboo	バンブー	Grenada/00078958/MauriceBishopIntlAirport	Grenada	0.0	40	都市の標高が不明
+g:GD/Saint George's	セント・ジョージ	Grenada/00078958/MauriceBishopIntlAirport	Grenada	6.6	40	都市の標高が不明
+w:America/Guadeloupe	グアドループ	WWIS 188/c00306	Le Raizet, Guadeloupe			期間不明
+g:GU/Asatdas	Asatdas	United_States/00091212/GUAM_INTL_AP	United_States	8.2	77	都市の標高が不明
+g:GU/Hagåtña	グアム	United_States/00091212/GUAM_INTL_AP	United_States	5.3	77	都市の標高が不明
+g:GT/Guatemala	グアテマラ	Guatemala/99999999/Insivumeh_NA	Guatemala	3.8	1502	都市の標高が不明・地点が高い
+g:GT/Huehuetenango	Huehuetenango	Guatemala/00078627/Huehuetenango	Guatemala	3.5	1870	都市の標高が不明・地点が高い
+g:GT/Puerto Barrios	プエルト・バリオス	Guatemala/00078637/Puerto_Barrios_PHC	Guatemala	2.3	2	都市の標高が不明
+g:GT/Retalhuleu	レタルレウ	Guatemala/99999999/Mazatenango_NA	Guatemala	19.4	352	都市の標高が不明
+g:GG/Saint Peter Port	センイト・ピーター・ポート	WWIS 010/c01373	Guernsey			期間不明
+g:GN/Conakry	コナクリ	Guinea/00061832/CONAKRY	Guinea	12.3	26	都市の標高が不明
+w:Africa/Bissau	ビサウ	Guinea_Bissau/00061766/BISSAUAEROPORTO	Guinea_Bissau	8.1	39	都市の標高が不明
+g:GY/Georgetown	ジョージタウン	Guyana/00081001/GTBotanicalGardens	Guyana	2.5	1	都市の標高が不明
+g:HN/Amapala	アマポーラ	El_Salvador/00078672/LaUnion	El_Salvador	19.3	12	都市の標高が不明
+g:HN/Tegucigalpa	テグシガルパ	WWIS 133/c00283	Tegucigalpa			期間不明
+g:HK/Hong Kong	香港	Hong_Kong,_China/00045005/HongKongObservatory	Hong_Kong,_China	1.9	32	都市の標高が不明
+g:HU/Budapest	ブダペスト	Hungary/00012840/BudapestBelterulet	Hungary	4.3	153	都市の標高が不明
+g:HU/Debrecen	デブレツェン	Hungary/00012882/Debrecen	Hungary	5.9	108	都市の標高が不明
+g:HU/Győr	Győr	Hungary/00012822/GyorLikocs	Hungary	4.2	117	都市の標高が不明
+g:HU/Kecskemét	Kecskemét	Hungary/00012970/Kecskemet	Hungary	2.2	115	都市の標高が不明
+g:HU/Pápa	Pápa	Hungary/00012824/Papa	Hungary	3.9	145	都市の標高が不明
+g:HU/Pécs	Pécs	Hungary/00012942/PecsPogany	Hungary	9.8	200	都市の標高が不明
+g:HU/Szeged	セゲド	Hungary/00012982/SzegedKulterulet	Hungary	5.9	82	都市の標高が不明
+g:HU/Szolnok	ソルノク	Hungary/00012860/Szolnok	Hungary	7.7	90	都市の標高が不明
+g:IS/Akureyri	アークレイリ	Iceland/00004063/Akureyri	Iceland	2.1	23	都市の標高が不明
+g:IS/Reykjavík	レイキャビク	Iceland/00004030/Reykjavik	Iceland	3.3	52	都市の標高が不明
+g:IS/Ytri-Njarðvík	Ytri-Njarðvík	Iceland/00004018/Keflavik	Iceland	2.1	47	都市の標高が不明
+g:IN/Tripura/Agartala	アガルタラ	Bangladesh/00041933/Comilla	Bangladesh	7.6	8	都市の標高が不明
+g:IN/Uttar Pradesh/Agra	アグラ	India/00042259/AGRA	India	1.9	168	都市の標高が不明
+g:IN/Gujarat/Ahmadabad	アーメダバード	India/00042647/AHMEDABAD	India	4.1	56	都市の標高が不明
+g:IN/Uttar Pradesh/Allahabad	イラーハーバード	India/00042474/PRAYAGRAJ_ALLAHABAD	India	11.7	98	都市の標高が不明
+g:IN/Maharashtra/Aurangabad	アウランガーバード	India/00043014/AURANGABAD_CHIKALTHANA	India	13.9	587	都市の標高が不明・地点が高い
+g:IN/Karnataka/Bangalore	バンガロール	India/00043295/BENGALURU	India	1.8	923	都市の標高が不明・地点が高い
+g:IN/Uttar Pradesh/Benares	ワーラーナシー	India/00042483/VARANASI	India	4.1	88	都市の標高が不明
+g:IN/Gujarat/Bhavnagar	バーオナガル	India/00042838/BHAVNAGAR	India	5.3	11	都市の標高が不明
+g:IN/Madhya Pradesh/Bhopal	ボーパール	India/00042667/BHOPAL	India	8.0	523	都市の標高が不明・地点が高い
+g:IN/Odisha/Bhubaneshwar	ブバネーシュワル	India/00042971/BHUBANESWAR	India	2.3	46	都市の標高が不明
+g:IN/Gujarat/Bhuj	ブージ	India/00042634/BHUJ	India	13.5	119	都市の標高が不明
+g:IN/Andaman and Nicobar Islands/Car Nicobar	Car Nicobar	India/00043367/CAR_NICOBAR	India	9.1	10	都市の標高が不明
+g:IN/Chandigarh/Chandigarh	チャンディーガル	India/00042105/CHANDIGARH	India	6.3	331	都市の標高が不明
+g:IN/Tamil Nadu/Chennai	チェンナイ	India/00043278/CHENNAI_NUNGAMBAKKAM	India	4.0	6	都市の標高が不明
+g:IN/Tamil Nadu/Coimbatore	コーヤンブットゥール	India/00043321/COIMBATORE_AIRPORT	India	8.6	395	都市の標高が不明
+g:IN/Uttarakhand/Dehradun	デへラードゥーン	India/00042111/DEHRADUN	India	3.0	620	都市の標高が不明・地点が高い
+g:IN/Assam/Dibrugarh	ディブルガル	India/00042314/MOHANBARI	India	11.5	111	都市の標高が不明
+g:IN/Telangana/Hyderabad	ハイデラバード	India/00043128/HYDERABAD	India	10.2	530	都市の標高が不明・地点が高い
+g:IN/Rajasthan/Jaipur	ジャイプル	India/00042348/JAIPUR	India	11.2	383	都市の標高が不明
+g:IN/Jammu and Kashmir/Jammu	ジャンムー	India/00042056/JAMMU	India	7.8	367	都市の標高が不明
+g:IN/Kerala/Kochi	高知	India/00043336/KOCHI_CIAL	India	23.9	9	都市の標高が不明
+g:IN/West Bengal/Kolkata	コルカタ	India/00042807/KOLKATA_ALIPORE	India	5.6	6	都市の標高が不明
+g:IN/Ladakh/Leh	レー	India/00042034/LEH	India	2.5	3513	都市の標高が不明・地点が高い
+g:IN/Uttar Pradesh/Lucknow	ラクナウ	India/00042369/LUCKNOW	India	11.6	128	都市の標高が不明
+g:IN/Maharashtra/Mumbai	ムンバイ	India/00043057/MUMBAI_COLABA	India	8.4	11	都市の標高が不明
+g:IN/Maharashtra/Nagpur	ナーグプル	India/00042867/NAGPUR	India	7.6	310	都市の標高が不明
+g:IN/Delhi/New Delhi	ニューデリー	India/00042182/NEW_DELHI_SAFDARJUNG	India	1.9	211	都市の標高が不明
+g:IN/Bihar/Patna	Patna	India/00042492/PATNA	India	5.0	57	都市の標高が不明
+g:IN/Maharashtra/Pune	プネー	India/00043063/PUNE	India	0.3	556	都市の標高が不明・地点が高い
+g:IN/Himachal Pradesh/Shimla	シムラー	India/00042083/SHIMLA	India	1.7	2270	都市の標高が不明・地点が高い
+g:IN/Jammu and Kashmir/Srinagar	スリーナガル	India/00042027/SRINAGAR	India	4.0	1585	都市の標高が不明・地点が高い
+g:IN/Gujarat/Surat	Surat	India/00042840/SURAT	India	12.8	8	都市の標高が不明
+g:IN/Kerala/Thiruvananthapuram	Thiruvananthapuram	India/00043371/THIRUVANANTHAPURAM	India	2.8	64	都市の標高が不明
+g:IN/Tamil Nadu/Tiruchchirappalli	Tiruchchirappalli	India/00043344/TIRUCHIRAPALLI_AIRPORT	India	5.4	88	都市の標高が不明
+g:IN/Andhra Pradesh/Tirupati	Tirupati	India/00014223/TIRUMALA	India	4.4	845	都市の標高が不明・地点が高い
+g:IN/Andhra Pradesh/Vijayawada	ヴィジャヤワーダ	India/00043181/GANNAVARAM	India	19.7	21	都市の標高が不明
+g:IN/Andhra Pradesh/Visakhapatnam	ヴィシャーカパトナム	India/00043149/VISAKHAPATNAM_AIRPORT	India	2.6	3	都市の標高が不明
+g:ID/Banjar Baru	Banjar Baru	Indonesia/00096687/StasiunKlimatologiBanjarbaru	Indonesia	3.3	55	都市の標高が不明
+g:ID/Banjarmasin	Banjarmasin	Indonesia/00096685/StasiunMeteorologiSyamsudinNoo	Indonesia	22.9	32	都市の標高が不明
+g:ID/Batu	Batu	Indonesia/00096943/StasiunKlimatologiMalang	Indonesia	9.0	590	都市の標高が不明・地点が高い
+g:ID/Bekasi	Bekasi	Indonesia/00096741/StasiunMeteorologiMaritimTanju	Indonesia	19.3	3	都市の標高が不明
+g:ID/Cibubur	Cibubur	Indonesia/00096745/StasiunMeteorologiKemayoran	Indonesia	24.5	4	都市の標高が不明
+g:ID/Denpasar	バリ島	WWIS 043/c00649	Denpasar			期間不明
+g:ID/Depok	Depok	Indonesia/00096745/StasiunMeteorologiKemayoran	Indonesia	25.6	4	都市の標高が不明
+g:ID/Jakarta	ジャカルタ	Indonesia/00096745/StasiunMeteorologiKemayoran	Indonesia	2.4	4	都市の標高が不明
+g:ID/Kanigoro	Kanigoro	Indonesia/00096949/StasiunGeofisikaMalang	Indonesia	27.1	285	都市の標高が不明
+g:ID/Lawang	Lawang	Indonesia/00096943/StasiunKlimatologiMalang	Indonesia	13.4	590	都市の標高が不明・地点が高い
+g:ID/Makassar	マカッサル	WWIS 043/c00650	Ujung Pandang			期間不明
+g:ID/Malang	Malang	Indonesia/00096943/StasiunKlimatologiMalang	Indonesia	9.6	590	都市の標高が不明・地点が高い
+g:ID/Martapura	Martapura	Indonesia/00096687/StasiunKlimatologiBanjarbaru	Indonesia	5.8	55	都市の標高が不明
+g:ID/Palembang	Palembang	Indonesia/00096223/StasiunKlimatologiPalembang	Indonesia	2.7	11	都市の標高が不明
+g:ID/Pamulang	Pamulang	Indonesia/00096745/StasiunMeteorologiKemayoran	Indonesia	24.0	4	都市の標高が不明
+g:ID/Pangkal Pinang	Pangkal Pinang	Indonesia/00096237/StasiunMeteorologiDepatiAmir	Indonesia	4.3	0	都市の標高が不明
+g:ID/Pariaman	Pariaman	Indonesia/00096167/StasiunKlimatologiPadangPariam	Indonesia	21.9	128	都市の標高が不明
+g:ID/Pekanbaru	プカンバルー	Indonesia/00096109/StasiunMeteorologiSultanSyarif	Indonesia	5.8	39	都市の標高が不明
+g:ID/Pontianak	ポンティアナック	Indonesia/00096583/StasiunKlimatologiMempawah	Indonesia	18.0	2	都市の標高が不明
+g:ID/Surabaya	Surabaya	Indonesia/00096937/StasiunMeteorologiMaritimTanju	Indonesia	6.3	3	都市の標高が不明
+g:ID/Tangerang	Tangerang	Indonesia/00096745/StasiunMeteorologiKemayoran	Indonesia	23.1	4	都市の標高が不明
+g:IR/Abadan	アバダン	Iran/00040831/Abadan	Iran	9.5	7	都市の標高が不明
+g:IR/Abadeh	アバデ	Iran/00040818/Abadeh	Iran	5.3	2030	都市の標高が不明・地点が高い
+g:IR/Abū Mūsā	アブームーサー	Iran/00040890/AbumusaIsland	Iran	4.8	7	都市の標高が不明
+g:IR/Aghajari	アガジャリ	Iran/00040833/OmidiyehAghajari	Iran	14.5	27	都市の標高が不明
+g:IR/Ahvaz	アフワーズ	Iran/00040811/Ahvaz	Iran	7.6	22	都市の標高が不明
+g:IR/Ardabil	アルダビール	Iran/00040708/Ardebil	Iran	4.7	1335	都市の標高が不明・地点が高い
+g:IR/Bandar 'Abbas	バンダレ・アッバース	Iran/00040875/Bandarabbas	Iran	9.7	10	都市の標高が不明
+g:IR/Bandar-e Bushehr	バンダレ・ブシェール	Iran/00040857/BushehrCoastal	Iran	7.4	8	都市の標高が不明
+g:IR/Bandar-e Lengeh	バンダレ・レンゲ	Iran/00040883/BandarLengeh	Iran	6.1	23	都市の標高が不明
+g:IR/Birjand	ビールジャンド	Iran/00040809/Birjand	Iran	6.8	1491	都市の標高が不明・地点が高い
+g:IR/Chah Bahar	チャーバール	Iran/00040898/Chahbahar	Iran	1.5	8	都市の標高が不明
+g:IR/Do Gonbadan	ドゴンバダーン	Iran/00040835/Dogonbadan	Iran	2.4	726	都市の標高が不明・地点が高い
+g:IR/Esfahan	エスファハーン	Iran/00040800/Esfahan	Iran	16.1	1550	都市の標高が不明・地点が高い
+g:IR/Fasa	ファサー	Iran/00040859/Fasa	Iran	8.2	1268	都市の標高が不明・地点が高い
+g:IR/Gorgan	ゴルガーン	Iran/00040738/Gorgan	Iran	7.6	0	都市の標高が不明
+g:IR/Gusheh Shahzadeh Qasem	Gusheh Shahzadeh Qasem	Iran/00040836/Yasuj	Iran	0.5	1816	都市の標高が不明・地点が高い
+g:IR/Hamadan	ハマダーン	Iran/00040768/HamedanAirport	Iran	8.3	1741	都市の標高が不明・地点が高い
+g:IR/Ilam	イラーム	Iran/00040780/Ilam	Iran	6.0	1337	都市の標高が不明・地点が高い
+g:IR/Iranshahr	Iranshahr	Iran/00040879/Iranshahr	Iran	3.8	591	都市の標高が不明・地点が高い
+g:IR/Kashan	カーシャーン	Iran/00040785/Kashan	Iran	3.6	955	都市の標高が不明・地点が高い
+g:IR/Kerman	Kerman	Iran/00040841/Kerman	Iran	12.4	1754	都市の標高が不明・地点が高い
+g:IR/Kermanshah	ケルマーンシャー	Iran/00040766/Kermanshah	Iran	9.1	1318	都市の標高が不明・地点が高い
+g:IR/Khorramabad	ホッラマーバード	Iran/00040782/Khorramabad	Iran	8.6	1148	都市の標高が不明・地点が高い
+g:IR/Kish	キッシュ	Iran/00040882/KishIsland	Iran	5.4	30	都市の標高が不明
+g:IR/Mashhad	マシャド	Iran/00040745/Mashhad	Iran	7.1	999	都市の標高が不明・地点が高い
+g:IR/Masjed Soleyman	マスジデ・スライマーン	Iran/00040812/Masjedsoleyman	Iran	7.9	320	都市の標高が不明
+g:IR/Now Shahr	Now Shahr	Iran/00040734/Nowshahr	Iran	3.1	-21	都市の標高が不明
+g:IR/Orumiyeh	ウルミア	Iran/00040712/Orumiyeh	Iran	11.6	1328	都市の標高が不明・地点が高い
+g:IR/Qazvin	カズビーン	Iran/00040731/Qazvin	Iran	5.5	1279	都市の標高が不明・地点が高い
+g:IR/Rasht	ラシュト	Iran/00040719/Rasht	Iran	5.8	-9	都市の標高が不明
+g:IR/Sabzevar	サブゼバール	Iran/00040743/Sabzevar	Iran	2.9	962	都市の標高が不明・地点が高い
+g:IR/Sakht Sar	Sakht Sar	Iran/00040732/Ramsar	Iran	0.4	-20	都市の標高が不明
+g:IR/Sanandaj	サナンダージュ	Iran/00040747/Sanandaj	Iran	7.3	1373	都市の標高が不明・地点が高い
+g:IR/Sarakhs	Sarakhs	Iran/00040741/Sarakhs	Iran	1.1	278	都市の標高が不明
+g:IR/Semnan	セムナーン	Iran/00040757/Semnan	Iran	2.8	1127	都市の標高が不明・地点が高い
+g:IR/Shahr-e Kord	Shahr-e Kord	Iran/00040798/Shahrekord	Iran	4.4	2049	都市の標高が不明・地点が高い
+g:IR/Shiraz	Shiraz	Iran/00040848/Shiraz	Iran	7.7	1488	都市の標高が不明・地点が高い
+g:IR/Tabas	Tabas	Iran/00040791/Tabas	Iran	3.2	711	都市の標高が不明・地点が高い
+g:IR/Tabriz	Tabriz	Iran/00040706/Tabriz	Iran	6.3	1361	都市の標高が不明・地点が高い
+g:IR/Tehran	テヘラン	Iran/00040754/TehranMehrabadAirport	Iran	10.3	1191	都市の標高が不明・地点が高い
+g:IR/Yazd	ヤズド	Iran/00040821/Yazd	Iran	7.4	1230	都市の標高が不明・地点が高い
+g:IR/Zabol	ザーボル	Iran/00040829/Zabol	Iran	7.8	489	都市の標高が不明
+g:IR/Zahedan-e (Yek)	Zahedan-e (Yek)	Iran/00040856/Zahedan	Iran	4.5	1370	都市の標高が不明・地点が高い
+w:Asia/Baghdad	バグダッド	Iraq/00040650/BAGHDAD	Iraq	5.8	32	都市の標高が不明
+g:IE/Bray	Bray	Ireland/00003967/CasementAerodrome	Ireland	25.4	91	都市の標高が不明
+g:IE/Cork	コーク	Ireland/00003955/CorkAirport	Ireland	5.8	155	都市の標高が不明
+g:IE/Dublin	ダブリン	Ireland/00003969/DublinAirport	Ireland	10.6	71	都市の標高が不明
+g:IE/Dundalk	Dundalk	United_Kingdom/00003923/GlenanneNo2	United_Kingdom	27.0	161	都市の標高が不明
+g:IE/Ennis	Ennis	Ireland/00003962/ShannonAirport	Ireland	17.7	15	都市の標高が不明
+g:IE/Limerick	Limerick	Ireland/00003962/ShannonAirport	Ireland	20.1	15	都市の標高が不明
+g:IE/Naas	Naas	Ireland/00003967/CasementAerodrome	Ireland	18.2	91	都市の標高が不明
+g:IE/Newbridge	Newbridge	Ireland/00003967/CasementAerodrome	Ireland	27.5	91	都市の標高が不明
+g:IE/Swords	Swords	Ireland/00003969/DublinAirport	Ireland	3.8	71	都市の標高が不明
+g:IE/Tallaght	Tallaght	Ireland/00003967/CasementAerodrome	Ireland	4.9	91	都市の標高が不明
+g:IE/Wicklow	Wicklow	Ireland/00003967/CasementAerodrome	Ireland	25.4	91	都市の標高が不明
+g:IM/Douglas	ダグラス	United_Kingdom/00003204/Ronaldsway	United_Kingdom	12.1	16	都市の標高が不明
+g:IM/Ronaldsway	Ronaldsway	United_Kingdom/00003204/Ronaldsway	United_Kingdom	1.0	16	都市の標高が不明
+g:IL/Eilat	Eilat	Israel/00040199/ELAT	Israel	1.2	22	都市の標高が不明
+g:IL/Haifa	Haifa	Israel/99999999/AKKO_NA	Israel	18.2	8	都市の標高が不明
+g:IL/Jerusalem	エルサレム	Israel/00040183/JERUSALEM	Israel	1.4	810	都市の標高が不明・地点が高い
+g:IL/Lod	Lod	Israel/99999999/QEVUZATYAVNE_NA	Israel	20.7	50	都市の標高が不明
+g:IL/Rosh Pina	Rosh Pina	Israel/00040153/ZEFAT	Israel	3.2	936	都市の標高が不明・地点が高い
+g:IL/Tel Aviv	テル・アビブ	Israel/99999999/QEVUZATYAVNE_NA	Israel	27.8	50	都市の標高が不明
+g:IT/Albenga	アルベンガ	Italy/00016153/Capo_Mele	Italy	11.0	220	都市の標高が不明
+g:IT/Alghero	アルゲーロ	Italy/00016522/Capo_Caccia	Italy	13.1	200	都市の標高が不明
+g:IT/Aosta	Aosta	Switzerland/00006717/ColduGrandStBernard	Switzerland	18.8	2472	都市の標高が不明・地点が高い
+g:IT/Arezzo	Arezzo	Italy/00016172/Arezzo	Italy	2.4	248	都市の標高が不明
+g:IT/Bari	Bari	Italy/00016270/Bari_Palese	Italy	7.1	57	都市の標高が不明
+g:IT/Bergamo	ベルガモ	Italy/00016076/Bergamo	Italy	2.1	238	都市の標高が不明
+g:IT/Brescia	ブレシア	Italy/00016088/Brescia_Ghedi	Italy	14.5	102	都市の標高が不明
+g:IT/Breuil-Cervinia	Breuil-Cervinia	Switzerland/00006748/Zermatt	Switzerland	14.1	1638	都市の標高が不明・地点が高い
+g:IT/Brindisi	ブルンジ	Italy/00016320/Brindisi	Italy	2.3	10	都市の標高が不明
+g:IT/Cagliari	カリアリ	Italy/00016560/Cagliari_Elmas	Italy	6.1	4	都市の標高が不明
+g:IT/Caltanissetta	Caltanissetta	Italy/00016450/Enna	Italy	21.0	1000	都市の標高が不明・地点が高い
+g:IT/Campobasso	Campobasso	Italy/00016252/Campobasso	Italy	1.0	793	都市の標高が不明・地点が高い
+g:IT/Capri	カプリ	Italy/00016294/Capri	Italy	2.8	160	都市の標高が不明
+g:IT/Case Arfel	Case Arfel	Italy/00016114/Mondovi	Italy	16.0	559	都市の標高が不明・地点が高い
+g:IT/Caserta	Caserta	Italy/00016253/Grazzanise	Italy	21.3	10	都市の標高が不明
+g:IT/Catania	カタニア	Italy/00016459/Catania_Sigonella	Italy	19.1	24	都市の標高が不明
+g:IT/Cervia	セルビア	Italy/00016148/Cervia	Italy	6.5	6	都市の標高が不明
+g:IT/Como	Como	Switzerland/00006771/Stabio	Switzerland	12.1	351	都市の標高が不明
+g:IT/Cosenza	Cosenza	Italy/00016344/Monte_Scuro	Italy	13.0	1669	都市の標高が不明・地点が高い
+g:IT/Cuneo	クネオ	Italy/00016114/Mondovi	Italy	23.5	559	都市の標高が不明・地点が高い
+g:IT/Decimomannu	Decimomannu	Italy/00016546/Decimomannu	Italy	3.7	29	都市の標高が不明
+g:IT/Enna	Enna	Italy/00016450/Enna	Italy	0.6	1000	都市の標高が不明・地点が高い
+g:IT/Florence	フローレンス	Italy/00016170/Firenze_Peretola	Italy	6.0	44	都市の標高が不明
+g:IT/Foggia	Foggia	Italy/00016261/Amendola_FOGGIA	Italy	16.2	57	都市の標高が不明
+g:IT/Forlì	Forlì	Italy/00016148/Cervia	Italy	19.1	6	都市の標高が不明
+g:IT/Frosinone	Frosinone	Italy/00016244/Frosinone	Italy	2.0	181	都市の標高が不明
+g:IT/Ginosa Marina	Ginosa Marina	Italy/00016325/Marina_di_Ginosa	Italy	1.1	12	都市の標高が不明
+g:IT/Gioia del Colle	Gioia del Colle	Italy/00016312/Gioia_del_Colle	Italy	4.1	345	都市の標高が不明
+g:IT/Gorizia	Gorizia	Slovenia/00014106/NovaGorica	Slovenia	4.3	55	都市の標高が不明
+g:IT/Grazzanise	Grazzanise	Italy/00016253/Grazzanise	Italy	3.0	10	都市の標高が不明
+g:IT/Grosseto	Grosseto	Italy/00016206/Grosseto	Italy	6.4	7	都市の標高が不明
+g:IT/La Spezia	La Spezia	Italy/00016125/Sarzana_Luni	Italy	13.5	10	都市の標高が不明
+g:IT/Laigueglia	Laigueglia	Italy/00016153/Capo_Mele	Italy	1.9	220	都市の標高が不明
+g:IT/Latina	ラトニア	Italy/00016243/Latina	Italy	4.9	25	都市の標高が不明
+g:IT/Lecce	Lecce	Italy/00016332/Lecce	Italy	16.6	61	都市の標高が不明
+g:IT/Leghorn	Leghorn	Italy/00016158/Pisa	Italy	16.1	2	都市の標高が不明
+g:IT/Lucca	ルッカ	Italy/00016158/Pisa	Italy	21.7	2	都市の標高が不明
+g:IT/Mantua	Mantua	Italy/00016090/Verona_Villafranca	Italy	25.8	73	都市の標高が不明
+g:IT/Massa	Massa	Italy/00016125/Sarzana_Luni	Italy	13.3	10	都市の標高が不明
+g:IT/Messina	メッシナ	Italy/00016420/Messina	Italy	2.4	54	都市の標高が不明
+g:IT/Milan	ミラン	Italy/00016080/Milano_Linate	Italy	6.4	108	都市の標高が不明
+g:IT/Monza	Monza	Italy/00016080/Milano_Linate	Italy	15.0	108	都市の標高が不明
+g:IT/Naples	ナポリ	Italy/00016253/Grazzanise	Italy	29.1	10	都市の標高が不明
+g:IT/Olbia	オルビア	Italy/00016531/Olbia	Italy	2.0	11	都市の標高が不明
+g:IT/Oristano	Oristano	Italy/00016539/Capo_Frasca	Italy	20.6	89	都市の標高が不明
+g:IT/Palazzo	Palazzo	Italy/00016197/Monte_Calamita	Italy	1.9	396	都市の標高が不明
+g:IT/Pesaro	Pesaro	Italy/00016149/Rimini_Miramare	Italy	25.9	12	都市の標高が不明
+g:IT/Piacenza	ピアツェンツァ	Italy/00016084/Piacenza	Italy	12.9	138	都市の標高が不明
+g:IT/Pisa	ピサ	Italy/00016158/Pisa	Italy	4.0	2	都市の標高が不明
+g:IT/Pistoia	Pistoia	Italy/00016170/Firenze_Peretola	Italy	26.8	44	都市の標高が不明
+g:IT/Pratica di Mare	Pratica di Mare	Italy/00016245/Pratica_di_Mare	Italy	3.2	12	都市の標高が不明
+g:IT/Prato	Prato	Italy/00016170/Firenze_Peretola	Italy	11.5	44	都市の標高が不明
+g:IT/Ravenna	Ravenna	Italy/00016146/Punta_Marina	Italy	8.1	2	都市の標高が不明
+g:IT/Reggio di Calabria	Reggio di Calabria	Italy/00016420/Messina	Italy	14.2	54	都市の標高が不明
+g:IT/Resia	リージア	Italy/00016008/San_Valentino_alla_Muta	Italy	3.9	1459	都市の標高が不明・地点が高い
+g:IT/Rimini	Rimini	Italy/00016149/Rimini_Miramare	Italy	5.1	12	都市の標高が不明
+g:IT/Rome	ローマ	Italy/00016242/Roma_Fiumicino	Italy	21.6	5	都市の標高が不明
+g:IT/Ronchi dei Legionari	ロンキ・デイ・レジョナーリ	Slovenia/00014106/NovaGorica	Slovenia	12.3	55	都市の標高が不明
+g:IT/Salignano	Salignano	Italy/00016360/Santa_Maria_di_Leuca	Italy	4.0	104	都市の標高が不明
+g:IT/San Stèfano	San Stèfano	Italy/00016564/Capo_Carbonara	Italy	0.8	116	都市の標高が不明
+g:IT/Sondrio	Sondrio	Switzerland/00006794/PoschiavoRobbia	Switzerland	25.1	1078	都市の標高が不明・地点が高い
+g:IT/Sporminore	Sporminore	Italy/00016022/Paganella	Italy	0.7	2125	都市の標高が不明・地点が高い
+g:IT/Tamaricciola	Tamaricciola	Italy/00016261/Amendola_FOGGIA	Italy	13.6	57	都市の標高が不明
+g:IT/Taranto	Taranto	Italy/00016325/Marina_di_Ginosa	Italy	29.7	12	都市の標高が不明
+g:IT/Tarvisio	タルヴィジオ	Italy/00016040/Tarvisio	Italy	0.8	777	都市の標高が不明・地点が高い
+g:IT/Trapani	トラパニ	Italy/00016429/Trapani_Birgi	Italy	11.4	7	都市の標高が不明
+g:IT/Trento	Trento	Italy/00016022/Paganella	Italy	12.2	2125	都市の標高が不明・地点が高い
+g:IT/Trevico	トレビコ	Italy/00016263/Trevico	Italy	1.4	1085	都市の標高が不明・地点が高い
+g:IT/Treviso	トレビゾ	Italy/00016099/Treviso_Sant_Angelo	Italy	5.2	18	都市の標高が不明
+g:IT/Trieste	トリエステ	Italy/00016110/Trieste	Italy	3.7	3	都市の標高が不明
+g:IT/Turin	チュリン	Italy/00016061/Torino_Bric	Italy	4.7	709	都市の標高が不明・地点が高い
+g:IT/Udine	Udine	Italy/00016045/Udine_Rivolto	Italy	17.4	51	都市の標高が不明
+g:IT/Varese	Varese	Switzerland/00006771/Stabio	Switzerland	8.2	351	都市の標高が不明
+g:IT/Venice	ベニス	Italy/00016099/Treviso_Sant_Angelo	Italy	26.0	18	都市の標高が不明
+g:IT/Verona	Verona	Italy/00016090/Verona_Villafranca	Italy	11.0	73	都市の標高が不明
+g:IT/Viterbo	ビテルボ	Italy/00016216/Viterbo	Italy	4.4	300	都市の標高が不明
+g:IT/Àrbatax	Àrbatax	Italy/00016550/Capo_Bellavista	Italy	0.7	138	都市の標高が不明
+g:JM/Kingston	キングストン	Jamaica/00078397/KingstonNormanManley	Jamaica	7.7	3	都市の標高が不明
+g:JM/Montego Bay	モンテゴベイ	Jamaica/00078388/MontegoBaySangster	Jamaica	3.7	1	都市の標高が不明
+g:JE/Saint Helier	セント・ヘリア	WWIS 010/c01372	Jersey			期間不明
+g:JO/Al 'Aqabah	アル・アカバ	Israel/00040199/ELAT	Israel	6.2	22	都市の標高が不明
+g:JO/Amman	アンマン	WWIS 069/c00215	Amman			期間不明
+g:KZ/Almaty	アルマトイ	Kazakhstan/00036870/ALMATYOGMS	Kazakhstan	1.8	847	都市の標高が不明・地点が高い
+g:KZ/Aqtau	アクタウ	Kazakhstan/00038111/Aktau	Kazakhstan	5.5	-21	都市の標高が不明
+g:KZ/Aqtöbe	アクトベ	Kazakhstan/00035229/Aktobe	Kazakhstan	5.4	219	都市の標高が不明
+g:KZ/Astana	アスタナ	Kazakhstan/00035188/Nur-Sultan	Kazakhstan	2.7	347	都市の標高が不明
+g:KZ/Atyrau	アティラウ	Kazakhstan/00035700/Atyrau	Kazakhstan	3.1	-24	都市の標高が不明
+g:KZ/Oral	オラル	Kazakhstan/00035108/Uralsk	Kazakhstan	6.0	35	都市の標高が不明
+g:KZ/Qaraghandy	Qaraghandy	Kazakhstan/00035394/Karaganda	Kazakhstan	4.2	552	都市の標高が不明・地点が高い
+g:KZ/Qostanay	Qostanay	Kazakhstan/00028952/Kostanay	Kazakhstan	13.1	151	都市の標高が不明
+g:KZ/Qyzylorda	クズルオルダ	Kazakhstan/00038062/Kyzylorda	Kazakhstan	3.4	129	都市の標高が不明
+g:KZ/Shymkent	Shymkent	Kazakhstan/00038328/Shymkent	Kazakhstan	10.5	597	都市の標高が不明・地点が高い
+g:KE/Nairobi	ナイロビ	WWIS 071/c00251	Nairobi			期間不明
+w:Pacific/Tarawa	タラワ環礁	Kiribati/00091610/Tarawa	Kiribati	10.5	2	都市の標高が不明
+g:KW/Kuwait	クェート	WWIS 113/c01498	Kuwait City			期間不明
+g:KG/Bishkek	ビシュケク	WWIS 177/c00210	Bishkek			期間不明
+g:LA/Vientiane	ビエンチャン	Laos/00048940/VientianeCapital	Laos	3.1	171	都市の標高が不明
+g:LV/Liepāja	Liepāja	Latvia/00026406/Liepaja	Latvia	4.6	3	都市の標高が不明
+g:LV/Rīga	リガ	Latvia/00026422/RigaLu	Latvia	0.6	3	都市の標高が不明
+g:LY/Baninah	Baninah	Libya/00062053/BENINA	Libya	0.0	32	都市の標高が不明
+g:LY/Tripoli	トリポリ	WWIS 157/c01179	Tripoli			期間不明
+g:LI/Vaduz	ファドゥーツ	Switzerland/00006990/Vaduz	Switzerland	0.7	457	都市の標高が不明
+g:LT/Palanga	パランガ	Latvia/00026503/Rucava	Latvia	27.9	19	都市の標高が不明
+g:LT/Vilnius	ビリニュス	WWIS 105/c00204	Vilnius			期間不明
+g:LU/Luxembourg	ルクセンブルグ	Luxembourg/99999999/Remich	Luxembourg	17.8	207	都市の標高が不明
+g:MO/Macau	マカオ	Macau,_China/00045011/TaipaGrande	Macau,_China	4.9	110	都市の標高が不明
+g:MO/Taipa	タイパ	Macau,_China/00045011/TaipaGrande	Macau,_China	1.0	110	都市の標高が不明
+g:MK/Skopje	スコピエ	WWIS 090/c00199	Skopje			期間不明
+g:MG/Ankarena	Ankarena	Madagascar/00067072/SAINTEMARIE	Madagascar	0.0	2	都市の標高が不明
+g:MG/Antananarivo	アンタナナリボ	Madagascar/00067085/ANTANANARIVO	Madagascar	5.8	1310	都市の標高が不明・地点が高い
+g:MG/Antsiranana	アンツィラナナ	Madagascar/00067009/ANTSIRANANA	Madagascar	9.4	114	都市の標高が不明
+g:MG/Fasenina-Ampasy	Fasenina-Ampasy	Madagascar/00067012/NOSYBE	Madagascar	1.9	10	都市の標高が不明
+g:MG/Mahajanga	Mahajanga	Madagascar/00067027/MAHAJANGA	Madagascar	6.6	26	都市の標高が不明
+g:MG/Toamasina	Toamasina	Madagascar/00067095/TOAMASINA	Madagascar	5.8	5	都市の標高が不明
+g:MG/Tolanaro	Tolanaro	Madagascar/00067197/TAOLAGNARO	Madagascar	5.0	8	都市の標高が不明
+w:Africa/Blantyre	ブランタイヤ	WWIS 073/c00262	Mzuzu			期間不明
+g:MY/Bintulu	ビントゥル	Malaysia/00096441/Bintulu	Malaysia	5.3	24	都市の標高が不明
+g:MY/George Town	ジョージ・タウン	Malaysia/00048601/BayanLepas	Malaysia	14.9	3	都市の標高が不明
+g:MY/Johor Bahru	ジョホールバール	Singapore/00048698/ChangiAirport	Singapore	28.0	14	都市の標高が不明
+g:MY/Klang	クラン	Malaysia/00048647/Subang	Malaysia	15.8	17	都市の標高が不明
+g:MY/Kota Baharu	コタバル	Malaysia/00048615/KotaBharu	Malaysia	6.6	4	都市の標高が不明
+g:MY/Kota Kinabalu	コタキナバル	Malaysia/00096471/KotaKinabalu	Malaysia	6.1	2	都市の標高が不明
+g:MY/Kuala Lumpur	クアラ・ルンプール	Malaysia/00048647/Subang	Malaysia	16.8	17	都市の標高が不明
+g:MY/Kuantan	クアンタン	Malaysia/00048657/Kuantan	Malaysia	13.8	15	都市の標高が不明
+g:MY/Kuching	クチン	Malaysia/00096413/Kuching	Malaysia	7.0	21	都市の標高が不明
+g:MY/Melaka	ムラカ	Malaysia/00048665/Melaka	Malaysia	7.8	9	都市の標高が不明
+g:MY/Miri	ミリ	Malaysia/00096449/Miri	Malaysia	5.6	17	都市の標高が不明
+g:MY/Sandakan	サンダカン	Malaysia/00096491/Sandakan	Malaysia	9.2	12	都市の標高が不明
+g:MY/Sibu	シブ	Malaysia/00096421/Sibu	Malaysia	17.6	31	都市の標高が不明
+g:MY/Sitiawan	セティアワン	Malaysia/00048620/Sitiawan	Malaysia	0.5	7	都市の標高が不明
+g:MY/Tawau	タワウ	Malaysia/00096481/Tawau	Malaysia	25.4	17	都市の標高が不明
+g:MY/Victoria	ビクトリア	Malaysia/00096465/Labuan	Malaysia	3.4	28	都市の標高が不明
+g:MV/Male	マレ	Maldives/00043555/Hulhule	Maldives	4.6	2	都市の標高が不明
+w:Africa/Bamako	バマコ	Mali/00061291/BamakoSenou	Mali	17.5	380	都市の標高が不明
+g:MT/Valletta	バレッタ	WWIS 012/c00042	Luqa, Malta			期間不明
+w:Pacific/Kwajalein	クェゼリン島	United_States/00091366/KWAJALEIN	United_States	0.7	2	都市の標高が不明
+g:MH/Majuro	マジュロ	United_States/00091376/MAJURO_WBAS_AP	United_States	1.9	3	都市の標高が不明
+g:MQ/Fort-de-France	マルティニーク	WWIS 062/c00307	Le Lamentin			期間不明
+g:MU/Plaisance	Plaisance	Mauritius/00061990/Plaisance	Mauritius	2.2	50	都市の標高が不明
+g:MU/Port Louis	ポートルイス	Mauritius/00061995/Vacoas	Mauritius	15.1	423	都市の標高が不明
+g:MU/Port Mathurin	Port Mathurin	Mauritius/00061988/Pointe_Canon	Mauritius	1.0	62	都市の標高が不明
+g:MX/Guerrero/Acapulco	アカプルコ	Mexico/00076805/Acapulco	Mexico	20.3	3	都市の標高が不明
+g:MX/Quintana Roo/Cancún	カンクン	WWIS 179/c01209	Cancun			期間不明
+g:MX/Chihuahua/Chihuahua	チワワ	Mexico/00076225/Chihuahua	Mexico	6.6	1372	都市の標高が不明・地点が高い
+g:MX/Chihuahua/Ciudad Juárez	シウダードファレス	United_States/00072270/EL_PASO_INTL_AP	United_States	13.3	1194	都市の標高が不明・地点が高い
+g:MX/Jalisco/Guadalajara	グアダラハラ	WWIS 179/c01206	Guadalajara			期間不明
+g:MX/Sonora/Hermosillo	エルモシージョ	WWIS 179/c01283	Hermosillo			期間不明
+g:MX/Colima/Manzanillo	マンサニヨ	Mexico/00076654/Manzanillo	Mexico	1.6	3	都市の標高が不明
+g:MX/Tamaulipas/Matamoros	マタモロス	United_States/00072250/BROWNSVILLE	United_States	8.9	7	都市の標高が不明
+g:MX/Sinaloa/Mazatlán	マサトラン	WWIS 179/c01289	Mazatlan			期間不明
+g:MX/Distrito Federal/Mexico City	メキシコシティ	Mexico/00076680/Tacubaya	Mexico	7.0	2309	都市の標高が不明・地点が高い
+g:MX/Nuevo León/Monterrey	モンテレイ	Mexico/00076393/Monterrey	Mexico	4.8	500	都市の標高が不明・地点が高い
+g:MX/Michoacán/Morelia	Morelia	Mexico/00076665/Morelia	Mexico	7.4	1913	都市の標高が不明・地点が高い
+g:MX/Yucatán/Mérida	メリダ	WWIS 179/c01290	Merida			期間不明
+g:MX/Chiapas/Tapachula	タパチュラ	Guatemala/99999999/Catarina_NA	Guatemala	22.9	233	都市の標高が不明
+g:MX/Baja California/Tijuana	ティフアナ	United_States/00072290/SAN_DIEGO_LINDBERGH_FLD	United_States	27.2	5	都市の標高が不明
+g:MX/México/Toluca	トルカ	Mexico/00076675/Toluca	Mexico	4.9	2726	都市の標高が不明・地点が高い
+g:MX/Coahuila/Torreón	Torreón	Mexico/00076382/Torreon	Mexico	2.2	1123	都市の標高が不明・地点が高い
+g:MX/Veracruz/Veracruz	ベラクルス	Mexico/00076692/Veracruz	Mexico	6.8	15	都市の標高が不明
+g:MX/Zacatecas/Zacatecas	サカテカス	Mexico/00076525/LaBufa	Mexico	1.7	2612	都市の標高が不明・地点が高い
+w:Pacific/Chuuk	チューク州	United_States/00091334/CHUUK_WSO_AP	United_States	6.6	2	都市の標高が不明
+w:Pacific/Kosrae	コスラエ州	United_States/00091356/KOSRAE	United_States	5.3	3	都市の標高が不明
+g:FM/Palikir	パリキール	United_States/00091348/POHNPEI_WSO	United_States	9.3	37	都市の標高が不明
+w:Pacific/Pohnpei	ポンペイ州	United_States/00091348/POHNPEI_WSO	United_States	0.0	37	都市の標高が不明
+g:MD/Chișinău	キシナウ	Moldova/00033824/Baltata	Moldova	19.7	79	都市の標高が不明
+g:MC/Monaco	モナコ	France/00007690/NICE	France	19.2	2	都市の標高が不明
+w:Asia/Hovd	ホブド	WWIS 119/c01137	Khovd			期間不明
+g:MN/Ulaanbaatar	ウラーンバートル	WWIS 119/c00229	Ulaanbaatar			期間不明
+g:ME/Podgorica	ポドゴリツァ	Montenegro/00013463/Podgorica	Montenegro	1.2	49	都市の標高が不明
+g:ME/Tivat	チヴァト	Montenegro/00013455/HercegNovi	Montenegro	12.6	10	都市の標高が不明
+g:MA/Agadir	アガーディール	Morocco/00060250/AGADIRINEZGANNE	Morocco	4.6	23	都市の標高が不明
+g:MA/Al Hoceima	ホセイマ	Morocco/00060107/ALHOUCEIMA	Morocco	10.6	12	都市の標高が不明
+w:Africa/Casablanca	カサブランカ	Morocco/00060155/CASABLANCAANFA	Morocco	12.7	56	都市の標高が不明
+g:MA/Fes	フェス	Morocco/00060141/FESSAIS	Morocco	9.2	571	都市の標高が不明・地点が高い
+g:MA/Marrakech	マラケシュ	Morocco/00060230/MARRAKECH	Morocco	3.5	464	都市の標高が不明
+g:MA/Meknes	メクネス	Morocco/00060150/MEKNES	Morocco	3.6	548	都市の標高が不明・地点が高い
+g:MA/Nador	ナドル	Spain/00060338/MELILLA	Spain	12.0	52	都市の標高が不明
+g:MA/Nouaseur	Nouaseur	Morocco/00060155/CASABLANCAANFA	Morocco	20.6	56	都市の標高が不明
+g:MA/Ouarzazat	Ouarzazat	Morocco/00060265/OUARZAZATE	Morocco	1.8	1136	都市の標高が不明・地点が高い
+g:MA/Oujda	ウジュダ	Morocco/00060115/OUJDA	Morocco	11.9	465	都市の標高が不明
+g:MA/Rabat	ラバト	Morocco/00060135/RABATSALE	Morocco	6.7	75	都市の標高が不明
+g:MA/Tetouan	Tetouan	Morocco/00060318/TETOUAN	Morocco	4.3	5	都市の標高が不明
+g:MZ/Maputo	マプト	WWIS 033/c00128	Maputo			期間不明
+g:MM/Rangoon	ヤンゴン	Myanmar/00048097/Kabaaye	Myanmar	7.4	20	都市の標高が不明
+g:NA/Windhoek	ウィントフック	WWIS 161/c01830	Windhoek			期間不明
+g:NP/Kathmandu	カトマンズ	Nepal/00044454/Kathmandu	Nepal	4.1	1337	都市の標高が不明・地点が高い
+g:NL/Almelo	Almelo	Netherlands/00006290/TwentheAws	Netherlands	18.4	33	都市の標高が不明
+g:NL/Almere	Almere	Netherlands/00006240/AmsterdamSchipholAp	Netherlands	29.8	-4	都市の標高が不明
+g:NL/Alphen aan den Rijn	Alphen aan den Rijn	Netherlands/00006240/AmsterdamSchipholAp	Netherlands	22.6	-4	都市の標高が不明
+g:NL/Amersfoort	Amersfoort	Netherlands/00006260/DeBiltAws	Netherlands	15.9	2	都市の標高が不明
+g:NL/Amsterdam	アムステルダム	Netherlands/00006240/AmsterdamSchipholAp	Netherlands	9.0	-4	都市の標高が不明
+g:NL/Apeldoorn	Apeldoorn	Netherlands/00006275/Deelen	Netherlands	19.3	45	都市の標高が不明
+g:NL/Arnhem	Arnhem	Netherlands/00006275/Deelen	Netherlands	8.7	45	都市の標高が不明
+g:NL/Assen	Assen	Netherlands/00006280/GroningenApEelde	Netherlands	13.9	3	都市の標高が不明
+g:NL/Breda	Breda	Netherlands/00006350/GilzeRijen	Netherlands	11.1	12	都市の標高が不明
+g:NL/Delft	Delft	Netherlands/00006344/RotterdamTheHagueAp	Netherlands	8.1	-5	都市の標高が不明
+g:NL/Den Bosch	Den Bosch	Netherlands/00006370/EindhovenAp	Netherlands	27.2	21	都市の標高が不明
+g:NL/Deventer	Deventer	Netherlands/00006275/Deelen	Netherlands	29.3	45	都市の標高が不明
+g:NL/Dordrecht	Dordrecht	Netherlands/00006344/RotterdamTheHagueAp	Netherlands	24.0	-5	都市の標高が不明
+g:NL/Ede	Ede	Netherlands/00006275/Deelen	Netherlands	13.8	45	都市の標高が不明
+g:NL/Eindhoven	Eindhoven	Netherlands/00006370/EindhovenAp	Netherlands	7.2	21	都市の標高が不明
+g:NL/Enschede	Enschede	Netherlands/00006290/TwentheAws	Netherlands	5.9	33	都市の標高が不明
+g:NL/Gouda	Gouda	Netherlands/00006344/RotterdamTheHagueAp	Netherlands	18.8	-5	都市の標高が不明
+g:NL/Groningen	Groningen	Netherlands/00006280/GroningenApEelde	Netherlands	10.7	3	都市の標高が不明
+g:NL/Haarlem	Haarlem	Netherlands/00006240/AmsterdamSchipholAp	Netherlands	13.0	-4	都市の標高が不明
+g:NL/Heerlen	Heerlen	Germany/00010501/Aachen	Germany	14.3	202	都市の標高が不明
+g:NL/Helmond	Helmond	Netherlands/00006370/EindhovenAp	Netherlands	19.9	21	都市の標高が不明
+g:NL/Hengelo	Hengelo	Netherlands/00006290/TwentheAws	Netherlands	6.9	33	都市の標高が不明
+g:NL/Hilversum	Hilversum	Netherlands/00006260/DeBiltAws	Netherlands	13.5	2	都市の標高が不明
+g:NL/Hoofddorp	Hoofddorp	Netherlands/00006240/AmsterdamSchipholAp	Netherlands	7.5	-4	都市の標高が不明
+g:NL/Leeuwarden	Leeuwarden	Netherlands/00006270/Leeuwarden	Netherlands	3.6	0	都市の標高が不明
+g:NL/Leiden	Leiden	Netherlands/00006344/RotterdamTheHagueAp	Netherlands	22.3	-5	都市の標高が不明
+g:NL/Maastricht	Maastricht	Netherlands/00006380/MaastrichtAachenAp	Netherlands	7.9	113	都市の標高が不明
+g:NL/Nijmegen	Nijmegen	Netherlands/00006275/Deelen	Netherlands	22.8	45	都市の標高が不明
+g:NL/Oss	Oss	Netherlands/00006375/Volkel	Netherlands	17.8	20	都市の標高が不明
+g:NL/Rotterdam	ロッテルダム	Netherlands/00006344/RotterdamTheHagueAp	Netherlands	5.1	-5	都市の標高が不明
+g:NL/Schiedam	Schiedam	Netherlands/00006344/RotterdamTheHagueAp	Netherlands	5.6	-5	都市の標高が不明
+g:NL/Sittard	Sittard	Netherlands/00006380/MaastrichtAachenAp	Netherlands	13.0	113	都市の標高が不明
+g:NL/The Hague	ヘーグ	Netherlands/00006344/RotterdamTheHagueAp	Netherlands	16.2	-5	都市の標高が不明
+g:NL/Tilburg	Tilburg	Netherlands/00006350/GilzeRijen	Netherlands	10.7	12	都市の標高が不明
+g:NL/Utrecht	Utrecht	Netherlands/00006260/DeBiltAws	Netherlands	4.2	2	都市の標高が不明
+g:NL/Zaandam	Zaandam	Netherlands/00006240/AmsterdamSchipholAp	Netherlands	13.9	-4	都市の標高が不明
+g:NL/Zoetermeer	Zoetermeer	Netherlands/00006344/RotterdamTheHagueAp	Netherlands	11.4	-5	都市の標高が不明
+g:AN/Cupe Coy	Cupe Coy	/00078866/PRINCESS_JULIANA_INTERNATIONAL		2.8	4	都市の標高が不明
+g:AN/Gato	ガトー	/00078988/Curacao_Hato_International_Air		2.7	9	都市の標高が不明
+g:NC/Nouméa	ヌメア	WWIS 140/c00296	Noumea			期間不明
+g:NZ/Auckland	オークランド	WWIS 046/c00538	Auckland			期間不明
+w:Pacific/Chatham	チャタム島	New_Zealand/00093985/Chatham_Island_Airport	New_Zealand	16.0	13	都市の標高が不明
+g:NZ/Christchurch	クライストチャーチ	New_Zealand/00093781/Christchurch_Aero_AWS	New_Zealand	9.9	37	都市の標高が不明
+g:NZ/New Plymouth	New Plymouth	New_Zealand/00093309/New_Plymouth_Aero_AWS	New_Zealand	11.0	30	都市の標高が不明
+g:NZ/Wellington	ウェリントン	New_Zealand/00093439/Wellington_Aero_AWS	New_Zealand	3.9	4	都市の標高が不明
+g:NE/Niamey	ニアメー	WWIS 074/c00327	Niamey			期間不明
+g:NG/Abuja	Abuja	Nigeria/00065125/Abuja	Nigeria	7.0	342	都市の標高が不明
+g:NG/Ikeja	イケジャ	Nigeria/00065201/Ikeja	Nigeria	2.4	59	都市の標高が不明
+g:NG/Ilorin	イロリン	Nigeria/00065101/Ilorin	Nigeria	4.0	343	都市の標高が不明
+g:NG/Kaduna	カドゥナ	Nigeria/00065019/Kaduna	Nigeria	8.6	634	都市の標高が不明・地点が高い
+g:NG/Kano	カノ	Nigeria/00065046/Kano	Nigeria	6.1	474	都市の標高が不明
+g:NG/Lagos	ラゴス	Nigeria/00065201/Ikeja	Nigeria	15.1	59	都市の標高が不明
+g:NG/Port Harcourt	ポート・ハーコート	Nigeria/00065250/PortHarcourt	Nigeria	15.1	18	都市の標高が不明
+g:NF/Kingston	キングストン	Australia/00094996/NorfolkIslandAero	Australia	1.5	112	都市の標高が不明
+g:MP/Chalan Kanoa	Chalan Kanoa	United_States/00091232/SAIPAN_INTL_AP	United_States	3.7	66	都市の標高が不明
+w:Pacific/Saipan	サイパン島	United_States/00091232/SAIPAN_INTL_AP	United_States	9.9	66	都市の標高が不明
+g:NO/Alta	アルタ	Norway/00001049/ALTA_LUFTHAVN	Norway	4.6	3	都市の標高が不明
+g:NO/Bergen	Bergen	Norway/00001317/BERGEN_FLORIDA	Norway	11.8	12	都市の標高が不明
+g:NO/Bodø	Bodø	Norway/00001152/BODO_VI	Norway	2.0	11	都市の標高が不明
+g:NO/Dalem	Dalem	Norway/00001023/BARDUFOSS	Norway	1.5	76	都市の標高が不明
+g:NO/Djupdalen	Djupdalen	Norway/00001241/ORLAND_III	Norway	1.4	10	都市の標高が不明
+g:NO/Eldskog	Eldskog	Norway/00001059/BANAK	Norway	1.2	5	都市の標高が不明
+g:NO/Fagernes	Fagernes	Norway/00001367/FAGERNES	Norway	1.5	358	都市の標高が不明
+g:NO/Fiskenes	Fiskenes	Norway/00001010/ANDOYA	Norway	5.1	10	都市の標高が不明
+g:NO/Førde	Førde	Norway/00057420/FORDE_TEFRE	Norway	3.3	64	都市の標高が不明
+g:NO/Gardermoen	Gardermoen	Norway/00001384/GARDERMOEN	Norway	1.6	202	都市の標高が不明
+g:NO/Haugesund	Haugesund	Norway/00001403/UTSIRA_FYR	Norway	25.8	55	都市の標高が不明
+g:NO/Kjevik	Kjevik	Norway/00001452/KJEVIK	Norway	1.3	12	都市の標高が不明
+g:NO/Narvik	Narvik	Sweden/00002020/Katterjakk	Sweden	29.9	514	都市の標高が不明・地点が高い
+g:NO/Oseberg	Oseberg	Norway/00001494/RYGGE	Norway	20.7	40	都市の標高が不明
+g:NO/Oslo	オスロ	Norway/00001492/OSLO_BLINDERN	Norway	3.3	94	都市の標高が不明
+g:NO/Rygge	Rygge	Norway/00001494/RYGGE	Norway	4.7	40	都市の標高が不明
+g:NO/Sandane	Sandane	Norway/00058070/SANDANE	Norway	2.9	51	都市の標高が不明
+g:NO/Skagen	Skagen	Norway/00086500/SORTLAND	Norway	19.9	3	都市の標高が不明
+g:NO/Sola	Sola	Norway/00001415/SOLA	Norway	2.1	7	都市の標高が不明
+g:NO/Svartnes	Svartnes	Norway/00001098/VARDO_RADIO	Norway	3.3	10	都市の標高が不明
+g:NO/Tromsø	トロムセー	Norway/00001025/TROMSO_LANGNES	Norway	1.2	8	都市の標高が不明
+g:NO/Trondheim	Trondheim	Norway/00001271/VAERNES	Norway	26.0	12	都市の標高が不明
+g:NO/Ålesund	Ålesund	Norway/00001210/VIGRA	Norway	10.7	22	都市の標高が不明
+g:OM/Muscat	マスカット	WWIS 030/c00112	Muscat (Seeb)			期間不明
+g:PK/Islamabad	イスラマバード	Pakistan/00041571/Islamabad	Pakistan	11.1	507	都市の標高が不明・地点が高い
+g:PK/Karachi	カラチ	Pakistan/00041780/Karachi	Pakistan	9.2	21	都市の標高が不明
+g:PK/Lahore	ラホール	Pakistan/00041640/Lahore	Pakistan	1.0	214	都市の標高が不明
+g:PK/Multan	Multan	Pakistan/00041675/Multan	Pakistan	10.0	122	都市の標高が不明
+g:PK/Nawabshah	Nawabshah	Pakistan/00041749/Nawabshah	Pakistan	5.0	37	都市の標高が不明
+g:PK/Quetta	Quetta	Pakistan/00041660/Quetta	Pakistan	12.8	1587	都市の標高が不明・地点が高い
+g:PW/Koror	コロール	United_States/00091408/KOROR_WSO	United_States	0.0	29	都市の標高が不明
+g:PW/Melekeok	メレキオ	United_States/00091408/KOROR_WSO	United_States	24.4	29	都市の標高が不明
+g:PS/Al Yāmūn	Al Yāmūn	Israel/99999999/SEDEELIYYAHU_NA	Israel	27.0	-185	都市の標高が不明
+g:PS/Bethlehem	Bethlehem	Israel/00040183/JERUSALEM	Israel	8.6	810	都市の標高が不明・地点が高い
+g:PS/Gaza	ガザ	Israel/99999999/DOROT_NA	Israel	17.4	115	都市の標高が不明
+g:PS/Hebron	ヨルダン川西岸地区	Israel/99999999/BEITJIMAL_NA	Israel	23.7	355	都市の標高が不明
+g:PS/Ramallah	Ramallah	Israel/00040183/JERUSALEM	Israel	13.2	810	都市の標高が不明・地点が高い
+g:PS/West Bank	West Bank	Israel/00040183/JERUSALEM	Israel	13.0	810	都市の標高が不明・地点が高い
+g:PA/Panamá	パナマ	WWIS 076/c01221	Panama City			期間不明
+g:PG/Port Moresby	ポートモレスビー	WWIS 077/c01246	Port Moresby			期間不明
+g:PY/Asunción	アスンシオン	Paraguay/00086218/Asuncion	Paraguay	15.6	83	都市の標高が不明
+g:PY/Colonia Félix de Azara	Colonia Félix de Azara	Paraguay/00086246/Aerop_Guarani	Paraguay	7.9	247	都市の標高が不明
+g:PE/Chiclayo	チクラヨ	Peru/00074201/Lambayeque	Peru	8.7	18	都市の標高が不明
+g:PE/Cusco	クスコ	Peru/00034001/GranjaKcayra	Peru	11.9	3214	都市の標高が不明・地点が高い
+g:PE/Iquitos	Iquitos	Peru/00033303/SanRoque	Peru	6.7	106	都市の標高が不明
+g:PE/Juliaca	Juliaca	Peru/00094101/Cabanillas	Peru	27.6	3885	都市の標高が不明・地点が高い
+g:PE/Lima	リマ	Peru/00074501/Nana	Peru	23.6	543	都市の標高が不明・地点が高い
+g:PE/Tacna	Tacna	Peru/00052501/Calana	Peru	5.5	848	都市の標高が不明・地点が高い
+g:PE/Tarapoto	タラポト	Peru/00073102/ElPorvenir	Peru	11.1	223	都市の標高が不明
+g:PE/Tumbes	トゥンベス	Peru/00034001/PuertoPizarro	Peru	8.7	6	都市の標高が不明
+w:Asia/Cebu	セブ島	Philippines/00098646/MactanInternationalAirportCebu	Philippines	6.6	24	都市の標高が不明
+g:PH/Davao	ダバオ	Philippines/00098753/DavaoCityDavaoDelSur	Philippines	6.4	18	都市の標高が不明
+g:PH/Laoag	ラオアグ	Philippines/00098223/LaoagCityIlocosNorte	Philippines	7.3	5	都市の標高が不明
+g:PH/Manila	マニラ	Philippines/00098425/PortAreaManila	Philippines	2.9	15	都市の標高が不明
+g:PH/Masbate	マスバテ	Philippines/00098543/MasbateCityMasbate	Philippines	1.9	10	都市の標高が不明
+g:PH/Pildira	Pildira	Philippines/00098425/PortAreaManila	Philippines	8.2	15	都市の標高が不明
+g:PH/Subic	スービック	Philippines/00098426/CubiPtSubicBayOlongapoCity	Philippines	11.3	19	都市の標高が不明
+g:PH/Zamboanga City	サンボアンガ	Philippines/00098836/ZamboangaCityZamboangaDelSur	Philippines	2.5	7	都市の標高が不明
+g:PL/Bydgoszcz	Bydgoszcz	Poland/00012250/Torun	Poland	25.7	69	都市の標高が不明
+g:PL/Bytom	Bytom	Poland/00012560/Katowice	Poland	23.6	284	都市の標高が不明
+g:PL/Chorzów	Chorzów	Poland/00012560/Katowice	Poland	17.8	284	都市の標高が不明
+g:PL/Gdańsk	Gdańsk	Poland/00012135/Hel	Poland	11.9	1	都市の標高が不明
+g:PL/Katowice	Katowice	Poland/00012560/Katowice	Poland	13.8	284	都市の標高が不明
+g:PL/Lublin	Lublin	Poland/00012495/LublinRadawiec	Poland	26.7	239	都市の標高が不明
+g:PL/Radom	Radom	Poland/00012488/Kozienice	Poland	13.8	123	都市の標高が不明
+g:PL/Rzeszów	Rzeszów	Poland/00012580/RzeszowJasionka	Poland	1.7	195	都市の標高が不明
+g:PL/Szczecin	Szczecin	Poland/00012205/SzczecinDabie	Poland	24.7	1	都市の標高が不明
+g:PL/Warsaw	ワルシャワ	WWIS 009/c00024	Warsaw			期間不明
+g:PL/Zabrze	Zabrze	Poland/00012560/Katowice	Poland	24.1	284	都市の標高が不明
+g:PT/Lisbon	リスボン	WWIS 003/c00002	Lisboa			期間不明
+w:Atlantic/Madeira	マデイラ諸島	WWIS 003/c00005	Funchal			期間不明
+g:PT/Ponta Delgada	ポンタデルガダ	WWIS 003/c00006	Ponta Delgada			期間不明
+g:PR/Carolina	カロライナ	United_States/00078526/SAN_JUAN_L_M_MARIN_AP	United_States	8.1	3	都市の標高が不明
+g:PR/San Juan	サンフアン	United_States/00078526/SAN_JUAN_L_M_MARIN_AP	United_States	10.7	3	都市の標高が不明
+g:QA/Doha	ドーハ	WWIS 116/c00221	Doha			期間不明
+g:RO/Arad	アラド	Romania/00015200/Arad	Romania	6.2	117	都市の標高が不明
+g:RO/Bacău	Bacău	Romania/00015150/Bacau	Romania	4.0	174	都市の標高が不明
+g:RO/Baia Mare	Baia Mare	Romania/00015015/OcnaSugatag	Romania	29.4	503	都市の標高が不明・地点が高い
+g:RO/Bistrița	Bistrița	Romania/00015085/Bistrita	Romania	2.0	366	都市の標高が不明
+g:RO/Botoșani	Botoșani	Romania/00015020/Botosani	Romania	2.2	161	都市の標高が不明
+g:RO/Brașov	Brașov	Romania/00015280/VarfuOmu	Romania	25.3	2504	都市の標高が不明・地点が高い
+g:RO/Brăila	Brăila	Romania/00015310/Galati	Romania	22.9	69	都市の標高が不明
+g:RO/Bucharest	ブカレスト	Romania/00015420/BucurestiBaneasa	Romania	8.7	90	都市の標高が不明
+g:RO/Buzău	Buzău	Romania/00015350/Buzau	Romania	2.4	97	都市の標高が不明
+g:RO/Cluj-Napoca	Cluj-Napoca	Romania/00015120/ClujNapoca	Romania	2.5	410	都市の標高が不明
+g:RO/Constanța	Constanța	Romania/00015480/Constanta	Romania	4.6	13	都市の標高が不明
+g:RO/Craiova	クラヨバ	Romania/00015450/Craiova	Romania	5.4	192	都市の標高が不明
+g:RO/Călărași	Călărași	Romania/00015460/Calarasi	Romania	1.9	19	都市の標高が不明
+g:RO/Deva	Deva	Romania/00015230/Deva	Romania	2.0	240	都市の標高が不明
+g:RO/Drobeta-Turnu Severin	Drobeta-Turnu Severin	Romania/00015410/DrobetaTurnuSeverin	Romania	0.0	77	都市の標高が不明
+g:RO/Galați	Galați	Romania/00015310/Galati	Romania	4.3	69	都市の標高が不明
+g:RO/Iași	Iași	Romania/00015090/Iasi	Romania	2.2	74	都市の標高が不明
+g:RO/Miercurea Ciuc	Miercurea Ciuc	Romania/00015170/MiercureaCiuc	Romania	3.2	661	都市の標高が不明・地点が高い
+g:RO/Piatra Neamț	Piatra Neamț	Romania/00015108/CeahlauToaca	Romania	29.9	1897	都市の標高が不明・地点が高い
+g:RO/Reșița	Reșița	Romania/00015292/Caransebes	Romania	29.3	241	都市の標高が不明
+g:RO/Râmnicu Vâlcea	Râmnicu Vâlcea	Romania/00015346/RamnicuValcea	Romania	0.0	237	都市の標高が不明
+g:RO/Sibiu	Sibiu	Romania/00015260/Sibiu	Romania	4.7	443	都市の標高が不明
+g:RO/Suceava	Suceava	Romania/00015023/Suceava	Romania	0.7	352	都市の標高が不明
+g:RO/Timișoara	Timișoara	Romania/00015247/Timisoara	Romania	3.4	86	都市の標高が不明
+g:RO/Tulcea	トゥルチヤ	Romania/00015335/Tulcea	Romania	3.3	4	都市の標高が不明
+g:RU/Abakan	アバカン	Russian_Federation_(In_Asia)/00029866/Minusinsk	Russian_Federation_(In_Asia)	17.9	254	都市の標高が不明
+g:RU/Adler	アドラー	Russian_Federation_(In_Europe)/00037099/Sotchi	Russian_Federation_(In_Europe)	21.1	142	都市の標高が不明
+g:RU/Anadyr'	アナディリ	WWIS 107/c00975	Anadyr'			期間不明
+g:RU/Arkhangel'sk	Arkhangel'sk	Russian_Federation_(In_Europe)/00022550/ArhangelSk	Russian_Federation_(In_Europe)	10.3	8	都市の標高が不明
+g:RU/Astrakhan'	Astrakhan'	Russian_Federation_(In_Europe)/00034880/Astrahan	Russian_Federation_(In_Europe)	9.0	-22	都市の標高が不明
+g:RU/Engel's	Engel's	Russian_Federation_(In_Europe)/00034178/Saratov	Russian_Federation_(In_Europe)	11.9	125	都市の標高が不明
+g:RU/Irkutsk	イルクツーク	Russian_Federation_(In_Asia)/00030710/Irkutsk	Russian_Federation_(In_Asia)	3.7	467	都市の標高が不明
+g:RU/Izhevsk	Izhevsk	Russian_Federation_(In_Asia)/00028411/Izhevsk	Russian_Federation_(In_Asia)	16.2	160	都市の標高が不明
+g:RU/Kaliningrad	カリーニングラード	Russian_Federation_(In_Europe)/00026702/Kaliningrad	Russian_Federation_(In_Europe)	3.4	19	都市の標高が不明
+g:RU/Kazan'	カザン'	Russian_Federation_(In_Europe)/00027595/Kazan	Russian_Federation_(In_Europe)	4.6	116	都市の標高が不明
+g:RU/Khabarovsk	Khabarovsk	Russian_Federation_(In_Asia)/00031735/Habarovsk	Russian_Federation_(In_Asia)	6.8	88	都市の標高が不明
+g:RU/Khanty-Mansiysk	Khanty-Mansiysk	Russian_Federation_(In_Asia)/00023933/HantyMansijsk	Russian_Federation_(In_Asia)	2.2	44	都市の標高が不明
+g:RU/Krasnoyarsk	クラスノヤルスク	Russian_Federation_(In_Asia)/00029570/Krasnojarsk	Russian_Federation_(In_Asia)	19.8	277	都市の標高が不明
+g:RU/Magadan	マガダン	Russian_Federation_(In_Asia)/00025913/Magadan	Russian_Federation_(In_Asia)	27.2	115	都市の標高が不明
+g:RU/Mineral'nyye Vody	ミネラーリヌィエ・ヴォードィ	Russian_Federation_(In_Europe)/00037054/MineralNyeVody	Russian_Federation_(In_Europe)	2.9	312	都市の標高が不明
+g:RU/Moscow	モスクワ	Russian_Federation_(In_Europe)/00027612/Moskva	Russian_Federation_(In_Europe)	9.0	147	都市の標高が不明
+g:RU/Murmansk	ムルマンスク	Russian_Federation_(In_Europe)/00022113/Murmansk	Russian_Federation_(In_Europe)	1.4	57	都市の標高が不明
+g:RU/Nizhny Novgorod	ニジニ・ノヴゴロド	Russian_Federation_(In_Europe)/00027459/NizhnijNovgor	Russian_Federation_(In_Europe)	6.7	161	都市の標高が不明
+g:RU/Novosibirsk	ノヴォシビルスク	WWIS 107/c01007	Novosibirsk			期間不明
+g:RU/Omsk	オムスク	Russian_Federation_(In_Asia)/00028698/Omsk	Russian_Federation_(In_Asia)	2.2	121	都市の標高が不明
+g:RU/Orenburg	オレンブルグ	Russian_Federation_(In_Asia)/00035121/Orenburg	Russian_Federation_(In_Asia)	11.3	117	都市の標高が不明
+g:RU/Petropavlovsk	カムチャッカ	Russian_Federation_(In_Asia)/00032583/PetropavKamchatskij	Russian_Federation_(In_Asia)	13.0	32	都市の標高が不明
+g:RU/Rostov	ロストフ・ナ・ドヌ	Russian_Federation_(In_Europe)/00034630/RostovNaDonu	Russian_Federation_(In_Europe)	8.5	81	都市の標高が不明
+g:RU/Saint Petersburg	サンクトペテルブルク	Russian_Federation_(In_Europe)/00026063/StPetersburg	Russian_Federation_(In_Europe)	8.3	3	都市の標高が不明
+g:RU/Samara	サマラ	Russian_Federation_(In_Asia)/00028900/Samara	Russian_Federation_(In_Asia)	7.1	136	都市の標高が不明
+g:RU/Saratov	サラトフ	Russian_Federation_(In_Europe)/00034178/Saratov	Russian_Federation_(In_Europe)	8.3	125	都市の標高が不明
+w:Europe/Sochi	ソチ	Russian_Federation_(In_Europe)/00037099/Sotchi	Russian_Federation_(In_Europe)	3.8	142	都市の標高が不明
+g:RU/Syktyvkar	Syktyvkar	Russian_Federation_(In_Asia)/00023804/Syktyvkar	Russian_Federation_(In_Asia)	2.4	116	都市の標高が不明
+g:RU/Tomsk	Tomsk	Russian_Federation_(In_Asia)/00029430/Tomsk	Russian_Federation_(In_Asia)	3.1	141	都市の標高が不明
+g:RU/Ufa	ウファ	Russian_Federation_(In_Asia)/00028722/UfaDioma	Russian_Federation_(In_Asia)	14.6	104	都市の標高が不明
+g:RU/Ulan-Ude	ウランウデ	Russian_Federation_(In_Asia)/00030823/UlanUde	Russian_Federation_(In_Asia)	1.0	514	都市の標高が不明・地点が高い
+g:RU/Velikiye Luki	Velikiye Luki	Russian_Federation_(In_Europe)/00026477/VelikieLuki	Russian_Federation_(In_Europe)	5.2	106	都市の標高が不明
+g:RU/Vladivostok	ウラジオストク	Russian_Federation_(In_Asia)/00031960/Vladivostok	Russian_Federation_(In_Asia)	2.9	187	都市の標高が不明
+g:RU/Volgograd	ボルゴグラード	WWIS 107/c01022	Volgograd			期間不明
+g:RU/Voronezh	Voronezh	Russian_Federation_(In_Europe)/00034123/Voronez	Russian_Federation_(In_Europe)	3.8	147	都市の標高が不明
+g:RU/Yakutsk	ヤクーツク	Russian_Federation_(In_Asia)/00024959/Jakutsk	Russian_Federation_(In_Asia)	2.1	98	都市の標高が不明
+g:RU/Yekaterinburg	エカチェリンブルグ	WWIS 107/c00916	Ekaterinburg			期間不明
+g:RU/Yuzhno-Sakhalinsk	ユズノサハリスク	Russian_Federation_(In_Asia)/00032150/JuzhnoSahalin	Russian_Federation_(In_Asia)	1.6	22	都市の標高が不明
+g:RW/Busogo	Busogo	Rwanda/99999999/BUSOGO_ISAE	Rwanda	4.5	2100	都市の標高が不明・地点が高い
+g:RW/Butare	Butare	Rwanda/99999999/GITEGA	Rwanda	10.4	1474	都市の標高が不明・地点が高い
+g:RW/Byumba	Byumba	Rwanda/99999999/BYUMBA_MET	Rwanda	2.7	2235	都市の標高が不明・地点が高い
+g:RW/Gicumbi	Gicumbi	Rwanda/99999999/BYUMBA_MET	Rwanda	2.6	2235	都市の標高が不明・地点が高い
+g:RW/Gikongoro	Gikongoro	Rwanda/99999999/GIKONGORO_MET	Rwanda	2.5	1910	都市の標高が不明・地点が高い
+g:RW/Gisenyi	Gisenyi	Rwanda/00064381/GISENYI_AERO	Rwanda	3.6	1554	都市の標高が不明・地点が高い
+g:RW/Kayonza	Kayonza	Rwanda/00064387/KAWANGIRE	Rwanda	14.6	1473	都市の標高が不明・地点が高い
+g:RW/Kibeho	Kibeho	Rwanda/99999999/GIKONGORO_MET	Rwanda	18.0	1910	都市の標高が不明・地点が高い
+g:RW/Kibungo	Kibungo	Rwanda/00064387/KIGALI_AERO	Rwanda	25.8	1490	都市の標高が不明・地点が高い
+g:RW/Kibuye	Kibuye	Rwanda/99999999/RUBENGERA_MET	Rwanda	10.3	1700	都市の標高が不明・地点が高い
+g:RW/Kigali	キガリ	Rwanda/99999999/GITEGA	Rwanda	1.2	1474	都市の標高が不明・地点が高い
+g:RW/Kirehe	Kirehe	Rwanda/99999999/KIBUNGO-KAZO	Rwanda	18.5	1604	都市の標高が不明・地点が高い
+g:RW/Muhanga	Muhanga	Rwanda/99999999/BYIMANA	Rwanda	10.7	1750	都市の標高が不明・地点が高い
+g:RW/Nyagatare	Nyagatare	Rwanda/99999999/NYAGATARE	Rwanda	2.5	1377	都市の標高が不明・地点が高い
+g:RW/Nyamata	Nyamata	Rwanda/00064387/KIGALI_AERO	Rwanda	26.8	1490	都市の標高が不明・地点が高い
+g:RW/Nyanza	Nyanza	Rwanda/99999999/BYIMANA	Rwanda	19.2	1750	都市の標高が不明・地点が高い
+g:RW/Rubengera	Rubengera	Rwanda/99999999/RUBENGERA_MET	Rwanda	6.3	1700	都市の標高が不明・地点が高い
+g:RW/Ruhango	Ruhango	Rwanda/99999999/BYIMANA	Rwanda	6.7	1750	都市の標高が不明・地点が高い
+g:RW/Ruhengeri	Ruhengeri	Rwanda/99999999/BUSOGO_ISAE	Rwanda	12.7	2100	都市の標高が不明・地点が高い
+g:RW/Ruhondo	Ruhondo	Rwanda/99999999/BUSOGO_ISAE	Rwanda	18.1	2100	都市の標高が不明・地点が高い
+g:RW/Rwamagana	Rwamagana	Rwanda/00064387/KAWANGIRE	Rwanda	14.9	1473	都市の標高が不明・地点が高い
+g:KN/Basseterre	バステール	St._Kitts_and_Nevis/00078858/RLBradshawIntAirport	St._Kitts_and_Nevis	1.5	51	都市の標高が不明
+g:KN/Golden Rock	ゴールデン・ロック	St._Kitts_and_Nevis/00078858/RLBradshawIntAirport	St._Kitts_and_Nevis	2.0	51	都市の標高が不明
+g:KN/Newcastle	ニューキャッスル	St._Kitts_and_Nevis/00078858/RLBradshawIntAirport	St._Kitts_and_Nevis	17.2	51	都市の標高が不明
+g:LC/Castries	カストリー	Saint_Lucia/00078947/GEORGE_F_L_CHARLES	Saint_Lucia	1.9	2	都市の標高が不明
+g:LC/Pointe Sable	Pointe Sable	Saint_Lucia/00078948/HEWANORRA	Saint_Lucia	0.0	2	都市の標高が不明
+g:LC/Vigie	Vigie	Saint_Lucia/00078947/GEORGE_F_L_CHARLES	Saint_Lucia	2.6	2	都市の標高が不明
+w:America/Marigot	マリゴ	/00078866/PRINCESS_JULIANA_INTERNATIONAL		3.9	4	都市の標高が不明
+g:WS/Apia	アピーア	Samoa/00091762/Samoa_Apia	Samoa	5.4	2	都市の標高が不明
+g:SM/San Marino	サンマリノ	Italy/00016149/Rimini_Miramare	Italy	16.5	12	都市の標高が不明
+g:SA/'Ar'ar	'Ar'ar	Saudi_Arabia/00040357/Arar	Saudi_Arabia	14.7	549	都市の標高が不明・地点が高い
+g:SA/Abha	アブハー	Saudi_Arabia/00041112/Abha	Saudi_Arabia	16.5	2093	都市の標高が不明・地点が高い
+g:SA/Ad Dalfa'ah	Ad Dalfa'ah	Saudi_Arabia/00040405/Gassim	Saudi_Arabia	9.3	647	都市の標高が不明・地点が高い
+g:SA/Ad Dammam	ダンマーム	Saudi_Arabia/00040416/Dhahran	Saudi_Arabia	19.1	17	都市の標高が不明
+g:SA/Al 'Aqiq	アル・アキク	Saudi_Arabia/00041055/Al-Baha	Saudi_Arabia	4.0	1652	都市の標高が不明・地点が高い
+g:SA/Al Qaysumah	カイスマ	Saudi_Arabia/00040373/Qaisumah	Saudi_Arabia	1.1	358	都市の標高が不明
+g:SA/Al Qurayyat	グライヤト	Saudi_Arabia/00040360/Guriat	Saudi_Arabia	10.0	504	都市の標高が不明・地点が高い
+g:SA/Al Wajh	ワジュ	Saudi_Arabia/00040400/Wejh	Saudi_Arabia	3.3	24	都市の標高が不明
+g:SA/Ar Ruqayyiqah	Ar Ruqayyiqah	Saudi_Arabia/00040420/Al-Ahsa	Saudi_Arabia	10.0	178	都市の標高が不明
+g:SA/At Ta'if	At Ta'if	Saudi_Arabia/00041036/Taif	Saudi_Arabia	27.0	1453	都市の標高が不明・地点が高い
+g:SA/Dhahran	ダーラム	Saudi_Arabia/00040416/Dhahran	Saudi_Arabia	5.8	17	都市の標高が不明
+g:SA/Ha'il	Ha'il	Saudi_Arabia/00040394/Hail	Saudi_Arabia	9.2	1002	都市の標高が不明・地点が高い
+g:SA/Jiddah	ジッダ	Saudi_Arabia/00041024/Jeddah_KAIA	Saudi_Arabia	21.7	17	都市の標高が不明
+g:SA/Jizan	ジザン	Saudi_Arabia/00041140/Gizan	Saudi_Arabia	3.7	7	都市の標高が不明
+g:SA/Khamis Mushayt	Khamis Mushayt	Saudi_Arabia/00041114/Khamis-Mushait	Saudi_Arabia	8.1	2056	都市の標高が不明・地点が高い
+g:SA/Masjid Ibn Rashid	Masjid Ibn Rashid	Saudi_Arabia/00040377/Hafr-Al-Batin	Saudi_Arabia	12.0	413	都市の標高が不明
+g:SA/Mecca	メッカ	Saudi_Arabia/00041030/Makkah	Saudi_Arabia	6.0	240	都市の標高が不明
+g:SA/Medina	メディナ	Saudi_Arabia/00040430/Madinah	Saudi_Arabia	12.3	636	都市の標高が不明・地点が高い
+g:SA/Najran	ナジュラーン	Saudi_Arabia/00041128/Najran	Saudi_Arabia	27.0	1212	都市の標高が不明・地点が高い
+g:SA/Qal'at Bishah	Qal'at Bishah	Saudi_Arabia/00041084/Bisha	Saudi_Arabia	2.2	1162	都市の標高が不明・地点が高い
+g:SA/Qara	カラ	Saudi_Arabia/00040361/Al-Jouf	Saudi_Arabia	15.7	669	都市の標高が不明・地点が高い
+g:SA/Rafha	Rafha	Saudi_Arabia/00040362/Rafha	Saudi_Arabia	2.1	444	都市の標高が不明
+g:SA/Riyadh	リヤド	Saudi_Arabia/00040438/RiyadhOld	Saudi_Arabia	8.6	620	都市の標高が不明・地点が高い
+g:SA/Tabuk	Tabuk	Saudi_Arabia/00040375/Tabuk	Saudi_Arabia	2.5	768	都市の標高が不明・地点が高い
+g:SA/Tamrah	Tamrah	Saudi_Arabia/00041061/Wadi-Al-Dawasser	Saudi_Arabia	23.5	622	都市の標高が不明・地点が高い
+g:SA/Turayf	ツライフ	Saudi_Arabia/00040356/Turaif	Saudi_Arabia	8.2	852	都市の標高が不明・地点が高い
+g:SA/Yanbu' al Bahr	Yanbu' al Bahr	Saudi_Arabia/00040439/Yenbo	Saudi_Arabia	6.3	10	都市の標高が不明
+g:SN/Boukot Ouolof	Boukot Ouolof	Senegal/00061697/CapSkirring	Senegal	1.8	11	都市の標高が不明
+g:SN/Dakar	ダカール	Senegal/00061641/Dakar	Senegal	14.4	24	都市の標高が不明
+g:SN/Saint-Louis	サンルイ	Senegal/00061600/Saintlouis	Senegal	17.9	4	都市の標高が不明
+g:SN/Tambacounda	タンバクンダ	Senegal/00061687/Tamba	Senegal	8.7	49	都市の標高が不明
+g:SN/Ziguinchor	ジガンショル	Senegal/00061695/Ziguinchor	Senegal	3.7	26	都市の標高が不明
+g:RS/Belgrade	ベオグラード	Serbia/00013274/Beograd	Serbia	2.3	132	都市の標高が不明
+g:RS/Niš	Niš	Serbia/00013388/Nis	Serbia	0.5	202	都市の標高が不明
+g:RS/Zemun	ゼムン	Serbia/00013274/Beograd	Serbia	7.1	132	都市の標高が不明
+g:SC/Cascade	カスケード	Seychelles/00063980/SeychellesIntlAirport	Seychelles	1.6	3	都市の標高が不明
+g:SC/Victoria	ビクトリア	Seychelles/00063980/SeychellesIntlAirport	Seychelles	9.3	3	都市の標高が不明
+g:SL/Freetown	フリータウン	WWIS 125/c00246	Freetown			期間不明
+g:SG/Singapore	シンガポール	Singapore/00048698/ChangiAirport	Singapore	16.3	14	都市の標高が不明
+g:SK/Bratislava	ブラチスラバ	Slovakia/00011813/BRATISLAVA_KOLIBA	Slovakia	2.2	286	都市の標高が不明
+g:SK/Dolný Hričov	Dolný Hričov	Slovakia/00011841/DOLNY_HRICOV	Slovakia	1.4	309	都市の標高が不明
+g:SK/Kamenica nad Cirochou	Kamenica nad Cirochou	Slovakia/00011993/KAMENICA_NAD_CIROCHOU	Slovakia	0.5	176	都市の標高が不明
+g:SK/Košice	Košice	Slovakia/00011968/KOSICE_AIRPORT	Slovakia	5.0	230	都市の標高が不明
+g:SK/Lučenec	Lučenec	Slovakia/00011927/BOLKOVCE	Slovakia	5.0	214	都市の標高が不明
+g:SK/Piešťany	Piešťany	Slovakia/00011826/PIESTANY	Slovakia	1.4	163	都市の標高が不明
+g:SK/Poprad	Poprad	Slovakia/00011952/GANOVCE	Slovakia	2.4	703	都市の標高が不明・地点が高い
+g:SK/Prešov	Prešov	Slovakia/00011955/PRESOV_VOJSKO	Slovakia	0.6	309	都市の標高が不明
+g:SK/Prievidza	Prievidza	Slovakia/00011867/PRIEVIDZA	Slovakia	3.0	260	都市の標高が不明
+g:SK/Sliač	Sliač	Slovakia/00011903/SLIAC	Slovakia	4.1	313	都市の標高が不明
+g:SK/Žilina	ジリナ	Slovakia/00011841/DOLNY_HRICOV	Slovakia	0.1	309	都市の標高が不明
+g:SI/Ljubljana	リュブリャナ	Slovenia/00014015/LjubljanaBezigrad	Slovenia	1.2	299	都市の標高が不明
+g:SI/Maribor	マリボル	Slovenia/00014026/MariborSlivnica	Slovenia	8.9	264	都市の標高が不明
+g:SI/Portorož	Portorož	Italy/00016110/Trieste	Italy	22.1	3	都市の標高が不明
+w:Pacific/Guadalcanal	ガダルカナル島	Solomon_Islands/00091520/Henderson	Solomon_Islands	20.9	8	都市の標高が不明
+g:SB/Honiara	ホニアラ	Solomon_Islands/00091517/Honiara	Solomon_Islands	2.6	55	都市の標高が不明
+g:ZA/Bloemfontein	ブルームフォンテーン	South_Africa/00068442/BloemfonteinWO	South_Africa	10.1	1354	都市の標高が不明・地点が高い
+g:ZA/Cape Town	ケープ・タウン	South_Africa/00068816/CapeTown	South_Africa	17.9	42	都市の標高が不明
+g:ZA/Johannesburg	ヨハネスブルク	WWIS 035/c00139	Johannesburg			期間不明
+g:ZA/Port Elizabeth	ポート・エリザベス	South_Africa/00068842/PortElizabethWO	South_Africa	3.7	60	都市の標高が不明
+g:ZA/Upington	アピントン	South_Africa/00068424/UpingtonWO	South_Africa	4.5	835	都市の標高が不明・地点が高い
+g:KR/Busan	釜山	Rep._Korea/00047159/Busan	Rep._Korea	0.8	69	都市の標高が不明
+g:KR/Cheongju	Cheongju	Rep._Korea/00047131/Cheongju	Rep._Korea	4.3	58	都市の標高が不明
+g:KR/Daegu	Daegu	Rep._Korea/00047860/Daegu	Rep._Korea	3.0	58	都市の標高が不明
+g:KR/Gunsan	Gunsan	Rep._Korea/00047140/Gunsan	Rep._Korea	5.3	27	都市の標高が不明
+g:KR/Incheon	Incheon	Rep._Korea/00047112/Incheon	Rep._Korea	9.8	68	都市の標高が不明
+g:KR/Jeju	済州島	Rep._Korea/00047184/Jeju	Rep._Korea	0.8	20	都市の標高が不明
+g:KR/Osan	烏山	Rep._Korea/00047119/Suwon	Rep._Korea	14.0	39	都市の標高が不明
+w:Asia/Pyeongchang	平昌	Rep._Korea/00047100/Daegwallyeong	Rep._Korea	1.5	772	都市の標高が不明・地点が高い
+g:KR/Seoul	ソウル	Rep._Korea/00047108/Seoul	Rep._Korea	3.0	85	都市の標高が不明
+g:KR/Ulsan	Ulsan	Rep._Korea/00047152/Ulsan	Rep._Korea	5.2	81	都市の標高が不明
+g:ES/A Coruña	A Coruña	Spain/00008001/ACORUNA	Spain	3.0	58	都市の標高が不明
+g:ES/Agoncillo	Agoncillo	Spain/00008084/LOGRONOAEROPUERTO	Spain	3.9	353	都市の標高が不明
+g:ES/Albacete	Albacete	Spain/00008280/ALBACETELOSLLANOS	Spain	4.6	702	都市の標高が不明・地点が高い
+g:ES/Alcantarilla	Alcantarilla	Spain/00008429/MURCIAALCANTARILLA	Spain	1.4	75	都市の標高が不明
+g:ES/Alcorcón	アルコルコン	Spain/00008223/MADRIDCUATROVIENTOS	Spain	4.8	690	都市の標高が不明・地点が高い
+g:ES/Alicante	アリカンテ	Spain/00008359/ALICANTE	Spain	2.7	81	都市の標高が不明
+g:ES/Almería	Almería	Spain/00008487/ALMERIAAEROPUERTO	Spain	8.4	21	都市の標高が不明
+g:ES/Armilla	アルミラ	Spain/00008420/GRANADABASEAEREA	Spain	1.9	687	都市の標高が不明・地点が高い
+g:ES/Atogo	Atogo	Spain/00060025/TENERIFESUR	Spain	2.2	64	都市の標高が不明
+g:ES/Avilés	Avilés	Spain/00008011/ASTURIASAVILES	Spain	9.7	127	都市の標高が不明
+g:ES/Badajoz	Badajoz	Spain/00008330/BADAJOZTALAVERALAREAL	Spain	14.0	185	都市の標高が不明
+g:ES/Barajas	Barajas	Spain/00008221/MADRIDBARAJAS	Spain	2.9	609	都市の標高が不明・地点が高い
+g:ES/Barcelona	バルセロナ	Spain/00008181/BARCELONAAEROPUERTO	Spain	13.8	4	都市の標高が不明
+g:ES/Bilbao	ビルバオ	Spain/00008025/BILBAOAEROPUERTO	Spain	7.3	42	都市の標高が不明
+g:ES/Burgos	Burgos	Spain/00008075/BURGOSVILLAFRIA	Spain	7.2	891	都市の標高が不明・地点が高い
+w:Atlantic/Canary	グラン・カナリア島	Spain/00060030/GRANCANARIAAEROPUERTO	Spain	20.2	32	都市の標高が不明
+g:ES/Castellón de la Plana	Castellón de la Plana	Spain/00008286/CASTELLONALMASSORA	Spain	4.4	48	都市の標高が不明
+g:ES/Ciudad Real	Ciudad Real	Spain/00008348/CIUDADREAL	Spain	0.7	628	都市の標高が不明・地点が高い
+g:ES/Colmenar Viejo	コルメナル・ビエホ	Spain/00008219/COLMENARVIEJOFAMET	Spain	3.3	1004	都市の標高が不明・地点が高い
+g:ES/Corcovados	Corcovados	Spain/00060005/LAPALMAAEROPUERTO	Spain	1.9	33	都市の標高が不明
+g:ES/Cuatro Vientos	Cuatro Vientos	Spain/00008223/MADRIDCUATROVIENTOS	Spain	0.8	690	都市の標高が不明・地点が高い
+g:ES/Cuenca	Cuenca	Spain/00008231/CUENCA	Spain	1.5	948	都市の標高が不明・地点が高い
+g:ES/Cáceres	Cáceres	Spain/00008261/CACERES	Spain	2.7	394	都市の標高が不明
+g:ES/Cádiz	Cádiz	Spain/00008452/CADIZOBS	Spain	5.3	2	都市の標高が不明
+g:ES/Córdoba	コルドバ	Spain/00008410/CORDOBAAEROPUERTO	Spain	8.0	90	都市の標高が不明
+g:ES/El Matorral	El Matorral	Spain/00060035/FUERTEVENTURAAEROPUERTO	Spain	1.4	25	都市の標高が不明
+g:ES/Fuenlabrada	フエンラブラダ	Spain/00008224/MADRIDGETAFE	Spain	7.0	620	都市の標高が不明・地点が高い
+g:ES/Fuenterrabía	Fuenterrabía	Spain/00008029/HONDARRIBIAMALKARROA	Spain	1.3	4	都市の標高が不明
+g:ES/Gando	ガンドウ	Spain/00060030/GRANCANARIAAEROPUERTO	Spain	4.5	32	都市の標高が不明
+g:ES/Gerona	ヘロナ	Spain/00008184/GIRONACOSTABRAVA	Spain	9.1	143	都市の標高が不明
+g:ES/Getafe	ヘタフェ	Spain/00008224/MADRIDGETAFE	Spain	0.5	620	都市の標高が不明・地点が高い
+g:ES/Gijón	ヒホン	Spain/00008015/OVIEDO	Spain	24.5	336	都市の標高が不明
+g:ES/Granada	グラナダ	Spain/00008420/GRANADABASEAEREA	Spain	5.8	687	都市の標高が不明・地点が高い
+g:ES/Guadalajara	Guadalajara	Spain/00008227/MADRIDTORREJON	Spain	28.4	607	都市の標高が不明・地点が高い
+g:ES/Güime	Güime	Spain/00060040/LANZAROTEAEROPUERTO	Spain	1.6	14	都市の標高が不明
+g:ES/Huelva	Huelva	Spain/00008383/HUELVARONDAESTE	Spain	4.6	19	都市の標高が不明
+g:ES/Huesca	Huesca	Spain/00008094/HUESCAAEROPUERTO	Spain	9.3	546	都市の標高が不明・地点が高い
+g:ES/Ibiza	イビサ	Spain/00008373/IBIZAESCODOLA	Spain	5.0	6	都市の標高が不明
+g:ES/Jaén	Jaén	Spain/00008417/JAEN	Spain	3.6	580	都市の標高が不明・地点が高い
+g:ES/Jerez	ヘレス	Spain/00008451/JEREZDELAFRONTERAAEROPUERTO	Spain	10.2	27	都市の標高が不明
+g:ES/Las Palmas	Las Palmas	Spain/00060030/GRANCANARIAAEROPUERTO	Spain	25.9	32	都市の標高が不明
+g:ES/Leganés	レガネス	Spain/00008223/MADRIDCUATROVIENTOS	Spain	5.2	690	都市の標高が不明・地点が高い
+g:ES/León	León	Spain/00008055/LEONVIRGENDELCAMINO	Spain	7.0	912	都市の標高が不明・地点が高い
+g:ES/Lleida	Lleida	Spain/00008171/LLEIDA	Spain	3.1	185	都市の標高が不明
+g:ES/Logroño	Logroño	Spain/00008084/LOGRONOAEROPUERTO	Spain	9.5	353	都市の標高が不明
+g:ES/Los Baldíos	Los Baldíos	Spain/00060015/TENERIFELOSRODEOS	Spain	1.7	632	都市の標高が不明・地点が高い
+g:ES/Los Llanos	Los Llanos	Spain/00008280/ALBACETELOSLLANOS	Spain	4.2	702	都市の標高が不明・地点が高い
+g:ES/Lugo	Lugo	Spain/00008008/LUGOROZAS	Spain	12.9	445	都市の標高が不明
+g:ES/Madrid	マドリッド	Spain/00008222/MADRIDRETIRO	Spain	1.4	667	都市の標高が不明・地点が高い
+g:ES/Mahón	Mahón	Spain/00008314/MENORCAAEROPUERTO	Spain	4.3	91	都市の標高が不明
+g:ES/Melilla	Melilla	Spain/00060338/MELILLA	Spain	4.6	52	都市の標高が不明
+g:ES/Morón	Morón	Spain/00008397/MORONDELAFRONTERA	Spain	14.7	87	都市の標高が不明
+g:ES/Murcia	Murcia	Spain/00008429/MURCIAALCANTARILLA	Spain	9.2	75	都市の標高が不明
+g:ES/Málaga	Málaga	Spain/00008482/MALAGAAEROPUERTO	Spain	8.1	5	都市の標高が不明
+g:ES/Móstoles	Móstoles	Spain/00008223/MADRIDCUATROVIENTOS	Spain	8.9	690	都市の標高が不明・地点が高い
+g:ES/Noáin	Noáin	Spain/00008085/PAMPLONAAEROPUERTO	Spain	3.3	459	都市の標高が不明
+g:ES/Ourense	Ourense	Spain/00008048/OURENSE	Spain	1.3	143	都市の標高が不明
+g:ES/Oviedo	Oviedo	Spain/00008015/OVIEDO	Spain	2.5	336	都市の標高が不明
+g:ES/Palma	パルマ	Spain/00008301/PALMAPUERTO	Spain	2.5	3	都市の標高が不明
+g:ES/Pamplona	Pamplona	Spain/00008085/PAMPLONAAEROPUERTO	Spain	4.4	459	都市の標高が不明
+g:ES/Pontevedra	Pontevedra	Spain/00008044/PONTEVEDRA	Spain	1.5	108	都市の標高が不明
+g:ES/Reus	Reus	Spain/00008175/REUSAEROPUERTO	Spain	4.0	71	都市の標高が不明
+g:ES/Rota	ロタ	Spain/00008449/ROTABNOBSERVATORIO	Spain	3.0	21	都市の標高が不明
+g:ES/Sabadell	サバデル	Spain/00008181/BARCELONAAEROPUERTO	Spain	28.7	4	都市の標高が不明
+g:ES/Salamanca	Salamanca	Spain/00008202/SALAMANCAMATACAN	Spain	12.8	790	都市の標高が不明・地点が高い
+g:ES/San Javier	サンハビエル	Spain/00008433/MURCIASANJAVIER	Spain	4.3	4	都市の標高が不明
+g:ES/San Pablo	サン・パブロ	Spain/00008391/SEVILLASANPABLO	Spain	0.4	34	都市の標高が不明
+g:ES/San Sebastián	San Sebastián	Spain/00008027/SANSEBASTIANIGUELDO	Spain	4.8	251	都市の標高が不明
+g:ES/Santa Cruz de Tenerife	Santa Cruz de Tenerife	Spain/00060020/STACRUZDETENERIFE	Spain	0.6	35	都市の標高が不明
+g:ES/Santander	Santander	Spain/00008021/SANTANDERPARAYAS	Spain	4.8	3	都市の標高が不明
+g:ES/Santiago	サンチアゴ	Spain/00008042/SANTIAGODECOMPOSTELALABACOLLA	Spain	11.3	370	都市の標高が不明
+g:ES/Segovia	Segovia	Spain/00008213/SEGOVIA	Spain	1.0	1005	都市の標高が不明・地点が高い
+g:ES/Seville	Seville	Spain/00008391/SEVILLASANPABLO	Spain	10.3	34	都市の標高が不明
+g:ES/Soria	Soria	Spain/00008148/SORIA	Spain	1.6	1082	都市の標高が不明・地点が高い
+g:ES/Talavera la Real	Talavera la Real	Spain/00008330/BADAJOZTALAVERALAREAL	Spain	4.1	185	都市の標高が不明
+g:ES/Tamaduste	Tamaduste	Spain/00060001/HIERROAEROPUERTO	Spain	0.6	32	都市の標高が不明
+g:ES/Tarragona	Tarragona	Spain/00008175/REUSAEROPUERTO	Spain	7.9	71	都市の標高が不明
+g:ES/Teruel	Teruel	Spain/00008235/TERUEL	Spain	1.6	900	都市の標高が不明・地点が高い
+g:ES/Toledo	Toledo	Spain/00008272/TOLEDO	Spain	3.6	515	都市の標高が不明・地点が高い
+g:ES/Torrejón del Rey	Torrejón del Rey	Spain/00008227/MADRIDTORREJON	Spain	20.2	607	都市の標高が不明・地点が高い
+g:ES/Valencia	バレンシア	Spain/00008285/VALENCIA	Spain	1.6	11	都市の標高が不明
+g:ES/Valladolid	Valladolid	Spain/00008141/VALLADOLID	Spain	2.8	735	都市の標高が不明・地点が高い
+g:ES/Vigo	ビゴ	Spain/00008045/VIGOPEINADOR	Spain	7.7	261	都市の標高が不明
+g:ES/Villanubla	Villanubla	Spain/00008140/VALLADOLIDVILLANUBLA	Spain	2.3	846	都市の標高が不明・地点が高い
+g:ES/Vitoria-Gasteiz	Vitoria-Gasteiz	Spain/00008080/FORONDATXOKIZA	Spain	6.6	513	都市の標高が不明・地点が高い
+g:ES/Zamora	Zamora	Spain/00008130/ZAMORA	Spain	2.6	656	都市の標高が不明・地点が高い
+g:ES/Zaragoza	Zaragoza	Spain/00008160/ZARAGOZAAEROPUERTO	Spain	10.5	249	都市の標高が不明
+g:ES/Ávila	Ávila	Spain/00008210/AVILA	Spain	1.0	1130	都市の標高が不明・地点が高い
+g:LK/Colombo	コロンボ	Sri_Lanka/00043466/Colombo	Sri_Lanka	4.1	7	都市の標高が不明
+g:LK/Katunayaka	Katunayaka	Sri_Lanka/00043450/Katunayaka	Sri_Lanka	1.1	8	都市の標高が不明
+g:LK/Sri Jayewardenepura Kotte	Sri Jayewardenepura Kotte	Sri_Lanka/00043466/Colombo	Sri_Lanka	4.6	7	都市の標高が不明
+g:SD/Khartoum	カーツーム	Sudan/00062721/Khartoum	Sudan	2.1	380	都市の標高が不明
+g:SR/Paramaribo	パラマリボ	Suriname/00081200/ZorgEnHoop	Suriname	3.3	3	都市の標高が不明
+g:SR/Zanderij	Zanderij	Suriname/00081225/JAPengelInt	Suriname	0.5	18	都市の標高が不明
+g:SZ/Mbabane	ムババネ	WWIS 166/c00912	Mbabane			期間不明
+g:SE/Borlänge	Borlänge	Sweden/00002468/Stora_Spansberget_A	Sweden	19.0	492	都市の標高が不明
+g:SE/Gällivare	Gällivare	Sweden/00002049/Gallivare_A	Sweden	2.7	359	都市の標高が不明
+g:SE/Göteborg	Göteborg	Sweden/00002513/Goteborg_A	Sweden	1.6	3	都市の標高が不明
+g:SE/Jönköping	Jönköping	Sweden/00002550/Jonkoping_Axamos_Flygplats	Sweden	7.5	226	都市の標高が不明
+g:SE/Kalmar	カルマー	Sweden/00002670/Kalmar_flygplats	Sweden	4.7	6	都市の標高が不明
+g:SE/Karlstad	カルルスタード	Sweden/00002418/Karlstad_Flygplats	Sweden	12.7	107	都市の標高が不明
+g:SE/Kiruna	Kiruna	Sweden/00002044/Kiruna_Flygplats	Sweden	5.7	459	都市の標高が不明
+g:SE/Kramfors	クラムフォス	Sweden/00002259/Kramfors_Gistgardson	Sweden	13.0	5	都市の標高が不明
+g:SE/Kristianstad	クリシャンスタード	Sweden/00002649/Kristianstad	Sweden	10.0	10	都市の標高が不明
+g:SE/Linköping	Linköping	Sweden/00002562/Linkoping_Malmslatt	Sweden	5.8	94	都市の標高が不明
+g:SE/Ljungbyhed	Ljungbyhed	Sweden/00002630/Ljungbyhed	Sweden	1.3	43	都市の標高が不明
+g:SE/Luleå	Luleå	Sweden/00002186/Lulea_Kallax_Flygplats	Sweden	4.6	20	都市の標高が不明
+g:SE/Lycksele	Lycksele	Sweden/00002261/Lycksele_A	Sweden	6.2	210	都市の標高が不明
+g:SE/Malmö	Malmö	Sweden/00002635/Malmo_A	Sweden	5.5	20	都市の標高が不明
+g:SE/Norrköping	Norrköping	Sweden/00002574/Norrkoping_SMHI	Sweden	2.8	40	都市の標高が不明
+g:SE/Ronneby	Ronneby	Sweden/00002664/Ronneby_Bredakra	Sweden	7.8	58	都市の標高が不明
+g:SE/Skellefteå	シェレフテオ	Sweden/00002293/Skelleftea_Flygplats	Sweden	16.9	48	都市の標高が不明
+g:SE/Skövde	シェーブデ	Sweden/00002534/Borgunda	Sweden	12.8	181	都市の標高が不明
+g:SE/Stockholm	ストックホルム	Sweden/00002485/Stockholm_Observatoriekullen	Sweden	1.0	43	都市の標高が不明
+g:SE/Sundsvall	Sundsvall	Sweden/00002366/Sundsvall_Timra_Flygplats	Sweden	17.3	4	都市の標高が不明
+g:SE/Söderhamn	Söderhamn	Sweden/00002378/Soderhamn_A	Sweden	4.3	26	都市の標高が不明
+g:SE/Umeå	ウーメオ	Sweden/00002286/Umea_Flygplats	Sweden	4.7	14	都市の標高が不明
+g:SE/Uppsala	Uppsala	Sweden/00002462/Uppsala_Aut	Sweden	0.5	24	都市の標高が不明
+g:SE/Visby	ビスビー	Sweden/00002590/Visby_Flygplats	Sweden	4.9	41	都市の標高が不明
+g:SE/Västerås	Västerås	Sweden/00002446/Vasteras_Hasslo	Sweden	5.5	6	都市の標高が不明
+g:SE/Växjö	Växjö	Sweden/00002640/Vaxjo_D	Sweden	0.6	162	都市の標高が不明
+g:SE/Ängelholm	Ängelholm	Sweden/00002607/Angelholm_Barkakra_Flygplats	Sweden	5.5	18	都市の標高が不明
+g:SE/Örebro	Örebro	Sweden/00002436/Orebro_D	Sweden	3.6	33	都市の標高が不明
+g:SE/Örnsköldsvik	Örnsköldsvik	Sweden/00002267/Ornskoldsviks_Flygplats	Sweden	18.1	108	都市の標高が不明
+g:SE/Östersund	Östersund	Sweden/00002226/Ostersund_Froson_Flygplats	Sweden	7.8	376	都市の標高が不明
+g:CH/Basel	バーゼル	France/00007299/BALE_MULHOUSE	France	3.5	263	都市の標高が不明
+g:CH/Bern	ベルン	Switzerland/00006631/BernZollikofen	Switzerland	8.3	553	都市の標高が不明・地点が高い
+g:CH/Geneva	ジュネーブ	Switzerland/00006700/GeneveCointrin	Switzerland	6.1	411	都市の標高が不明
+g:CH/Grenchen	グレンヘン	Switzerland/00006635/Koppigen	Switzerland	18.3	485	都市の標高が不明
+g:CH/Lausanne	Lausanne	Switzerland/00006711/Pully	Switzerland	2.8	456	都市の標高が不明
+g:CH/Lugano	Lugano	Switzerland/00006770/Lugano	Switzerland	0.7	273	都市の標高が不明
+g:CH/Neuchâtel	Neuchâtel	Switzerland/00006604/Neuchatel	Switzerland	1.0	485	都市の標高が不明
+g:CH/Sankt Gallen	Sankt Gallen	Switzerland/00006681/StGallen	Switzerland	4.5	776	都市の標高が不明・地点が高い
+g:CH/Sion	シオン	Switzerland/00006720/Sion	Switzerland	2.2	482	都市の標高が不明
+g:CH/St. Moritz	サンモリッツ	Switzerland/00006792/Samedan	Switzerland	4.5	1709	都市の標高が不明・地点が高い
+g:CH/Zürich	チューリッヒ	Switzerland/00006660/ZuerichFluntern	Switzerland	1.7	556	都市の標高が不明・地点が高い
+g:SY/Al Qamishli	カーミシュリー	Syria/00040001/KAMISHLI	Syria	0.7	449	都市の標高が不明
+g:SY/Aleppo	アレッポ	Syria/00040007/AleppointAeroport	Syria	7.9	393	都市の標高が不明
+g:SY/Damascus	ダマスカス	Syria/00040080/DamaskusIntAirport	Syria	22.1	610	都市の標高が不明・地点が高い
+g:SY/Latakia	ラタキア	Syria/00040025/BaselAssadIntAirport	Syria	18.8	48	都市の標高が不明
+g:TJ/Dushanbe	ドゥシャンベ	WWIS 110/c00211	Dushanbe			期間不明
+g:TZ/Bukoba	ブコバ	Tanzania/00063729/BUKOBA	Tanzania	0.9	1144	都市の標高が不明・地点が高い
+g:TZ/Dar es Salaam	ダルエスサラーム	Tanzania/00063894/DAR_ES_SALAAM	Tanzania	12.0	53	都市の標高が不明
+g:TZ/Iringa	イリンガ	Tanzania/00063887/IRINGA	Tanzania	12.1	1428	都市の標高が不明・地点が高い
+g:TZ/Kigoma	キゴーマ	Tanzania/00063801/KIGOMA	Tanzania	0.5	822	都市の標高が不明・地点が高い
+g:TZ/Morogoro	モロゴロ	Tanzania/00063866/MOROGORO	Tanzania	2.4	526	都市の標高が不明・地点が高い
+g:TZ/Mtwara	ムトワラ	Tanzania/00063771/MTWARA	Tanzania	0.5	113	都市の標高が不明
+g:TZ/Musoma	ムソマ	Tanzania/00063733/MUSOMA	Tanzania	0.0	1147	都市の標高が不明・地点が高い
+g:TZ/Mwanza	ムワンザ	Tanzania/00063756/MWANZA	Tanzania	5.6	1140	都市の標高が不明・地点が高い
+g:TZ/Songea	ソンゲア	Tanzania/00063962/SONGEA	Tanzania	7.7	1036	都市の標高が不明・地点が高い
+g:TZ/Tabora	タボラ	Tanzania/00063832/TABORA	Tanzania	7.8	1182	都市の標高が不明・地点が高い
+g:TZ/Zanzibar	Zanzibar	Tanzania/00063870/ZANZIBAR	Tanzania	7.2	18	都市の標高が不明
+g:TH/Bangkok	バンコク	Thailand/00048455/BangkokMetropolis	Thailand	5.4	3	都市の標高が不明
+g:TH/Chiang Mai	チャンマイ	Thailand/00048327/ChiangMai	Thailand	2.3	305	都市の標高が不明
+g:TH/Chon Buri	Chon Buri	Thailand/00048459/ChonBuri	Thailand	0.0	1	都市の標高が不明
+g:TH/Hat Yai	ハートヤイ	Thailand/00048569/HatYaiAirport	Thailand	11.7	27	都市の標高が不明
+g:TH/Hua Hin	Hua Hin	Thailand/00048475/HuaHin	Thailand	2.2	5	都市の標高が不明
+g:TH/Khon Kaen	コンケン	Thailand/00048381/KhonKaen	Thailand	5.6	187	都市の標高が不明
+g:TH/Lampang	ラムパーン	Thailand/00048328/Lampang	Thailand	2.0	242	都市の標高が不明
+g:TH/Mae Hong Son	メホンソン	Thailand/00048300/MaeHongSon	Thailand	5.7	265	都市の標高が不明
+g:TH/Nan	ナーン	Thailand/00048331/Nan	Thailand	0.7	200	都市の標高が不明
+g:TH/Phrae	プレー	Thailand/00048330/Phrae	Thailand	4.0	162	都市の標高が不明
+g:TH/Phuket	プーケット	Thailand/00048564/Phuket	Thailand	0.0	2	都市の標高が不明
+g:TH/Ranong	Ranong	Thailand/00048532/Ranong	Thailand	2.5	7	都市の標高が不明
+g:TH/Rayong	ラヨーン	Thailand/00048478/Rayong	Thailand	7.6	3	都市の標高が不明
+g:TH/Surat Thani	スラトタニ	Thailand/00048551/SuratThani	Thailand	18.1	5	都市の標高が不明
+g:TH/Trang	Trang	Thailand/00048567/TrangAirport	Thailand	4.1	14	都市の標高が不明
+g:TH/Ubon Ratchathani	Ubon Ratchathani	Thailand/00048407/UbonRatchathani	Thailand	1.9	122	都市の標高が不明
+g:TH/Udon Thani	ウドンタニ	Thailand/00048354/UdonThani	Thailand	2.8	177	都市の標高が不明
+g:TG/Lome	ロメ	Togo/00065387/LOME	Togo	5.7	20	都市の標高が不明
+g:TG/Niamtougou	Niamtougou	Togo/00065355/NIAMTOUGOU	Togo	4.3	462	都市の標高が不明
+g:TT/Piarco	Piarco	Trinidad_and_Tobago/00078970/Piarco	Trinidad_and_Tobago	1.4	5	都市の標高が不明
+g:TT/Port-of-Spain	ポートオブスペイン	Trinidad_and_Tobago/00078970/Piarco	Trinidad_and_Tobago	20.0	5	都市の標高が不明
+g:TN/Bizerte	ビゼルト	Tunisia/00060714/Bizerte	Tunisia	7.1	5	都市の標高が不明
+g:TN/El Borma	El Borma	Tunisia/00060780/ElBorma	Tunisia	15.9	258	都市の標高が不明
+g:TN/Gabes	ガベス	Tunisia/00060765/Gabes	Tunisia	1.5	4	都市の標高が不明
+g:TN/Gafsa	ガフサ	Tunisia/00060745/Gafsa	Tunisia	3.1	313	都市の標高が不明
+g:TN/Houmt Souk	フーム・スーク	Tunisia/00060769/Jerba	Tunisia	8.6	3	都市の標高が不明
+g:TN/Jendouba	Jendouba	Tunisia/00060725/Jendouba	Tunisia	2.7	143	都市の標高が不明
+g:TN/Kairouan	ケルワン	Tunisia/00060735/Kairouan	Tunisia	0.8	67	都市の標高が不明
+g:TN/Monastir	Monastir	Tunisia/00060740/Monastir	Tunisia	15.0	2	都市の標高が不明
+g:TN/Qulaybiyah	Qulaybiyah	Tunisia/00060720/Kelibia	Tunisia	1.5	29	都市の標高が不明
+g:TN/Remada	Remada	Tunisia/00060775/Remada	Tunisia	0.0	300	都市の標高が不明
+g:TN/Sfax	Sfax	Tunisia/00060750/Sfax	Tunisia	7.5	26	都市の標高が不明
+g:TN/Tabarka	Tabarka	Tunisia/00060710/Tabarka	Tunisia	0.9	66	都市の標高が不明
+g:TN/Tozeur	トズル	Tunisia/00060760/Tozeur	Tunisia	3.1	92	都市の標高が不明
+g:TN/Tunis	チュニス	Tunisia/00060715/TunisCarthage	Tunisia	5.8	3	都市の標高が不明
+g:TR/Adana	アダナ	Turkiye/00017351/Adana_Bolge	Turkiye	1.4	23	都市の標高が不明
+g:TR/Ankara	アンカラ	Turkiye/00017130/Ankara_Bolge	Turkiye	18.9	891	都市の標高が不明・地点が高い
+g:TR/Antakya	Antakya	Turkiye/00017372/Antakya	Turkiye	0.9	104	都市の標高が不明
+g:TR/Antalya	アンタルヤ	Turkiye/00017300/AntalyaHavalimani	Turkiye	9.7	64	都市の標高が不明
+g:TR/Balikesir	バルケシル	Turkiye/00017150/BalikesirHavalimani	Turkiye	3.5	102	都市の標高が不明
+g:TR/Bandirma	バンドゥルマ	Turkiye/00017114/Bandirma	Turkiye	2.9	63	都市の標高が不明
+g:TR/Bodrum	Bodrum	Turkiye/00017290/Bodrum	Turkiye	1.1	26	都市の標高が不明
+g:TR/Burdur	ブルドゥル	Turkiye/00017238/Burdur	Turkiye	0.3	957	都市の標高が不明・地点が高い
+g:TR/Bursa	ブルサ	Turkiye/00017116/Bursa	Turkiye	6.0	100	都市の標高が不明
+g:TR/Corlu	チョルル	Turkiye/00017054/Corlu	Turkiye	2.7	145	都市の標高が不明
+g:TR/Dalaman	Dalaman	Turkiye/00017294/Dalaman	Turkiye	0.9	12	都市の標高が不明
+g:TR/Diyarbakir	ディヤルバクル	Turkiye/00017280/DiyarbakirHavalimani	Turkiye	2.5	674	都市の標高が不明・地点が高い
+g:TR/Erzurum	Erzurum	Turkiye/00017096/ErzurumHavalimani	Turkiye	8.9	1758	都市の標高が不明・地点が高い
+g:TR/Eskisehir	Eskisehir	Turkiye/00017126/Eskisehir_Bolge	Turkiye	2.8	801	都市の標高が不明・地点が高い
+g:TR/Gaziantep	Gaziantep	Turkiye/00017261/Gaziantep	Turkiye	2.8	854	都市の標高が不明・地点が高い
+g:TR/Istanbul	イスタンブール	Turkiye/00017636/Florya	Turkiye	15.7	37	都市の標高が不明
+g:TR/Izmir	イズミル	Turkiye/00017220/Izmir_Bolge	Turkiye	5.5	29	都市の標高が不明
+g:TR/Kars	カルス	Turkiye/00017097/Kars	Turkiye	0.9	1777	都市の標高が不明・地点が高い
+g:TR/Kayseri	カイセリ	Turkiye/00017196/Kayseri_Bolge	Turkiye	5.2	1094	都市の標高が不明・地点が高い
+g:TR/Kislakoy	Kislakoy	Turkiye/00017130/Ankara_Bolge	Turkiye	26.3	891	都市の標高が不明・地点が高い
+g:TR/Konya	コンヤ	Turkiye/00017244/KonyaHavalimani	Turkiye	15.4	1031	都市の標高が不明・地点が高い
+g:TR/Malatya	マラティヤ	Turkiye/00017199/Malatya	Turkiye	8.5	950	都市の標高が不明・地点が高い
+g:TR/Merzifon	メルジフォン	Turkiye/00017083/Merzifon	Turkiye	0.7	754	都市の標高が不明・地点が高い
+g:TR/Nevsehir	ネブシェヒル	Turkiye/00017193/Nevsehir	Turkiye	1.3	1260	都市の標高が不明・地点が高い
+g:TR/Samsun	Samsun	Turkiye/00017030/Samsun_Bolge	Turkiye	8.9	4	都市の標高が不明
+g:TR/Tepetarla	Tepetarla	Turkiye/00017066/Kocaeli	Turkiye	12.7	74	都市の標高が不明
+g:TR/Trabzon	トラブゾン	Turkiye/00017037/Trabzon_Bolge	Turkiye	3.3	25	都市の標高が不明
+g:TR/Van	バン	Turkiye/00017172/Van_Bolge	Turkiye	4.1	1675	都市の標高が不明・地点が高い
+g:TM/Ashgabat	アシガバード	WWIS 111/c00212	Ashgabat			期間不明
+g:TV/Funafuti	フナフティ	Tuvalu/00091643/FUNAFUTI_AERO	Tuvalu	2.5	2	都市の標高が不明
+g:UG/Kampala	カンパラ	WWIS 168/c01328	Kampala			期間不明
+g:UA/Kyiv Oblast/Boryspil'	Boryspil'	Ukraine/00033345/Kyiv	Ukraine	29.7	167	都市の標高が不明
+g:UA/Cherkasy Oblast/Cherkasy	Cherkasy	Ukraine/00033484/Zolotonosha	Ukraine	24.9	94	都市の標高が不明
+g:UA/Chernihiv Oblast/Chernihiv	Chernihiv	Ukraine/00033135/Chernihiv	Ukraine	8.6	116	都市の標高が不明
+g:UA/Chernivtsi Oblast/Chernivtsi	Chernivtsi	Ukraine/00033658/Chernivtsi	Ukraine	4.7	242	都市の標高が不明
+g:UA/Odesa Oblast/Chornomorsk	Chornomorsk	Ukraine/00033837/Odesa	Ukraine	17.8	42	都市の標高が不明
+g:UA/Dnipropetrovsk Oblast/Dnipro	Dnipro	Ukraine/00034504/Dnipro	Ukraine	12.4	130	都市の標高が不明
+g:UA/Donets'k Oblast/Donets'k	ドネツスク	Ukraine/00034519/Donetsk	Ukraine	9.7	224	都市の標高が不明
+g:UA/Zaporizhzhia Oblast/Enerhodar	Enerhodar	Ukraine/00033805/Nikopol	Ukraine	21.7	53	都市の標高が不明
+g:UA/Kyiv Oblast/Hostomel'	Hostomel'	Ukraine/00033345/Kyiv	Ukraine	28.6	167	都市の標高が不明
+g:UA/Ivano-Frankivsk Oblast/Ivano-Frankivs'k	イワノ・フランコフスク	Ukraine/00033526/Ivano_Frankivsk	Ukraine	3.4	275	都市の標高が不明
+g:UA/Odesa Oblast/Izmail	Izmail	Ukraine/00033889/Izmail	Ukraine	2.3	28	都市の標高が不明
+g:UA/Ivano-Frankivsk Oblast/Kalush	Kalush	Ukraine/00033526/Ivano_Frankivsk	Ukraine	29.6	275	都市の標高が不明
+g:UA/Autonomous Republic of Crimea/Kerch	Kerch	Russian_Federation_(In_Europe)/00033983/Kerch	Russian_Federation_(In_Europe)	3.0	46	都市の標高が不明
+g:UA/Kharkiv Oblast/Kharkiv	Kharkiv	Ukraine/00034300/Kharkiv	Ukraine	8.3	153	都市の標高が不明
+g:UA/Kherson Oblast/Kherson	Kherson	Ukraine/00033902/Kherson	Ukraine	12.4	47	都市の標高が不明
+g:UA/Khmelnytskyi Oblast/Khmel'nitskiy	Khmel'nitskiy	Ukraine/00033429/Khmelnytskyi	Ukraine	8.3	349	都市の標高が不明
+g:UA/Volyn Oblast/Kovel	Kovel	Ukraine/00033173/Kovel	Ukraine	2.2	173	都市の標高が不明
+g:UA/Kirovohrad Oblast/Kropyvnytskyi	Kropyvnytskyi	Ukraine/00033711/Kropyvnytskyi	Ukraine	5.0	170	都市の標高が不明
+g:UA/Dnipropetrovsk Oblast/Kryvyi Rih	Kryvyi Rih	Ukraine/00033791/Kryvyi_Rih	Ukraine	18.4	123	都市の標高が不明
+g:UA/Kyiv City/Kyiv	キーウ	Ukraine/00033345/Kyiv	Ukraine	4.8	167	都市の標高が不明
+g:UA/Lviv Oblast/L'viv	L'viv	Ukraine/00033393/Lviv	Ukraine	3.9	319	都市の標高が不明
+g:UA/Luhansk Oblast/Luhans'k	Luhans'k	Ukraine/00034523/Luhansk	Ukraine	7.3	59	都市の標高が不明
+g:UA/Volyn Oblast/Luts'k	Luts'k	Ukraine/00033187/Lutsk	Ukraine	5.3	195	都市の標高が不明
+g:UA/Odesa Oblast/Odesa	オデサ	Ukraine/00033837/Odesa	Ukraine	4.0	42	都市の標高が不明
+g:UA/Poltava Oblast/Poltava	Poltava	Ukraine/00033506/Poltava	Ukraine	2.2	160	都市の標高が不明
+g:UA/Rivne Oblast/Rivne	Rivne	Ukraine/00033301/Rivne	Ukraine	7.0	227	都市の標高が不明
+g:UA/Autonomous Republic of Crimea/Simferopol'	シンフェロポリ	Russian_Federation_(In_Europe)/00033946/Simferopol	Russian_Federation_(In_Europe)	13.9	180	都市の標高が不明
+g:UA/Chernivtsi Oblast/Storozhynets	Storozhynets	Ukraine/00033658/Chernivtsi	Ukraine	21.9	242	都市の標高が不明
+g:UA/Sumy Oblast/Sumy	Sumy	Ukraine/00033275/Sumny	Ukraine	6.4	181	都市の標高が不明
+g:UA/Ternopil Oblast/Ternopil	Ternopil	Ukraine/00033415/Ternopil	Ukraine	7.8	327	都市の標高が不明
+g:UA/Cherkasy Oblast/Uman'	Uman'	Ukraine/00033587/Uman	Ukraine	2.2	214	都市の標高が不明
+g:UA/Zakarpattia Oblast/Uzhhorod	ウジホロド	Ukraine/00033631/Uzhhorod	Ukraine	3.5	114	都市の標高が不明
+g:UA/Vinnytsia Oblast/Vinnytsya	Vinnytsya	Ukraine/00033562/Vinnytsia	Ukraine	8.9	296	都市の標高が不明
+g:UA/Zaporizhzhia Oblast/Zaporizhzhia	ザポリージャ	Ukraine/00034601/Zaporizhzhia	Ukraine	4.1	59	都市の標高が不明
+g:UA/Zhytomyr Oblast/Zhytomyr	Zhytomyr	Ukraine/00033325/Zhytomyr	Ukraine	1.7	217	都市の標高が不明
+g:AE/Abu Dhabi	アブ・ダビ	United_Arab_Emirates/00041217/AbuDhabiIntlAirport	United_Arab_Emirates	28.9	27	都市の標高が不明
+g:AE/Al 'Ayn	アル・アイン	United_Arab_Emirates/00041218/AlAinIntlAirport	United_Arab_Emirates	16.8	264	都市の標高が不明
+g:AE/Al Fujayrah	アル・フジャイラ	United_Arab_Emirates/00041198/AlFujairahIntlAirport	United_Arab_Emirates	1.8	46	都市の標高が不明
+g:AE/Dubai	ドバイ	United_Arab_Emirates/00041194/DubaiIntlAirport	United_Arab_Emirates	5.3	8	都市の標高が不明
+g:AE/Ra's al Khaymah	ラス・アル・ハイマ	United_Arab_Emirates/00041184/RasAlKhaimahIntlAirport	United_Arab_Emirates	19.7	31	都市の標高が不明
+g:AE/Sharjah	シャルジャ	United_Arab_Emirates/00041196/SharjahIntlAirport	United_Arab_Emirates	13.2	34	都市の標高が不明
+g:GB/Scotland/Aberdeen	アバディーン	United_Kingdom/00003091/Dyce	United_Kingdom	10.2	65	都市の標高が不明
+g:GB/Northern Ireland/Belfast	ベルファスト	United_Kingdom/00003917/Aldergrove	United_Kingdom	20.8	63	都市の標高が不明
+g:GB/East and South East England/Benson	ベンソン	United_Kingdom/00003658/Benson	United_Kingdom	1.9	57	都市の標高が不明
+g:GB/East and South East England/Biggin Hill	ビギンヒル	United_Kingdom/00003781/KenleyAirfield	United_Kingdom	9.0	170	都市の標高が不明
+g:GB/Midlands/Birmingham	バーミンガム	WWIS 010/c00028	Birmingham			期間不明
+g:GB/North West England/Blackpool	ブラックプール	United_Kingdom/00003318/Blackpool	United_Kingdom	4.6	10	都市の標高が不明
+g:GB/South and South West England/Boscombe	Boscombe	United_Kingdom/00003746/BoscombeDown	United_Kingdom	2.9	126	都市の標高が不明
+g:GB/South and South West England/Bournemouth	ボーンマス	United_Kingdom/00003862/Hurn	United_Kingdom	7.7	10	都市の標高が不明
+g:GB/East and South East England/Bracknell	Bracknell	United_Kingdom/00003768/SouthFarnborough	United_Kingdom	15.2	65	都市の標高が不明
+g:GB/East and South East England/Brize Norton	ブリズ・ノートン	United_Kingdom/00003649/BrizeNorton	United_Kingdom	1.2	82	都市の標高が不明
+g:GB/Scotland/Campbeltown	キャンベルタウン	United_Kingdom/00003111/Machrihanish	United_Kingdom	4.1	10	都市の標高が不明
+g:GB/Wales/Cardiff	カーディフ	WWIS 010/c00036	Cardiff			期間不明
+g:GB/North West England/Carlisle	カーライル	United_Kingdom/00003220/Carlisle	United_Kingdom	6.0	28	都市の標高が不明
+g:GB/Midlands/Castle Donington	キャッスル・ドニントン	United_Kingdom/00003354/Nottingham	United_Kingdom	20.0	117	都市の標高が不明
+g:GB/North West England/Church Fenton	チャーチ・フェントン	United_Kingdom/00003266/LintonOnOuse	United_Kingdom	25.5	14	都市の標高が不明
+g:GB/North East England/Coningsby	コニングスビー	United_Kingdom/00003391/Coningsby	United_Kingdom	2.6	6	都市の標高が不明
+g:GB/Midlands/Cottesmore	コテスモア	United_Kingdom/00003462/Wittering	United_Kingdom	15.7	74	都市の標高が不明
+g:GB/Midlands/Coventry	コベントリ	United_Kingdom/00003544/ChurchLawford	United_Kingdom	16.2	107	都市の標高が不明
+g:GB/North East England/Cranwell	クランウェル	United_Kingdom/00003379/Cranwell	United_Kingdom	2.5	63	都市の標高が不明
+g:GB/North East England/Dishforth	ディッシュフォース	United_Kingdom/00003266/LintonOnOuse	United_Kingdom	15.9	14	都市の標高が不明
+g:GB/Scotland/Dundee	ダンデー	United_Kingdom/00003171/Leuchars	United_Kingdom	15.1	10	都市の標高が不明
+g:GB/Scotland/Edinburgh	エディバーグ	WWIS 010/c00033	Edinburgh			期間不明
+g:GB/South and South West England/Exeter	Exeter	United_Kingdom/00003840/DunkeswellAerodrome	United_Kingdom	27.2	252	都市の標高が不明
+g:GB/Fairford	Fairford	United_Kingdom/00003649/BrizeNorton	United_Kingdom	15.6	82	都市の標高が不明
+g:GB/East and South East England/Farnborough	ファーンバラ	United_Kingdom/00003768/SouthFarnborough	United_Kingdom	3.1	65	都市の標高が不明
+g:GB/Wales/Hawarden	ハワーデン	United_Kingdom/00003321/HawardenAirport	United_Kingdom	3.3	11	都市の標高が不明
+g:GB/South and South West England/Helston	Helston	United_Kingdom/00003809/Culdrose	United_Kingdom	2.1	76	都市の標高が不明
+g:GB/South and South West England/Hugh Town	ヒュー・タウン	United_Kingdom/00003803/ScillyStMarysAirport	United_Kingdom	1.5	31	都市の標高が不明
+g:GB/East and South East England/Ipswich	イプスウィッチ	United_Kingdom/00003590/Wattisham	United_Kingdom	13.9	89	都市の標高が不明
+g:GB/Scotland/Kilmoluag	Kilmoluag	United_Kingdom/00003100/Tiree	United_Kingdom	2.2	9	都市の標高が不明
+g:GB/Scotland/Kinloss	Kinloss	United_Kingdom/00003066/Kinloss	United_Kingdom	3.3	5	都市の標高が不明
+g:GB/Scotland/Kirkwall	カークウォール	United_Kingdom/00003017/Kirkwall	United_Kingdom	3.2	26	都市の標高が不明
+g:GB/East and South East England/Lakenheath	Lakenheath	United_Kingdom/00003482/Marham	United_Kingdom	24.2	21	都市の標高が不明
+g:GB/North West England/Leeds	Leeds	United_Kingdom/00003344/Bingley	United_Kingdom	18.7	262	都市の標高が不明
+g:GB/North West England/Leeming Bar	Leeming Bar	United_Kingdom/00003257/Leeming	United_Kingdom	1.2	33	都市の標高が不明
+g:GB/Scotland/Leuchars	Leuchars	United_Kingdom/00003171/Leuchars	United_Kingdom	1.5	10	都市の標高が不明
+g:GB/North West England/Linton upon Ouse	Linton upon Ouse	United_Kingdom/00003266/LintonOnOuse	United_Kingdom	1.3	14	都市の標高が不明
+g:GB/North West England/Liverpool	リバプール	United_Kingdom/00003316/Crosby	United_Kingdom	9.7	9	都市の標高が不明
+g:GB/East and South East England/London	ロンドン	United_Kingdom/00003770/London	United_Kingdom	1.1	5	都市の標高が不明
+g:GB/Scotland/Lossiemouth	Lossiemouth	United_Kingdom/00003068/Lossiemouth	United_Kingdom	2.7	7	都市の標高が不明
+g:GB/East and South East England/Luton	Luton	United_Kingdom/00003680/Rothamsted	United_Kingdom	9.3	128	都市の標高が不明
+g:GB/South and South West England/Lyneham	Lyneham	United_Kingdom/00003740/Lyneham	United_Kingdom	2.3	145	都市の標高が不明
+g:GB/North West England/Manchester	マンチェスター	WWIS 010/c00031	Manchester			期間不明
+g:GB/East and South East England/Manston	マンストン	United_Kingdom/00003797/Manston	United_Kingdom	2.2	49	都市の標高が不明
+g:GB/East and South East England/Marham	マーカム	United_Kingdom/00003482/Marham	United_Kingdom	1.1	21	都市の標高が不明
+g:GB/South and South West England/Middle Wallop	Middle Wallop	United_Kingdom/00003749/MiddleWallop	United_Kingdom	2.1	90	都市の標高が不明
+g:GB/East and South East England/Northolt	ノースホルト	United_Kingdom/00003672/Northolt	United_Kingdom	3.9	33	都市の標高が不明
+g:GB/Midlands/Nottingham	Nottingham	United_Kingdom/00003354/Nottingham	United_Kingdom	9.2	117	都市の標高が不明
+g:GB/East and South East England/Odiham	オディハム	United_Kingdom/00003761/Odiham	United_Kingdom	1.5	118	都市の標高が不明
+g:GB/East and South East England/Oxford	Oxford	United_Kingdom/00003658/Benson	United_Kingdom	18.3	57	都市の標高が不明
+g:GB/Wales/Pembrey	ペンブリィ	United_Kingdom/00003605/PembreySands	United_Kingdom	6.8	3	都市の標高が不明
+g:GB/South and South West England/Plymouth	プリマウス	United_Kingdom/00003827/Plymouth	United_Kingdom	4.8	50	都市の標高が不明
+g:GB/Scotland/Prestwick	Prestwick	United_Kingdom/00003136/Prestwick	United_Kingdom	4.1	27	都市の標高が不明
+g:GB/North West England/Shawbury	Shawbury	United_Kingdom/00003414/Shawbury	United_Kingdom	1.6	72	都市の標高が不明
+g:GB/East and South East England/Southend	サウスエンド	United_Kingdom/00003693/Shoeburyness	United_Kingdom	9.1	2	都市の標高が不明
+g:GB/Scotland/Stornoway	Stornoway	United_Kingdom/00003026/StornowayAirport	United_Kingdom	2.8	15	都市の標高が不明
+g:GB/North East England/Topcliffe	Topcliffe	United_Kingdom/00003257/Leeming	United_Kingdom	16.0	33	都市の標高が不明
+g:GB/Wales/Valley	バリー	United_Kingdom/00003302/Valley	United_Kingdom	4.0	10	都市の標高が不明
+g:GB/North East England/Waddington	ワディントン	United_Kingdom/00003377/Waddington	United_Kingdom	1.2	68	都市の標高が不明
+g:GB/East and South East England/Wainfleet	Wainfleet	United_Kingdom/00003469/HolbeachNo2	United_Kingdom	26.3	3	都市の標高が不明
+g:GB/Scotland/Wick	Wick	United_Kingdom/00003075/WickAirport	United_Kingdom	2.3	36	都市の標高が不明
+g:GB/East and South East England/Wittering	ウィタリング	United_Kingdom/00003462/Wittering	United_Kingdom	1.8	74	都市の標高が不明
+g:GB/South and South West England/Yeovilton	ヨービルトン	United_Kingdom/00003853/Yeovilton	United_Kingdom	0.5	20	都市の標高が不明
+g:US/South Dakota/Aberdeen	アバディーン	United_States/00072659/ABERDEEN	United_States	5.8	397	都市の標高が不明
+g:US/Texas/Abilene	アビリーン	United_States/00072266/ABILENE_RGNL_AP	United_States	6.4	546	都市の標高が不明・地点が高い
+g:US/Ohio/Akron	アクロン	United_States/00072521/AKRON_CANTON_RGNL_AP	United_States	19.7	368	都市の標高が不明
+g:US/Colorado/Alamosa	アラモサ	United_States/00072462/ALAMOSA_SAN_LUIS_AP	United_States	3.5	2296	都市の標高が不明・地点が高い
+g:US/Georgia/Albany	アルバニー	United_States/00072216/ALBANY_SW_GA_RGNL_AP	United_States	6.0	58	都市の標高が不明
+g:US/New York/Albany	アルバニー	United_States/00072518/ALBANY_AP	United_States	10.9	95	都市の標高が不明
+g:US/Alabama/Albertville	アルバートビル	United_States/99999999/GADSDEN_19_N	United_States	22.8	351	都市の標高が不明
+g:US/New Mexico/Albuquerque	アルバカーキ	United_States/00072365/ALBUQUERQUE_INTL_AP	United_States	5.7	1619	都市の標高が不明・地点が高い
+g:US/Louisiana/Alexandria	アレキサンドリア	United_States/00074754/ALEXANDRIA_INTL_AP	United_States	11.1	26	都市の標高が不明
+g:US/Virginia/Alexandria	アレキサンドリア	United_States/00072405/WASHINGTON_REAGAN_AP	United_States	4.9	3	都市の標高が不明
+g:US/Pennsylvania/Allentown	アレンタウン	United_States/00072517/ALLENTOWN_INTL_AP	United_States	5.9	119	都市の標高が不明
+g:US/Georgia/Alma	エルマ	United_States/00072316/ALMA_BACON_CO_AP	United_States	4.2	59	都市の標高が不明
+g:US/Michigan/Alpena	アルピナ	United_States/00072639/ALPENA_CO_RGNL_AP	United_States	10.4	209	都市の標高が不明
+g:US/Illinois/Alton	アルトン	United_States/00072434/ST_LOUIS_LAMBERT_INTL_AP	United_States	22.5	162	都市の標高が不明
+g:US/Texas/Amarillo	アマリロ	United_States/00072363/AMARILLO	United_States	11.2	1093	都市の標高が不明・地点が高い
+g:US/California/Anaheim	アナハイム	United_States/00072297/LONG_BEACH_DAUGHERTY_FLD	United_States	21.5	9	都市の標高が不明
+g:US/Alaska/Anchorage	アンカレッジ	United_States/00070273/ANCHORAGE_INTL_AP	United_States	8.8	37	都市の標高が不明
+g:US/South Carolina/Anderson	アンダーソン	United_States/00072319/ANDERSON_CO_AP	United_States	5.5	232	都市の標高が不明
+g:US/Iowa/Ankeny	Ankeny	United_States/00072546/DES_MOINES_INTL_AP	United_States	22.1	292	都市の標高が不明
+g:US/Maryland/Annapolis	アナポリス	United_States/00072406/BALTIMORE_WASH_INTL_AP	United_States	26.7	48	都市の標高が不明
+g:US/Alaska/Annette	アネット	United_States/00070398/ANNETTE_ISLAND_AP	United_States	3.5	33	都市の標高が不明
+g:US/Florida/Apalachicola	アパラチコーラ	United_States/00072220/APALACHICOLA_AP	United_States	4.9	6	都市の標高が不明
+g:US/California/Arcata	アルカタ	United_States/00072594/EUREKA_WFO_WOODLEY_ISLAND	United_States	9.0	6	都市の標高が不明
+g:US/Texas/Arlington	アーリントン	United_States/00072259/DALLAS_FT_WORTH_AP	United_States	19.9	171	都市の標高が不明
+g:US/Colorado/Arvada	Arvada	United_States/00072469/DENVER-STAPLETON	United_States	19.2	1611	都市の標高が不明・地点が高い
+g:US/North Carolina/Asheville	アシュビル	United_States/99999999/ASHEVILLE_8_SSW	United_States	13.1	656	都市の標高が不明・地点が高い
+g:US/Oregon/Astoria	オーストリア	United_States/00072791/ASTORIA_RGNL_AP	United_States	5.2	3	都市の標高が不明
+g:US/Georgia/Athens	アセンズ	United_States/00072311/ATHENS_BEN_EPPS_AP	United_States	4.9	239	都市の標高が不明
+g:US/Georgia/Atlanta	アトランタ	United_States/00072219/ATLANTA_HARTSFIELD_INTL_AP	United_States	14.1	308	都市の標高が不明
+g:US/New Jersey/Atlantic City	アトランティック・シティ	United_States/00072407/ATLANTIC_CITY_INTL_AP	United_States	15.6	18	都市の標高が不明
+g:US/Maine/Auburn	オーバーン	United_States/00074389/GRAY	United_States	22.9	115	都市の標高が不明
+g:US/Georgia/Augusta	オーガスタ	United_States/00072218/AUGUSTA_BUSH_FLD_AP	United_States	11.9	40	都市の標高が不明
+g:US/Colorado/Aurora	オーロラ	United_States/00072469/DENVER-STAPLETON	United_States	4.9	1611	都市の標高が不明・地点が高い
+g:US/Nebraska/Aurora	オーロラ	United_States/00072552/GRAND_ISLAND_AP	United_States	28.0	561	都市の標高が不明・地点が高い
+g:US/Texas/Austin	オースチン	United_States/00072254/AUSTIN-CAMP_MABRY	United_States	6.2	204	都市の標高が不明
+g:US/California/Avalon	アバロン	United_States/00072292/AVALON_CATALINA_AP	United_States	10.7	488	都市の標高が不明
+g:US/California/Bakersfield	`ベーカーズフィールド	United_States/00072384/BAKERSFIELD_AP	United_States	7.5	149	都市の標高が不明
+g:US/Maryland/Baltimore	バルチモア	United_States/00072406/BALTIMORE_WASH_INTL_AP	United_States	15.0	48	都市の標高が不明
+g:US/Maine/Bangor	バンガー	United_States/00072607/BANGOR_INTL_AP	United_States	3.3	45	都市の標高が不明
+g:US/Alaska/Barrow	バロウ	United_States/00070026/BARROW_POST_ROGERS_AP	United_States	0.9	9	都市の標高が不明
+g:US/Arkansas/Batesville	ベイツビル	United_States/99999999/BATESVILLE_8_WNW	United_States	13.8	139	都市の標高が不明
+g:US/Louisiana/Baton Rouge	バートン・ルージュ	United_States/00072232/BATON_ROUGE_RYAN_AP	United_States	9.6	20	都市の標高が不明
+g:US/North Carolina/Beaufort	ビューフォート	United_States/00072309/CHERRY_POINT_MCAS	United_States	28.4	9	都市の標高が不明
+g:US/Texas/Beaumont	ボーモン	United_States/00072241/PORT_ARTHUR_SE_TX_AP	United_States	16.9	5	都市の標高が不明
+g:US/West Virginia/Beckley	バックリー	United_States/00072412/BECKLEY_RALEIGH_CO_AP	United_States	5.8	766	都市の標高が不明・地点が高い
+g:US/Massachusetts/Bedford	ベドフォード	United_States/00074490/BEDFORD_HANSCOM_FLD	United_States	2.5	41	都市の標高が不明
+g:US/Washington/Bellevue	ベルビュー	United_States/00072793/SEATTLE_TACOMA_INTL_AP	United_States	20.4	113	都市の標高が不明
+g:US/Vermont/Bennington	ベニントン	United_States/00072516/BENNINGTON_MORSE_ST_AP	United_States	4.3	252	都市の標高が不明
+g:US/California/Berkeley	バークリー	United_States/00072493/OAKLAND_METRO_INTL_AP	United_States	17.4	2	都市の標高が不明
+g:US/New Hampshire/Berlin	ベルリン	United_States/00072616/BERLIN_MUNI_AP	United_States	11.9	353	都市の標高が不明
+g:US/Alaska/Bethel	ベッセル	United_States/00070219/BETHEL_AP	United_States	4.1	31	都市の標高が不明
+g:US/Alaska/Bettles	ベテル	United_States/00070174/BETTLES_AP	United_States	0.4	196	都市の標高が不明
+g:US/Massachusetts/Beverly	ビバリー	United_States/00072509/BOSTON_LOGAN_INTL_AP	United_States	24.4	4	都市の標高が不明
+g:US/Wyoming/Big Piney	ビッグ・ピニー	United_States/00072671/BIG_PINEY_MARBLETON_AP	United_States	5.1	2125	都市の標高が不明・地点が高い
+g:US/Montana/Billings	ビリングス	United_States/00072677/BILLINGS_LOGAN_INTL_AP	United_States	4.1	1092	都市の標高が不明・地点が高い
+g:US/Mississippi/Biloxi	ビロクシー	United_States/00074757/GULFPORT_-_BILOXI_AP	United_States	18.9	13	都市の標高が不明
+g:US/New York/Binghamton	ビィングハントン	United_States/00072515/BINGHAMTON	United_States	12.5	490	都市の標高が不明
+g:US/Alaska/Birchwood	Birchwood	United_States/00070274/PALMER_MUNI_AP	United_States	29.1	70	都市の標高が不明
+g:US/Alabama/Birmingham	バーミンガム	United_States/00072228/BIRMINGHAM_AP	United_States	7.3	188	都市の標高が不明
+g:US/California/Bishop	ビショップ	United_States/00072480/BISHOP_AP	United_States	3.4	1250	都市の標高が不明・地点が高い
+g:US/North Dakota/Bismarck	ビスマルク	United_States/00072764/BISMARCK	United_States	4.5	505	都市の標高が不明・地点が高い
+g:US/Montana/Black Eagle	ブラック・イーグル	United_States/00072775/GREAT_FALLS_INTL_AP	United_States	9.7	1117	都市の標高が不明・地点が高い
+g:US/North Carolina/Bogue	ボーグ	United_States/00072309/CHERRY_POINT_MCAS	United_States	26.4	9	都市の標高が不明
+g:US/Idaho/Boise	ボイシー	United_States/00072681/BOISE_AIR_TERMINAL	United_States	6.0	858	都市の標高が不明・地点が高い
+g:US/Massachusetts/Boston	ボストン	United_States/00072509/BOSTON_LOGAN_INTL_AP	United_States	4.0	4	都市の標高が不明
+g:US/Colorado/Boulder	ボールダー	United_States/99999999/BOULDER_14_W	United_States	21.2	2996	都市の標高が不明・地点が高い
+g:US/South Dakota/Box Elder	ボックス・エルダー	United_States/00072662/RAPID_CITY_RGNL_AP	United_States	7.8	963	都市の標高が不明・地点が高い
+g:US/Washington/Bremerton	ブレメートン	United_States/00072793/SEATTLE_TACOMA_INTL_AP	United_States	27.6	113	都市の標高が不明
+g:US/Connecticut/Bridgeport	ブリッジポート	United_States/00072504/BRIDGEPORT_SIKORSKY_MEM_AP	United_States	6.4	2	都市の標高が不明
+g:US/Colorado/Broomfield	ブルームフィールド	United_States/00072469/DENVER-STAPLETON	United_States	25.5	1611	都市の標高が不明・地点が高い
+g:US/Texas/Brownsville	ブラウンスビル	United_States/00072250/BROWNSVILLE	United_States	8.0	7	都市の標高が不明
+g:US/Maine/Brunswick	ブランズウィック	United_States/00074392/BRUNSWICK_NAS	United_States	3.0	21	都市の標高が不明
+g:US/New York/Buffalo	バッファロー	United_States/00072528/BUFFALO	United_States	13.5	211	都市の標高が不明
+g:US/South Dakota/Buffalo	バッファロー	United_States/99999999/BUFFALO_13_ESE	United_States	20.5	879	都市の標高が不明・地点が高い
+g:US/California/Burbank	バーバンク	United_States/00072288/BURBANK_GLENDALE_PASADENA_AP	United_States	5.0	226	都市の標高が不明
+g:US/Iowa/Burlington	バーリントン	United_States/00072542/BURLINGTON_MUNI_AP	United_States	2.9	211	都市の標高が不明
+g:US/Vermont/Burlington	バーリントン	United_States/00072617/BURLINGTON_INTL_AP	United_States	5.0	101	都市の標高が不明
+g:US/Texas/Burnet	バーネット	United_States/99999999/AUSTIN_33_NW	United_States	20.4	415	都市の標高が不明
+g:US/Oregon/Burns	バーンズ	United_States/00072683/BURNS_MUNI_AP	United_States	8.0	1262	都市の標高が不明・地点が高い
+g:US/Montana/Butte	ビュート	United_States/00072774/BUTTE_BERT_MOONEY_AP	United_States	5.0	1678	都市の標高が不明・地点が高い
+g:US/Illinois/Cahokia	カホキア	United_States/00072434/ST_LOUIS_LAMBERT_INTL_AP	United_States	25.7	162	都市の標高が不明
+g:US/New Jersey/Caldwell	コールドウェル	United_States/00072502/NEWARK_INTL_AP	United_States	19.7	2	都市の標高が不明
+g:US/California/Camarillo	カマリロ	United_States/00072391/POINT_MUGU_NF	United_States	13.2	4	都市の標高が不明
+g:US/Massachusetts/Cambridge	ケンブリッジ	United_States/00072509/BOSTON_LOGAN_INTL_AP	United_States	7.9	4	都市の標高が不明
+g:US/Wisconsin/Camp Douglas	キャンプ・ダグラス	United_States/99999999/NECEDAH_5_WNW	United_States	17.2	284	都市の標高が不明
+g:US/Maryland/Camp Springs	キャンプ・スプリングス	United_States/00072405/WASHINGTON_REAGAN_AP	United_States	12.1	3	都市の標高が不明
+g:US/Florida/Cape Canaveral	Canaveral 岬	United_States/99999999/TITUSVILLE_7_E	United_States	24.9	1	都市の標高が不明
+g:US/Missouri/Cape Girardeau	Girardeau 岬	United_States/00072329/CAPE_GIRARDEAU_MUNI_AP	United_States	10.1	102	都市の標高が不明
+g:US/Maine/Caribou	カリブー	United_States/00072712/CARIBOU_MUNI_AP	United_States	1.2	190	都市の標高が不明
+g:US/Texas/Carrollton	カロルトン	United_States/00072258/DALLAS_LOVE_FLD	United_States	11.8	134	都市の標高が不明
+g:US/Wyoming/Casper	カスパー	United_States/00072569/CASPER_NATRONA_CO_AP	United_States	12.8	1627	都市の標高が不明・地点が高い
+g:US/Iowa/Cedar Rapids	シーダーラピッズ	United_States/00072545/CEDAR_RAPIDS_MUNI_AP	United_States	15.2	265	都市の標高が不明
+g:US/South Dakota/Chamberlain	チェンバレン	United_States/00072653/CHAMBERLAIN_MUNI_AP	United_States	5.0	519	都市の標高が不明・地点が高い
+g:US/Illinois/Champaign	シャンペーン	United_States/99999999/CHAMPAIGN_9_SW	United_States	13.1	213	都市の標高が不明
+g:US/Arizona/Chandler	チャンドラー	United_States/00072278/PHOENIX_SKY_HARBOR_INTL_AP	United_States	20.3	337	都市の標高が不明
+g:US/North Carolina/Chapel Hill	チェペル・ヒル	United_States/99999999/DURHAM_11_W	United_States	7.2	171	都市の標高が不明
+g:US/South Carolina/Charleston	チャールストン	United_States/00072208/CHARLESTON_INTL_AP	United_States	17.0	12	都市の標高が不明
+g:US/West Virginia/Charleston	チャールストン	United_States/00072414/CHARLESTON_YEAGER_AP	United_States	4.9	277	都市の標高が不明
+g:US/North Carolina/Charlotte	シャーロット	United_States/00072314/CHARLOTTE_DOUGLAS_AP	United_States	10.2	222	都市の標高が不明
+g:US/Virginia/Charlottesville	シャーロッツビル	United_States/99999999/CHARLOTTESVILLE_2_SSE	United_States	3.6	359	都市の標高が不明
+g:US/Massachusetts/Chatham	チャタン	United_States/00074494/CHATHAM	United_States	2.8	12	都市の標高が不明
+g:US/Tennessee/Chattanooga	チャタヌーガ	United_States/00072324/CHATTANOOGA_LOVELL_AP	United_States	10.0	205	都市の標高が不明
+g:US/Virginia/Chesapeake	チェサピーク	United_States/00072308/NORFOLK_INTL_AP	United_States	11.9	9	都市の標高が不明
+g:US/Missouri/Chesterfield	チェスターフィールド	United_States/00072434/ST_LOUIS_LAMBERT_INTL_AP	United_States	20.2	162	都市の標高が不明
+g:US/Wyoming/Cheyenne	シャイアン	United_States/00072564/CHEYENNE	United_States	1.8	1868	都市の標高が不明・地点が高い
+g:US/Illinois/Chicago	シカゴ	United_States/00072534/CHICAGO_MIDWAY_AP	United_States	11.0	187	都市の標高が不明
+g:US/Massachusetts/Chicopee Falls	チコピー滝	United_States/00072508/HARTFORD_BRADLEY_INTL_AP	United_States	25.4	58	都市の標高が不明
+g:US/Texas/Childress	チルドレス	United_States/00072366/CHILDRESS_MUNI_AP	United_States	7.2	595	都市の標高が不明・地点が高い
+g:US/Virginia/Chincoteague	シンコティーグ	United_States/00072402/WALLOPS_ISLAND_FLIGHT_FAC	United_States	7.4	12	都市の標高が不明
+g:US/California/Chula Vista	Chula Vista	United_States/00072290/SAN_DIEGO_LINDBERGH_FLD	United_States	13.9	5	都市の標高が不明
+g:US/Ohio/Cincinnati	シンシナティ	United_States/00072421/CINCINNATI_NORTHERN_KY_AP	United_States	22.8	265	都市の標高が不明
+g:US/Oklahoma/Claremore	クラレモア	United_States/00072356/TULSA_INTL_AP	United_States	27.4	198	都市の標高が不明
+g:US/Tennessee/Clarksville	クラークスビル	United_States/00072328/CLARKSVILLE_OUTLAW_AP	United_States	11.7	171	都市の標高が不明
+g:US/New Mexico/Clayton	クレイトン	United_States/00072360/CLAYTON_MUNI_AIR_PK	United_States	2.7	1512	都市の標高が不明・地点が高い
+g:US/Florida/Clearwater	クリアウォーター	United_States/00072211/TAMPA_INTL_AP	United_States	25.5	6	都市の標高が不明
+g:US/South Carolina/Clemson	Clemson	United_States/00072319/ANDERSON_CO_AP	United_States	23.7	232	都市の標高が不明
+g:US/Ohio/Cleveland	クリーブランド	United_States/00072524/CLEVELAND	United_States	16.8	233	都市の標高が不明
+g:US/Minnesota/Cloquet	クロケー	United_States/00072745/DULUTH	United_States	22.9	435	都市の標高が不明
+g:US/Florida/Cocoa	ココア	United_States/99999999/TITUSVILLE_7_E	United_States	26.0	1	都市の標高が不明
+g:US/Alaska/Cold Bay	コールドベイ	United_States/00070316/COLD_BAY_AP	United_States	4.0	24	都市の標高が不明
+g:US/Texas/College Station	カレッジステーション	United_States/00074746/COLLEGE_STN	United_States	5.2	93	都市の標高が不明
+g:US/Colorado/Colorado Springs	コロラド・スプリングス	United_States/00072466/COLORADO_SPRINGS_MUNI_AP	United_States	11.9	1884	都市の標高が不明・地点が高い
+g:US/Missouri/Columbia	コロンビア	United_States/00072445/COLUMBIA_RGNL_AP	United_States	18.0	272	都市の標高が不明
+g:US/South Carolina/Columbia	コロンビア	United_States/00072310/COLUMBIA	United_States	9.7	70	都市の標高が不明
+g:US/Ohio/Columbus	コロンバス	United_States/00072428/COLUMBUS_PORT_COLUMBUS_INTL_AP	United_States	10.6	247	都市の標高が不明
+g:US/California/Concord	コンコルド	United_States/00072495/CONCORD_BUCHANAN_FLD	United_States	2.6	6	都市の標高が不明
+g:US/New Hampshire/Concord	コンコルド	United_States/00072605/CONCORD_MUNI_AP	United_States	3.3	106	都市の標高が不明
+g:US/Kansas/Concordia	コンコルディア	United_States/00072458/CONCORDIA_MUNI_AP	United_States	2.4	448	都市の標高が不明
+g:US/Alaska/Cordova	コルドバ	United_States/00070296/CORDOVA_M_K_SMITH_AP	United_States	17.8	9	都市の標高が不明
+g:US/Texas/Corpus Christi	コーパスクリスティ	United_States/00072251/CORPUS_CHRISTI	United_States	11.4	14	都市の標高が不明
+g:US/Colorado/Cortez	コルテス	United_States/99999999/CORTEZ_8_SE	United_States	12.7	2449	都市の標高が不明・地点が高い
+g:US/Oregon/Corvallis	コーバリス	United_States/99999999/CORVALLIS_10_SSW	United_States	17.0	95	都市の標高が不明
+g:US/California/Costa Mesa	コスタメサ	United_States/00072297/LONG_BEACH_DAUGHERTY_FLD	United_States	28.3	9	都市の標高が不明
+g:US/Iowa/Council Bluffs	カウンシルブラフス	United_States/00072550/OMAHA_EPPLEY_AIRFIELD	United_States	6.2	299	都市の標高が不明
+g:US/Colorado/Craig	クレイグ	United_States/00072570/CRAIG_MOFFAT_CO_AP	United_States	3.1	1886	都市の標高が不明・地点が高い
+g:US/Florida/Cross City	クロスシティ	United_States/00072212/CROSS_CITY_AP	United_States	1.9	12	都市の標高が不明
+g:US/Tennessee/Crossville	クロスヴィル	United_States/00072325/CROSSVILLE_MEM_AP	United_States	4.9	569	都市の標高が不明・地点が高い
+g:US/North Carolina/Currituck	Currituck	United_States/00072307/ELIZABETH_CITY_CGAS	United_States	25.4	4	都市の標高が不明
+g:US/Montana/Cut Bank	カットバンク	United_States/00072769/CUT_BANK_MUNI_AP	United_States	4.9	1170	都市の標高が不明・地点が高い
+g:US/Texas/Dalhart	Dalhart	United_States/00074736/DALHART_MUNI_AP	United_States	5.8	1216	都市の標高が不明・地点が高い
+g:US/Texas/Dallas	ダラス	United_States/00072258/DALLAS_LOVE_FLD	United_States	8.9	134	都市の標高が不明
+g:US/California/Daly City	デーリーシティ	United_States/00072494/SAN_FRANCISCO_INTL_AP	United_States	12.8	2	都市の標高が不明
+g:US/New York/Dansville	ダンズビル	United_States/00072523/DANSVILLE_MUNI_AP	United_States	1.8	209	都市の標高が不明
+g:US/Iowa/Davenport	ダベンポート	United_States/00072544/MOLINE_QUAD_CITY_INTL_AP	United_States	7.9	180	都市の標高が不明
+g:US/Ohio/Dayton	デイトン	United_States/00072429/DAYTON_INTL_AP	United_States	16.5	305	都市の標高が不明
+g:US/Florida/Daytona Beach	デイトナ・ビーチ	United_States/00074787/DAYTONA_BEACH_INTL_AP	United_States	3.9	9	都市の標高が不明
+g:US/Illinois/DeKalb	デカルブ	United_States/99999999/SHABBONA_5_NNE	United_States	12.7	262	都市の標高が不明
+g:US/Alabama/Decatur	ジケーター	United_States/00072323/HUNTSVILLE_INTL_AP	United_States	18.5	190	都市の標高が不明
+g:US/Washington/Deer Park	ディア・パーク	United_States/00072787/DEER_PARK_AP	United_States	4.2	668	都市の標高が不明・地点が高い
+g:US/Texas/Del Rio	デル・リオ	United_States/00072261/DEL_RIO_INTL_AP	United_States	3.4	305	都市の標高が不明
+g:US/Alaska/Delta Junction	デルタ・ジャンクション	United_States/00070267/BIG_DELTA_AP	United_States	4.9	389	都市の標高が不明
+g:US/Colorado/Denver	デンバー	United_States/00072469/DENVER-STAPLETON	United_States	10.2	1611	都市の標高が不明・地点が高い
+g:US/Iowa/Des Moines	デス・モイネス	United_States/00072546/DES_MOINES_INTL_AP	United_States	8.2	292	都市の標高が不明
+g:US/Michigan/Detroit	デトロイト	United_States/00072537/DETROIT_METRO_AP	United_States	26.0	192	都市の標高が不明
+g:US/North Dakota/Dickinson	ディキンソン	United_States/00072763/THEODORE_ROOSEVELT_AP	United_States	8.9	786	都市の標高が不明・地点が高い
+g:US/Montana/Dillon	ディロン	United_States/00072770/DILLON_AP	United_States	8.0	1585	都市の標高が不明・地点が高い
+g:US/Kansas/Dodge City	ダッジ・シティー	United_States/00072451/DODGE_CITY	United_States	4.4	789	都市の標高が不明・地点が高い
+g:US/Arizona/Douglas	ダグラス	United_States/00072272/DOUGLAS_BISBEE_INL_AP	United_States	13.9	1251	都市の標高が不明・地点が高い
+g:US/Iowa/Dubuque	ドゥビューク	United_States/00072547/DUBUQUE_RGNL_AP	United_States	11.9	322	都市の標高が不明
+g:US/Minnesota/Duluth	ダルス	United_States/00072745/DULUTH	United_States	9.9	435	都市の標高が不明
+g:US/North Carolina/Durham	ダーハム	United_States/00072306/RALEIGH_DURHAM_INTL_AP	United_States	15.5	127	都市の標高が不明
+g:US/Massachusetts/East Milton	イースト・ミルトン	United_States/00074492/BLUE_HILL	United_States	7.8	191	都市の標高が不明
+g:US/Texas/Edinburg	エジンバーグ	United_States/99999999/EDINBURG_17_NNE	United_States	26.9	20	都市の標高が不明
+g:US/Texas/El Paso	エル・パソ	United_States/00072270/EL_PASO_INTL_AP	United_States	12.0	1194	都市の標高が不明・地点が高い
+g:US/New Jersey/Elizabeth	エリザベス	United_States/00072502/NEWARK_INTL_AP	United_States	4.0	2	都市の標高が不明
+g:US/North Carolina/Elizabeth City	エリザベス・シティ	United_States/00072307/ELIZABETH_CITY_CGAS	United_States	7.8	4	都市の標高が不明
+g:US/Indiana/Elkhart	エルクハート	United_States/00072535/SOUTH_BEND_MICHIANA_RGNL_AP	United_States	28.3	236	都市の標高が不明
+g:US/West Virginia/Elkins	エルキンス	United_States/00072417/ELKINS_RANDOLPH_CO_AP	United_States	4.6	603	都市の標高が不明・地点が高い
+g:US/Kansas/Elwood	エルウッド	United_States/00072449/ST_JOSEPH_ROSECRANS_AP	United_States	4.8	249	都市の標高が不明
+g:US/Nevada/Ely	エリー	United_States/00072486/ELY_YELLAND_FLD_AP	United_States	6.4	1909	都市の標高が不明・地点が高い
+g:US/Ohio/Elyria	イリリア	United_States/00072524/CLEVELAND	United_States	21.2	233	都市の標高が不明
+g:US/Washington/Ephrata	Ephrata	United_States/00072790/EPHRATA_MUNI_AP	United_States	3.1	382	都市の標高が不明
+g:US/Pennsylvania/Erie	エリエ	United_States/00072526/ERIE_INTL_AP	United_States	9.7	223	都市の標高が不明
+g:US/Oregon/Eugene	Eugene	United_States/00072693/EUGENE_MAHLON_SWEET_AP	United_States	13.6	108	都市の標高が不明
+g:US/Nevada/Eureka	ユリーカ	United_States/00072477/EUREKA_AIRPORT	United_States	10.6	1809	都市の標高が不明・地点が高い
+g:US/Indiana/Evansville	Evansville	United_States/00072432/EVANSVILLE_REGIONAL_AP	United_States	8.3	122	都市の標高が不明
+g:US/Alaska/Fairbanks	フェアバンクス	United_States/00070261/FAIRBANKS_INTL_AP	United_States	8.4	132	都市の標高が不明
+g:US/Washington/Fairchild	フェアチャイルド	United_States/00072785/SPOKANE_INTL_AP	United_States	10.6	717	都市の標高が不明・地点が高い
+g:US/California/Fairfield	フェアフィールド	United_States/00072495/CONCORD_BUCHANAN_FLD	United_States	28.7	6	都市の標高が不明
+g:US/North Dakota/Fargo	ファーゴ	United_States/00072753/FARGO_HECTOR_INTL_AP	United_States	5.6	274	都市の標高が不明
+g:US/New York/Farmingdale	Farmingdale	United_States/00074486/NEW_YORK_JFK_INTL_AP	United_States	28.7	3	都市の標高が不明
+g:US/Michigan/Flint	フリント	United_States/00072637/FLINT_BISHOP_INTL_AP	United_States	7.1	235	都市の標高が不明
+g:US/Colorado/Fort Carson	フォート・カーソン	United_States/00072466/COLORADO_SPRINGS_MUNI_AP	United_States	11.9	1884	都市の標高が不明・地点が高い
+g:US/Florida/Fort Lauderdale	フォート・ローダーデール	United_States/00074783/FT_LAUDERDALE_HOLLYWOOD_AP	United_States	5.7	3	都市の標高が不明
+g:US/Iowa/Fort Madison	フォート・マジソン	United_States/00072542/BURLINGTON_MUNI_AP	United_States	23.4	211	都市の標高が不明
+g:US/Alabama/Fort Payne	フォート・ペーン	United_States/99999999/GADSDEN_19_N	United_States	28.4	351	都市の標高が不明
+g:US/Florida/Fort Pierce	フォート・ピアス	United_States/00074793/VERO_BEACH_INTL_AP	United_States	24.5	9	都市の標高が不明
+g:US/Arkansas/Fort Smith	フォート・スミス	United_States/00072344/FT_SMITH_RGNL_AP	United_States	6.7	137	都市の標高が不明
+g:US/Indiana/Fort Wayne	フォート・ウェイン	United_States/00072533/FT_WAYNE_INTL_AP	United_States	18.9	241	都市の標高が不明
+g:US/Texas/Fort Worth	フォート・ワース	United_States/00074739/FT_WORTH_MEACHAM_FLD	United_States	11.1	209	都市の標高が不明
+g:US/Kentucky/Frankfort	フランクフォート	United_States/99999999/VERSAILLES_3_NNW	United_States	16.3	272	都市の標高が不明
+g:US/California/Fremont	フレモント	United_States/00072585/HAYWARD_AIR_TERMINAL	United_States	16.2	13	都市の標高が不明
+g:US/California/Fresno	フレスノ	United_States/00072389/FRESNO_YOSEMITE_INTL_AP	United_States	6.0	102	都市の標高が不明
+g:US/California/Fullerton	Fullerton	United_States/00072297/LONG_BEACH_DAUGHERTY_FLD	United_States	21.4	9	都市の標高が不明
+g:US/Oklahoma/Gage	ゲージ	United_States/00074641/GAGE_AP	United_States	2.3	668	都市の標高が不明・地点が高い
+g:US/Florida/Gainesville	ゲーンズビル	United_States/00074756/GAINESVILLE_RGNL_AP	United_States	6.5	38	都市の標高が不明
+g:US/Texas/Galveston	Galveston	United_States/00072242/GALVESTON_SCHOLES_FLD	United_States	6.7	2	都市の標高が不明
+g:US/California/Garden Grove	ガーデン・グローブ	United_States/00072297/LONG_BEACH_DAUGHERTY_FLD	United_States	19.4	9	都市の標高が不明
+g:US/Texas/Garland	ガーランド	United_States/00072258/DALLAS_LOVE_FLD	United_States	21.4	134	都市の標高が不明
+g:US/North Carolina/Gastonia	ガストニア	United_States/00072314/CHARLOTTE_DOUGLAS_AP	United_States	21.5	222	都市の標高が不明
+g:US/Michigan/Gaylord	ゲーロード	United_States/99999999/GAYLORD_9_SSW	United_States	13.8	445	都市の標高が不明
+g:US/Arizona/Gilbert	ギルバート	United_States/00072278/PHOENIX_SKY_HARBOR_INTL_AP	United_States	21.6	337	都市の標高が不明
+g:US/Wyoming/Gillette	ジレット	United_States/00072665/GILLETTE_CAMPBELL_AP	United_States	6.2	1327	都市の標高が不明・地点が高い
+g:US/Montana/Glasgow	グラスゴー	United_States/00072768/GLASGOW_INTL_AP	United_States	2.2	697	都市の標高が不明・地点が高い
+g:US/Arizona/Glendale	グレンデール	United_States/00072278/PHOENIX_SKY_HARBOR_INTL_AP	United_States	20.9	337	都市の標高が不明
+g:US/California/Glendale	グレンデール	United_States/00072288/BURBANK_GLENDALE_PASADENA_AP	United_States	11.4	226	都市の標高が不明
+g:US/New York/Glens Falls	Glens Falls	United_States/00072522/GLENS_FALLS_AP	United_States	5.0	98	都市の標高が不明
+g:US/Kansas/Goodland	グッドランド	United_States/00072465/GOODLAND	United_States	2.0	1113	都市の標高が不明・地点が高い
+g:US/Louisiana/Goosport	グースポート	United_States/00072240/LAKE_CHARLES	United_States	15.1	4	都市の標高が不明
+g:US/New Hampshire/Gorham	Gorham	United_States/00072613/MT_WASHINGTON	United_States	16.8	1910	都市の標高が不明・地点が高い
+g:US/Illinois/Grafton	Grafton	United_States/00072434/ST_LOUIS_LAMBERT_INTL_AP	United_States	24.7	162	都市の標高が不明
+g:US/North Dakota/Grand Forks	グランド・フォークス	United_States/00072757/GRAND_FORKS_INTL_AP	United_States	11.4	257	都市の標高が不明
+g:US/Nebraska/Grand Island	グランド諸島	United_States/00072552/GRAND_ISLAND_AP	United_States	4.6	561	都市の標高が不明・地点が高い
+g:US/Colorado/Grand Junction	Grand Junction	United_States/00072476/GRAND_JUNCTION_WALKER_FLD	United_States	7.8	1481	都市の標高が不明・地点が高い
+g:US/Texas/Grand Prairie	Grand Prairie	United_States/00072259/DALLAS_FT_WORTH_AP	United_States	17.0	171	都市の標高が不明
+g:US/Michigan/Grand Rapids	グランド・ラピッズ	United_States/00072635/GRAND_RAPIDS	United_States	12.6	237	都市の標高が不明
+g:US/Michigan/Grayling	グレーイング	United_States/00072634/GAYLORD_9SSW	United_States	27.3	447	都市の標高が不明
+g:US/Montana/Great Falls	グレート・フォール	United_States/00072775/GREAT_FALLS_INTL_AP	United_States	6.8	1117	都市の標高が不明・地点が高い
+g:US/Wisconsin/Green Bay	グリーン・ベイ	United_States/00072645/GREEN_BAY	United_States	7.6	208	都市の標高が不明
+g:US/North Carolina/Greensboro	グリーンズバラ	United_States/00072317/PIEDMONT_TRIAD_INTL_AP	United_States	13.8	271	都市の標高が不明
+g:US/Maine/Greenville	グリーンビル	United_States/00072619/GREENVILLE_MAINE_FORESTRY_SVC	United_States	0.4	316	都市の標高が不明
+g:US/Mississippi/Greenville	グリーンビル	United_States/00074768/GREENVILLE_ASOS	United_States	10.7	39	都市の標高が不明
+g:US/South Carolina/Greenville	グリーンビル	United_States/00072312/GREER	United_States	16.2	287	都市の標高が不明
+g:US/Mississippi/Greenwood	グリーンウッド	United_States/00074758/GREENWOOD_LEFLORE_AP	United_States	8.9	41	都市の標高が不明
+g:US/South Carolina/Greer	グリーア	United_States/00072312/GREER	United_States	6.2	287	都市の標高が不明
+g:US/Mississippi/Gulfport	Gulfport	United_States/00074757/GULFPORT_-_BILOXI_AP	United_States	5.1	13	都市の標高が不明
+g:US/Alaska/Gulkana	Gulkana	United_States/00070271/GULKANA_AP	United_States	13.1	476	都市の標高が不明
+g:US/Alaska/Gustavus	Gustavus	United_States/00070367/GUSTAVUS	United_States	1.6	12	都市の標高が不明
+g:US/Oklahoma/Guymon	Guymon	United_States/99999999/GOODWELL_2_E	United_States	13.8	996	都市の標高が不明・地点が高い
+g:US/Alaska/Haines	Haines	United_States/00070362/SKAGWAY_AP	United_States	25.4	6	都市の標高が不明
+g:US/California/Half Moon Bay	Half Moon Bay	United_States/00072494/SAN_FRANCISCO_INTL_AP	United_States	18.3	2	都市の標高が不明
+g:US/Virginia/Hampton	Hampton	United_States/00074598/LANGLEY_AFB	United_States	5.9	3	都市の標高が不明
+g:US/Michigan/Hancock	Hancock	United_States/00072744/HANCOCK_HOUGHTON_CO_AP	United_States	8.4	334	都市の標高が不明
+g:US/California/Hanford	ハンフォード	United_States/00074702/LEMOORE_REEVES_NAS	United_States	27.3	71	都市の標高が不明
+g:US/Pennsylvania/Harrisburg	ハリスバーグ	United_States/00072399/MIDDLETOWN_HARRISBURG_INTL_AP	United_States	13.6	95	都市の標高が不明
+g:US/Arkansas/Harrison	ハリソン	United_States/00072345/HARRISON_BOONE_CO_AP	United_States	6.1	419	都市の標高が不明
+g:US/Connecticut/Hartford	ハートフォード	United_States/00072508/HARTFORD_BRADLEY_INTL_AP	United_States	19.4	58	都市の標高が不明
+g:US/North Carolina/Hatteras	ハッテラス島	United_States/00072304/CAPE_HATTERAS_AP	United_States	6.4	3	都市の標高が不明
+g:US/Mississippi/Hattiesburg	ハッティズバーグ	United_States/00074759/HATTIESBURG_CHAIN_MUNI_AP	United_States	6.1	46	都市の標高が不明
+g:US/North Carolina/Havelock	Havelock	United_States/00072309/CHERRY_POINT_MCAS	United_States	2.9	9	都市の標高が不明
+g:US/Montana/Havre	Havre	United_States/00072777/HAVRE_CITY_CO_AP	United_States	5.9	788	都市の標高が不明・地点が高い
+g:US/California/Hawthorne	Hawthorne	United_States/00072295/LOS_ANGELES_INTL_AP	United_States	4.1	30	都市の標高が不明
+g:US/Colorado/Hayden	ヘイデン	United_States/00072570/CRAIG_MOFFAT_CO_AP	United_States	22.3	1886	都市の標高が不明・地点が高い
+g:US/California/Hayward	ヘイワード	United_States/00072585/HAYWARD_AIR_TERMINAL	United_States	3.4	13	都市の標高が不明
+g:US/Montana/Helena	ヘレナ	United_States/00072772/HELENA_RGNL_AP	United_States	5.7	1167	都市の標高が不明・地点が高い
+g:US/Kentucky/Henderson	ヘンダーソン	United_States/00072432/EVANSVILLE_REGIONAL_AP	United_States	23.9	122	都市の標高が不明
+g:US/Nevada/Henderson	ヘンダーソン	United_States/00072386/LAS_VEGAS_MCCARRAN_AP	United_States	16.7	650	都市の標高が不明・地点が高い
+g:US/Florida/Hialeah	Hialeah	United_States/00072202/MIAMI_INTL_AP	United_States	8.3	9	都市の標高が不明
+g:US/North Carolina/Hickory	ヒッコリー	United_States/00072301/HICKORY_FAA_AP	United_States	3.8	348	都市の標高が不明
+g:US/Hawaii/Hilo	Hilo	United_States/00091285/HILO_INTL_AP	United_States	4.1	12	都市の標高が不明
+g:US/Georgia/Hinesville	Hinesville	United_States/00074780/FT_STEWART	United_States	3.6	28	都市の標高が不明
+g:US/Florida/Hollywood	ハリウッド	United_States/00074783/FT_LAUDERDALE_HOLLYWOOD_AP	United_States	6.8	3	都市の標高が不明
+g:US/Alaska/Homer	ホーマー	United_States/00070341/HOMER_AP	United_States	3.2	20	都市の標高が不明
+g:US/Hawaii/Honolulu	ホノルル	United_States/00091182/HONOLULU_INTL_AP	United_States	7.6	2	都市の標高が不明
+g:US/Michigan/Houghton Lake	Houghton Lake	United_States/00072638/HOUGHTON_LK_ROSCOMMON_AP	United_States	8.7	351	都市の標高が不明
+g:US/Texas/Houston	ヒューストン	United_States/00072244/HOUSTON_HOBBY_AP	United_States	16.0	13	都市の標高が不明
+g:US/West Virginia/Huntington	Huntington	United_States/00072425/HUNTINGTON_TRI_STATE_AP	United_States	11.3	251	都市の標高が不明
+g:US/California/Huntington Beach	ハンチントン・ビーチ	United_States/00072297/LONG_BEACH_DAUGHERTY_FLD	United_States	21.7	9	都市の標高が不明
+g:US/Alabama/Huntsville	ハンツビル	United_States/00072323/HUNTSVILLE_INTL_AP	United_States	20.6	190	都市の標高が不明
+g:US/South Dakota/Huron	Huron	United_States/00072654/HURON_RGNL_AP	United_States	3.9	390	都市の標高が不明
+g:US/Massachusetts/Hyannis	Hyannis	United_States/00074494/CHATHAM	United_States	26.9	12	都市の標高が不明
+g:US/California/Imperial Beach	インペリアル・ビーチ	United_States/00072290/SAN_DIEGO_LINDBERGH_FLD	United_States	17.9	5	都市の標高が不明
+g:US/Indiana/Indianapolis	インディアナポリス	United_States/00072438/INDIANAPOLIS	United_States	12.4	241	都市の標高が不明
+g:US/Pennsylvania/Indiantown	インディアナタウン	United_States/00072399/MIDDLETOWN_HARRISBURG_INTL_AP	United_States	28.6	95	都市の標高が不明
+g:US/California/Inglewood	イングルウッド	United_States/00072295/LOS_ANGELES_INTL_AP	United_States	4.2	30	都市の標高が不明
+g:US/Minnesota/International Falls	インターナショナル・フォールズ	United_States/00072747/INTL_FALLS_INTL_AP	United_States	4.5	361	都市の標高が不明
+g:US/Minnesota/Inver Grove Heights	インヴァー・グローヴ・ハイツ	United_States/00072658/MINNEAPOLIS_ST_PAUL_AP	United_States	15.2	266	都市の標高が不明
+g:US/Iowa/Iowa City	アイオワ・シティ	United_States/00072545/CEDAR_RAPIDS_MUNI_AP	United_States	29.1	265	都市の標高が不明
+g:US/Texas/Irving	アービング	United_States/00072258/DALLAS_LOVE_FLD	United_States	9.7	134	都市の標高が不明
+g:US/New York/Islip	Islip	United_States/00072505/ISLIP_LI_MACARTHUR_AP	United_States	11.6	26	都市の標高が不明
+g:US/New York/Ithaca	Ithaca	United_States/99999999/ITHACA_13_E	United_States	20.6	374	都市の標高が不明
+g:US/Kentucky/Jackson	ジャクソン	United_States/00072419/JACKSON	United_States	7.5	416	都市の標高が不明
+g:US/Mississippi/Jackson	ジャクソン	United_States/00072235/JACKSON_INTL_AP	United_States	10.3	101	都市の標高が不明
+g:US/Wyoming/Jackson	ジャクソン	United_States/99999999/MOOSE_1_NNE	United_States	20.5	1971	都市の標高が不明・地点が高い
+g:US/Florida/Jacksonville	ジャクソンビル	United_States/00074782/JACKSONVILLE_CRAIG_MUNI_AP	United_States	13.5	13	都市の標高が不明
+g:US/Missouri/Jefferson City	ジェファーソン・シティ	United_States/00072445/COLUMBIA_RGNL_AP	United_States	27.0	272	都市の標高が不明
+g:US/New Jersey/Jersey City	ジャージー・シティー	United_States/00072502/NEWARK_INTL_AP	United_States	9.3	2	都市の標高が不明
+g:US/Texas/Junction	Junction	United_States/00074740/JUNCTION_KIMBLE_CO_AP	United_States	2.5	533	都市の標高が不明・地点が高い
+g:US/Kansas/Junction City	ジャクソンシティ	United_States/99999999/MANHATTAN_6_SSW	United_States	20.8	347	都市の標高が不明
+g:US/Alaska/Juneau	ジュノー	United_States/00070381/JUNEAU_INTL_AP	United_States	10.4	5	都市の標高が不明
+g:US/Hawaii/Kahului	マウイ島	United_States/00091190/KAHULUI_AP	United_States	4.3	16	都市の標高が不明
+g:US/Montana/Kalispell	Kalispell	United_States/00072779/KALISPELL_GLACIER_AP	United_States	12.6	901	都市の標高が不明・地点が高い
+g:US/Kansas/Kansas City	カンザス・シティ	United_States/00072446/KANSAS_CITY_INTL_AP	United_States	22.2	306	都市の標高が不明
+g:US/Missouri/Kansas City	カンザス・シティ	United_States/00072446/KANSAS_CITY_INTL_AP	United_States	25.6	306	都市の標高が不明
+g:US/Hawaii/Kaunakakai	カウナカカイ	United_States/00091186/MOLOKAI_AP	United_States	10.1	135	都市の標高が不明
+g:US/Hawaii/Kekaha	Kekaha	United_States/00091162/BARKING_SANDS	United_States	9.8	4	都市の標高が不明
+g:US/Alaska/Kenai	Kenai	United_States/00070259/KENAI_MUNI_AP	United_States	3.0	28	都市の標高が不明
+g:US/Alaska/Ketchikan	Ketchikan	United_States/00070395/KETCHIKAN_INTL_AP	United_States	4.5	23	都市の標高が不明
+g:US/Florida/Key West	キー・ウエスト	United_States/00072201/KEY_WEST_INTL_AP	United_States	3.1	1	都市の標高が不明
+g:US/Alaska/King Salmon	キング・サーモン	United_States/00070326/KING_SALMON	United_States	2.1	19	都市の標高が不明
+g:US/Arizona/Kingman	キングマン	United_States/00072370/KINGMAN_MOHAVE_CO_AP	United_States	13.3	1042	都市の標高が不明・地点が高い
+g:US/Tennessee/Kingsport	キングスポート	United_States/00072335/BRISTOL_TRI_CITY_AP	United_States	16.4	457	都市の標高が不明
+g:US/Tennessee/Knoxville	ノックスビル	United_States/00072326/KNOXVILLE_MCGHEE_TYSON_AP	United_States	16.9	293	都市の標高が不明
+g:US/Alaska/Kodiak	Kodiak	United_States/00070350/KODIAK_AP	United_States	6.4	24	都市の標高が不明
+g:US/Alaska/Kotzebue	コツェビュー	United_States/00070133/KOTZEBUE_RALPH_WEIN_AP	United_States	3.8	9	都市の標高が不明
+g:US/Wisconsin/La Crosse	La Crosse	United_States/00072643/LA_CROSSE_MUNI_AP	United_States	8.7	199	都市の標高が不明
+g:US/Colorado/La Junta	La Junta	United_States/99999999/LA_JUNTA_17_WSW	United_States	27.9	1337	都市の標高が不明・地点が高い
+g:US/Louisiana/Lafayette	ラフィーエット	United_States/99999999/LAFAYETTE_13_SE	United_States	20.4	11	都市の標高が不明
+g:US/Hawaii/Lahaina	Lahaina	United_States/00091190/KAHULUI_AP	United_States	26.4	16	都市の標高が不明
+g:US/Louisiana/Lake Charles	Lake Charles	United_States/00072240/LAKE_CHARLES	United_States	11.3	4	都市の標高が不明
+g:US/Colorado/Lakewood	レイクウッド	United_States/00072469/DENVER-STAPLETON	United_States	19.3	1611	都市の標高が不明・地点が高い
+g:US/Michigan/Lambertville	ランバートビル	United_States/00072536/TOLEDO_EXPRESS_AP	United_States	24.4	204	都市の標高が不明
+g:US/California/Lancaster	ランカスター	United_States/00072382/PALMDALE_AP	United_States	9.1	769	都市の標高が不明・地点が高い
+g:US/Wyoming/Lander	Lander	United_States/00072576/LANDER_HUNT_FLD_AP	United_States	2.0	1704	都市の標高が不明・地点が高い
+g:US/Michigan/Lansing	ランシング	United_States/00072539/LANSING_CAPITAL_CITY_AP	United_States	5.6	256	都市の標高が不明
+g:US/Nevada/Las Vegas	ラス・ベガス	United_States/00072386/LAS_VEGAS_MCCARRAN_AP	United_States	11.7	650	都市の標高が不明・地点が高い
+g:US/Massachusetts/Lawrence	ローレンス	United_States/00074490/BEDFORD_HANSCOM_FLD	United_States	28.3	41	都市の標高が不明
+g:US/Virginia/Leesburg	Leesburg	United_States/00072403/WASHINGTON_DC_DULLES_AP	United_States	21.2	88	都市の標高が不明
+g:US/California/Lemoore	Lemoore	United_States/00074702/LEMOORE_REEVES_NAS	United_States	15.4	71	都市の標高が不明
+g:US/Idaho/Lewiston	Lewiston	United_States/00072783/LEWISTON_NEZ_PERCE_CO_AP	United_States	4.6	438	都市の標高が不明
+g:US/Kentucky/Lexington	レキシントン	United_States/00072422/LEXINGTON_BLUEGRASS_AP	United_States	12.7	299	都市の標高が不明
+g:US/Hawaii/Lihue	Lihue	United_States/00091165/LIHUE_WSO_AP	United_States	3.1	31	都市の標高が不明
+g:US/Colorado/Limon	Limon	United_States/00074532/LIMON_WSMO	United_States	8.6	1635	都市の標高が不明・地点が高い
+g:US/Nebraska/Lincoln	リンカーン	United_States/00072551/LINCOLN_MUNI_AP	United_States	8.8	363	都市の標高が不明
+g:US/Arkansas/Little Rock	リトル・ロック	United_States/00072340/LITTLE_ROCK	United_States	10.3	173	都市の標高が不明
+g:US/Michigan/Livonia	Livonia	United_States/00072537/DETROIT_METRO_AP	United_States	15.4	192	都市の標高が不明
+g:US/California/Lompoc	ロンポック	United_States/00072394/SANTA_MARIA_PUBLIC_AP	United_States	28.9	74	都市の標高が不明
+g:US/California/Long Beach	Long Beach	United_States/00072297/LONG_BEACH_DAUGHERTY_FLD	United_States	6.4	9	都市の標高が不明
+g:US/Texas/Longview	ロングビュー	United_States/00072247/LONGVIEW_E_TX_RGNL_AP	United_States	13.1	111	都市の標高が不明
+g:US/California/Los Alamitos	ロス・アラミトス	United_States/00072297/LONG_BEACH_DAUGHERTY_FLD	United_States	6.9	9	都市の標高が不明
+g:US/New Mexico/Los Alamos	ロス・アラモス	United_States/99999999/LOS_ALAMOS_13_W	United_States	19.6	2657	都市の標高が不明・地点が高い
+g:US/California/Los Angeles	ロサンジェルス	United_States/00072295/LOS_ANGELES_INTL_AP	United_States	18.5	30	都市の標高が不明
+g:US/Kentucky/Louisville	ルイスビル	United_States/00072423/LOUISVILLE_INTL_AP	United_States	8.3	149	都市の標高が不明
+g:US/Massachusetts/Lowell	ローエル	United_States/00074490/BEDFORD_HANSCOM_FLD	United_States	18.3	41	都市の標高が不明
+g:US/Texas/Lubbock	ラボック	United_States/00072267/LUBBOCK	United_States	9.3	993	都市の標高が不明・地点が高い
+g:US/Virginia/Lynchburg	Lynchburg	United_States/00072410/LYNCHBURG_RGNL_AP	United_States	11.8	287	都市の標高が不明
+g:US/Georgia/Macon	Macon	United_States/00072217/MACON_MIDDLE_GA_RGNL_AP	United_States	17.4	105	都市の標高が不明
+g:US/Wisconsin/Madison	マディソン	United_States/00072641/MADISON_DANE_RGNL_AP	United_States	8.8	264	都市の標高が不明
+g:US/Virginia/Manassas	Manassas	United_States/00072403/WASHINGTON_DC_DULLES_AP	United_States	21.2	88	都市の標高が不明
+g:US/New Hampshire/Manchester	マンチェスター	United_States/00072605/CONCORD_MUNI_AP	United_States	22.5	106	都市の標高が不明
+g:US/Kansas/Manhattan	Manhattan	United_States/99999999/MANHATTAN_6_SSW	United_States	9.6	347	都市の標高が不明
+g:US/Ohio/Mansfield	マンスフィールド	United_States/00072420/MANSFIELD_LAHM_MUNI_AP	United_States	6.9	395	都市の標高が不明
+g:US/Michigan/Marquette	Marquette	United_States/00072743/MARQUETTE	United_States	11.8	430	都市の標高が不明
+g:US/Michigan/Mason	メーソン	United_States/00072539/LANSING_CAPITAL_CITY_AP	United_States	24.9	256	都市の標高が不明
+g:US/Florida/Mayport	Mayport	United_States/00074782/JACKSONVILLE_CRAIG_MUNI_AP	United_States	10.3	13	都市の標高が不明
+g:US/Alaska/McGrath	McGrath	United_States/00070231/MCGRATH_AP	United_States	0.7	102	都市の標高が不明
+g:US/Oregon/Medford	メドフォード	United_States/00072597/MEDFORD_ROGUE_VLY_AP	United_States	6.1	395	都市の標高が不明
+g:US/Kansas/Medicine Lodge	Medicine Lodge	United_States/00072452/MEDICINE_LODGE	United_States	2.4	468	都市の標高が不明
+g:US/Tennessee/Memphis	メンフィス	United_States/00072334/MEMPHIS_INTL_AP	United_States	11.9	77	都市の標高が不明
+g:US/Nevada/Mercury	マーキュリー	United_States/99999999/MERCURY_3_SSW	United_States	4.8	1001	都市の標高が不明・地点が高い
+g:US/Mississippi/Meridian	Meridian	United_States/00072234/MERIDIAN_KEY_FLD	United_States	5.0	90	都市の標高が不明
+g:US/Arizona/Mesa	メサ	United_States/00072278/PHOENIX_SKY_HARBOR_INTL_AP	United_States	16.8	337	都市の標高が不明
+g:US/Texas/Mesquite	メスキート	United_States/00072258/DALLAS_LOVE_FLD	United_States	25.8	134	都市の標高が不明
+g:US/Alaska/Metlakatla	Metlakatla	United_States/00070398/ANNETTE_ISLAND_AP	United_States	10.0	33	都市の標高が不明
+g:US/Illinois/Metropolis	メトロポリス	United_States/00072435/PADUCAH	United_States	9.9	120	都市の標高が不明
+g:US/Florida/Miami	マイアミ	United_States/00072202/MIAMI_INTL_AP	United_States	12.4	9	都市の標高が不明
+g:US/Texas/Midland	ミッドランド	United_States/00072265/MIDLAND_ODESSA	United_States	12.1	874	都市の標高が不明・地点が高い
+g:US/Montana/Miles City	マイルズ・シティ	United_States/00074230/MILES_CITY_F_WILEY_FLD	United_States	3.8	800	都市の標高が不明・地点が高い
+g:US/Utah/Milford	ミルフォード	United_States/00072475/MILFORD_MUNI_AP	United_States	2.3	1536	都市の標高が不明・地点が高い
+g:US/Florida/Milton	ミルトン	United_States/00072222/PENSACOLA_RGNL_AP	United_States	22.2	34	都市の標高が不明
+g:US/Wisconsin/Milwaukee	ミルウォーキー	United_States/00072640/MILWAUKEE_MITCHELL_AP	United_States	9.3	204	都市の標高が不明
+g:US/Minnesota/Minneapolis	ミネアポリス	United_States/00072658/MINNEAPOLIS_ST_PAUL_AP	United_States	11.1	266	都市の標高が不明
+g:US/Montana/Missoula	Missoula	United_States/00072773/MISSOULA_INTL_AP	United_States	9.2	973	都市の標高が不明・地点が高い
+g:US/Alabama/Mobile	モビール	United_States/00072223/MOBILE	United_States	18.9	63	都市の標高が不明
+g:US/Illinois/Moline	Moline	United_States/00072544/MOLINE_QUAD_CITY_INTL_AP	United_States	4.7	180	都市の標高が不明
+g:US/California/Monterey	モンテレー	United_States/00072593/SALINAS_MUNICIPAL_AP	United_States	26.5	23	都市の標高が不明
+g:US/Alabama/Montgomery	モントゴメリー	United_States/00072226/MONTGOMERY_AP	United_States	12.6	62	都市の標高が不明
+g:US/Colorado/Montrose	Montrose	United_States/99999999/MONTROSE_11_ENE	United_States	17.5	2561	都市の標高が不明・地点が高い
+g:US/Minnesota/Moorhead	ムーアヘッド	United_States/00072753/FARGO_HECTOR_INTL_AP	United_States	6.6	274	都市の標高が不明
+g:US/New Jersey/Morristown	Morristown	United_States/00072502/NEWARK_INTL_AP	United_States	29.3	2	都市の標高が不明
+g:US/Washington/Moses Lake	Moses Lake	United_States/00072790/EPHRATA_MUNI_AP	United_States	26.7	382	都市の標高が不明
+g:US/California/Mount Wilson	Mount Wilson	United_States/00072288/BURBANK_GLENDALE_PASADENA_AP	United_States	26.9	226	都市の標高が不明
+g:US/California/Mountain View	マウンテンビュー	United_States/00074509/MOFFETT_FEDERAL_AIRFIELD	United_States	3.9	12	都市の標高が不明
+g:US/Michigan/Munising	Munising	United_States/99999999/CHATHAM_1_SE	United_States	22.6	267	都市の標高が不明
+g:US/Michigan/Muskegon	Muskegon	United_States/00072636/MUSKEGON_CO_AP	United_States	7.1	191	都市の標高が不明
+g:US/Illinois/Naperville	Naperville	United_States/00072530/CHICAGO_OHARE_INTL_AP	United_States	29.2	201	都市の標高が不明
+g:US/Tennessee/Nashville	Nashville	United_States/00072327/NASHVILLE_INTL_AP	United_States	10.0	183	都市の標高が不明
+g:US/Alaska/Nenana	Nenana	United_States/00070260/NENANA_MUNI_AP	United_States	1.8	110	都市の標高が不明
+g:US/North Carolina/New Bern	New Bern	United_States/00072309/CHERRY_POINT_MCAS	United_States	27.4	9	都市の標高が不明
+g:US/Connecticut/New Haven	ニューヘーブン	United_States/00072504/BRIDGEPORT_SIKORSKY_MEM_AP	United_States	23.7	2	都市の標高が不明
+g:US/Louisiana/New Iberia	New Iberia	United_States/99999999/LAFAYETTE_13_SE	United_States	11.1	11	都市の標高が不明
+g:US/Louisiana/New Orleans	ニューオリンズ	United_States/00072231/NEW_ORLEANS_INTL_AP	United_States	17.5	1	都市の標高が不明
+g:US/Florida/New Smyrna Beach	New Smyrna Beach	United_States/00074787/DAYTONA_BEACH_INTL_AP	United_States	21.1	9	都市の標高が不明
+g:US/New York/New York	ニューヨーク	United_States/00072506/NEW_YORK_CNTRL_PK_TWR	United_States	7.8	40	都市の標高が不明
+g:US/New Jersey/Newark	ニューアーク	United_States/00072502/NEWARK_INTL_AP	United_States	6.0	2	都市の標高が不明
+g:US/Alaska/Newhalen	Newhalen	United_States/00070340/ILIAMNA_AP	United_States	3.3	44	都市の標高が不明
+g:US/California/Newhall	ニューホール	United_States/00072288/BURBANK_GLENDALE_PASADENA_AP	United_States	25.9	226	都市の標高が不明
+g:US/Georgia/Newnan	ニューナン	United_States/00072215/ATLANTA	United_States	21.8	262	都市の標高が不明
+g:US/Rhode Island/Newport	ニューポート	United_States/99999999/KINGSTON_1_NW	United_States	19.0	35	都市の標高が不明
+g:US/Virginia/Newport News	ニューポート・ニュース	United_States/00074598/LANGLEY_AFB	United_States	13.5	3	都市の標高が不明
+g:US/Alaska/Nome	ノーム	United_States/00070200/NOME_MUNI_AP	United_States	1.9	4	都市の標高が不明
+g:US/Nebraska/Norfolk	ノーフォーク	United_States/00072556/NORFOLK_KARL_STEFAN_AP	United_States	4.9	473	都市の標高が不明
+g:US/Virginia/Norfolk	ノーフォーク	United_States/00072308/NORFOLK_INTL_AP	United_States	10.4	9	都市の標高が不明
+g:US/Oklahoma/Norman	ノーマン	United_States/00072353/OKLAHOMA_CITY_WILL_ROGERS_AP	United_States	23.6	392	都市の標高が不明
+g:US/Massachusetts/North Adams	ノース・アダムス	United_States/00072516/BENNINGTON_MORSE_ST_AP	United_States	24.0	252	都市の標高が不明
+g:US/Oregon/North Bend	ノース・ベンド	United_States/99999999/COOS_BAY_8_SW	United_States	16.8	4	都市の標高が不明
+g:US/Nevada/North Las Vegas	北ラスベガス	United_States/00072386/LAS_VEGAS_MCCARRAN_AP	United_States	14.7	650	都市の標高が不明・地点が高い
+g:US/Nebraska/North Platte	North Platte	United_States/00072562/NORTH_PLATTE_RGNL_AP	United_States	8.1	847	都市の標高が不明・地点が高い
+g:US/Alaska/Northway	ノースウェイ	United_States/00070291/NORTHWAY_AP	United_States	0.4	522	都市の標高が不明・地点が高い
+g:US/California/Norwalk	ノーウォーク	United_States/00072297/LONG_BEACH_DAUGHERTY_FLD	United_States	11.7	9	都市の標高が不明
+g:US/Massachusetts/Norwood	Norwood	United_States/00074492/BLUE_HILL	United_States	7.3	191	都市の標高が不明
+g:US/Tennessee/Oak Ridge	オークリッジ	United_States/00072427/OAK_RIDGE_ASOS	United_States	3.3	277	都市の標高が不明
+g:US/California/Oakland	オークランド	United_States/00072493/OAKLAND_METRO_INTL_AP	United_States	10.3	2	都市の標高が不明
+g:US/Texas/Odessa	オデッサ	United_States/00072265/MIDLAND_ODESSA	United_States	20.0	874	都市の標高が不明・地点が高い
+g:US/Utah/Ogden	オグデン	United_States/00072575/OGDEN_HINKLEY_AP	United_States	4.3	1363	都市の標高が不明・地点が高い
+g:US/Oklahoma/Oklahoma City	オクラホマ・シティ	United_States/00072353/OKLAHOMA_CITY_WILL_ROGERS_AP	United_States	11.6	392	都市の標高が不明
+g:US/Mississippi/Olive Branch	オリーブビーチ	United_States/00072334/MEMPHIS_INTL_AP	United_States	17.7	77	都市の標高が不明
+g:US/Washington/Olympia	オリンピア	United_States/00072792/OLYMPIA_AP	United_States	7.2	57	都市の標高が不明
+g:US/Nebraska/Omaha	オマハ	United_States/00072550/OMAHA_EPPLEY_AIRFIELD	United_States	6.6	299	都市の標高が不明
+g:US/Washington/Omak	Omak	United_States/00072789/OMAK_AP	United_States	5.6	395	都市の標高が不明
+g:US/California/Orange	オレンジ	United_States/00072297/LONG_BEACH_DAUGHERTY_FLD	United_States	27.2	9	都市の標高が不明
+g:US/Florida/Orlando	オーランド	United_States/00072205/ORLANDO_INTL_AP	United_States	12.8	27	都市の標高が不明
+g:US/Florida/Ormond Beach	Ormond Beach	United_States/00074787/DAYTONA_BEACH_INTL_AP	United_States	11.5	9	都市の標高が不明
+g:US/California/Oxnard	オックスナード	United_States/00072391/POINT_MUGU_NF	United_States	10.5	4	都市の標高が不明
+g:US/Kentucky/Paducah	Paducah	United_States/00072435/PADUCAH	United_States	15.4	120	都市の標高が不明
+g:US/Arizona/Page	ページ	United_States/00072371/PAGE_MUNI_AP	United_States	1.4	1314	都市の標高が不明・地点が高い
+g:US/Texas/Palestine	パレスチナ	United_States/99999999/PALESTINE_6_WNW	United_States	8.9	117	都市の標高が不明
+g:US/California/Palmdale	Palmdale	United_States/00072382/PALMDALE_AP	United_States	6.3	769	都市の標高が不明・地点が高い
+g:US/Alaska/Palmer	Palmer	United_States/00070274/PALMER_MUNI_AP	United_States	1.2	70	都市の標高が不明
+g:US/California/Palo Alto	パル・アルト	United_States/00074509/MOFFETT_FEDERAL_AIRFIELD	United_States	9.3	12	都市の標高が不明
+g:US/California/Pasadena	パサデナ	United_States/00072288/BURBANK_GLENDALE_PASADENA_AP	United_States	20.4	226	都市の標高が不明
+g:US/Texas/Pasadena	Pasadena	United_States/00072244/HOUSTON_HOBBY_AP	United_States	9.2	13	都市の標高が不明
+g:US/New Jersey/Paterson	パターソン	United_States/00072506/NEW_YORK_CNTRL_PK_TWR	United_States	22.9	40	都市の標高が不明
+g:US/Rhode Island/Pawtucket	ポータケット	United_States/00072507/PROVIDENCE_T_F_GREEN_AP	United_States	17.9	18	都市の標高が不明
+g:US/Florida/Pembroke Pines	ペンブローク・パインズ	United_States/00074783/FT_LAUDERDALE_HOLLYWOOD_AP	United_States	10.4	3	都市の標高が不明
+g:US/Oregon/Pendleton	Pendleton	United_States/00072688/PENDLETON	United_States	5.4	462	都市の標高が不明
+g:US/Florida/Pensacola	ペンサコラ	United_States/00072222/PENSACOLA_RGNL_AP	United_States	6.9	34	都市の標高が不明
+g:US/Arizona/Peoria	ペオリア	United_States/00072278/PHOENIX_SKY_HARBOR_INTL_AP	United_States	27.5	337	都市の標高が不明
+g:US/Illinois/Peoria	ペオリア	United_States/00072532/PEORIA_GTR_PEORIA_AP	United_States	8.5	198	都市の標高が不明
+g:US/Alaska/Petersburg	Petersburg	United_States/00070386/PETERSBURG_1	United_States	1.3	33	都市の標高が不明
+g:US/Pennsylvania/Philadelphia	フィラデルフィア	United_States/00072408/PHILADELPHIA_INTL_AP	United_States	11.0	3	都市の標高が不明
+g:US/Arizona/Phoenix	フェニックス	United_States/00072278/PHOENIX_SKY_HARBOR_INTL_AP	United_States	6.9	337	都市の標高が不明
+g:US/South Dakota/Pierre	ピエール	United_States/00072656/PIERRE_RGNL_AP	United_States	5.4	531	都市の標高が不明・地点が高い
+g:US/Texas/Pine Springs	Pine Springs	United_States/00072262/PINE_SPRINGS_NP	United_States	6.9	1663	都市の標高が不明・地点が高い
+g:US/Pennsylvania/Pittsburgh	ピッツバーグ	United_States/00072520/PITTSBURGH_INTL_AP	United_States	19.1	367	都市の標高が不明
+g:US/Texas/Plano	Plano	United_States/00072258/DALLAS_LOVE_FLD	United_States	23.7	134	都市の標高が不明
+g:US/Idaho/Pocatello	Pocatello	United_States/00072578/POCATELLO_RGNL_AP	United_States	11.6	1365	都市の標高が不明・地点が高い
+g:US/Virginia/Pohick	Pohick	United_States/00072405/WASHINGTON_REAGAN_AP	United_States	20.8	3	都市の標高が不明
+g:US/Florida/Pompano Beach	Pompano Beach	United_States/00074783/FT_LAUDERDALE_HOLLYWOOD_AP	United_States	18.7	3	都市の標高が不明
+g:US/Oklahoma/Ponca City	Ponca City	United_States/00072453/PONCA_CITY_MUNI_AP	United_States	3.6	305	都市の標高が不明
+g:US/Missouri/Poplar Bluff	Poplar Bluff	United_States/00072330/POPLAR_BLUFF_MUNI_AP	United_States	6.3	100	都市の標高が不明
+g:US/Texas/Port Isabel	ポート・イザベル	United_States/00072250/BROWNSVILLE	United_States	27.4	7	都市の標高が不明
+g:US/Maine/Portland	ポートランド	United_States/00072606/PORTLAND_INTL_JETPORT	United_States	3.8	14	都市の標高が不明
+g:US/Oregon/Portland	ポートランド	United_States/00072698/PORTLAND_INTL_AP	United_States	9.6	6	都市の標高が不明
+g:US/New Hampshire/Portsmouth	ポーツマス	United_States/99999999/DURHAM_2_SSW	United_States	15.6	19	都市の標高が不明
+g:US/Virginia/Portsmouth	ポーツマス	United_States/00072308/NORFOLK_INTL_AP	United_States	12.1	9	都市の標高が不明
+g:US/New York/Poughkeepsie	Poughkeepsie	United_States/99999999/MILLBROOK_3_W	United_States	17.6	126	都市の標高が不明
+g:US/Maine/Presque Isle	Presque Isle	United_States/00072712/CARIBOU_MUNI_AP	United_States	21.1	190	都市の標高が不明
+g:US/Utah/Price	プライス	United_States/00072470/PRICE_CARBON_CO_AP	United_States	4.9	1805	都市の標高が不明・地点が高い
+g:US/Rhode Island/Providence	Providence	United_States/00072507/PROVIDENCE_T_F_GREEN_AP	United_States	11.5	18	都市の標高が不明
+g:US/Colorado/Pueblo	プエブロ	United_States/00072464/PUEBLO_MEM_AP	United_States	10.5	1439	都市の標高が不明・地点が高い
+g:US/Pennsylvania/Quakertown	ウォータータウン	United_States/00072517/ALLENTOWN_INTL_AP	United_States	25.0	119	都市の標高が不明
+g:US/Washington/Quillayute	Quillayute	United_States/00072797/QUILLAYUTE_STATE_AP	United_States	1.1	56	都市の標高が不明
+g:US/Illinois/Quincy	Quincy	United_States/00072443/QUINCY_RGNL_AP	United_States	18.6	234	都市の標高が不明
+g:US/Wisconsin/Racine	ラシーン	United_States/00072640/MILWAUKEE_MITCHELL_AP	United_States	27.3	204	都市の標高が不明
+g:US/North Carolina/Raleigh	ローリー	United_States/00072306/RALEIGH_DURHAM_INTL_AP	United_States	18.6	127	都市の標高が不明
+g:US/South Dakota/Rapid City	ラピッド・シティ	United_States/00072662/RAPID_CITY_RGNL_AP	United_States	14.7	963	都市の標高が不明・地点が高い
+g:US/Wyoming/Rawlins	Rawlins	United_States/00072669/RAWLINS_MUNI_AP	United_States	3.6	2053	都市の標高が不明・地点が高い
+g:US/California/Red Bluff	Red Bluff	United_States/00072591/RED_BLUFF_MUNI_AP	United_States	3.3	108	都市の標高が不明
+g:US/California/Redding	Redding	United_States/00072592/REDDING_MUNI_AP	United_States	10.9	152	都市の標高が不明
+g:US/Oregon/Redmond	Redmond	United_States/00072692/REDMOND_ROBERTS_FLD	United_States	3.3	928	都市の標高が不明・地点が高い
+g:US/Nevada/Reno	Reno	United_States/00072488/RENO_TAHOE_INTL_AP	United_States	6.3	1344	都市の標高が不明・地点が高い
+g:US/Washington/Renton	Renton	United_States/00072793/SEATTLE_TACOMA_INTL_AP	United_States	8.5	113	都市の標高が不明
+g:US/Virginia/Richmond	リッチモンド	United_States/00072401/RICHMOND_INTL_AP	United_States	13.5	50	都市の標高が不明
+g:US/Virginia/Roanoke	Roanoke	United_States/00072411/ROANOKE_RGNL_AP	United_States	5.9	358	都市の標高が不明
+g:US/Illinois/Rochelle	ロシェル	United_States/99999999/SHABBONA_5_NNE	United_States	20.1	262	都市の標高が不明
+g:US/Minnesota/Rochester	ロチェスター	United_States/00072644/ROCHESTER_INTL_AP	United_States	13.2	398	都市の標高が不明
+g:US/New Hampshire/Rochester	ロチェスター	United_States/99999999/DURHAM_2_N	United_States	15.2	36	都市の標高が不明
+g:US/New York/Rochester	ロチェスター	United_States/00072529/ROCHESTER_GTR_INTL_AP	United_States	6.5	163	都市の標高が不明
+g:US/Illinois/Rockford	ロックフォード	United_States/00072543/ROCKFORD_GTR_ROCKFORD_AP	United_States	8.7	223	都市の標高が不明
+g:US/Georgia/Rome	ローマ	United_States/00072320/ROME_R_B_RUSSELL_AP	United_States	10.1	195	都市の標高が不明
+g:US/New Mexico/Roswell	ロズウェル	United_States/00072268/ROSWELL_IND_AIR_PK	United_States	9.8	1112	都市の標高が不明・地点が高い
+g:US/California/Sacramento	サクラメント	United_States/00072483/SACRAMENTO_EXECUTIVE_AP	United_States	8.3	5	都市の標高が不明
+g:US/Minnesota/Saint Cloud	Saint Cloud	United_States/00072655/ST_CLOUD_RGNL_AP	United_States	8.9	310	都市の標高が不明
+g:US/Vermont/Saint Johnsbury	Saint Johnsbury	United_States/00072614/SAINT_JOHNSBURY	United_States	0.3	213	都市の標高が不明
+g:US/Maryland/Saint Marys City	セント・メリーズ市	United_States/00072404/PATUXENT_RIVER_NAS	United_States	12.6	12	都市の標高が不明
+g:US/Alaska/Saint Paul	セント・ポール	United_States/00070308/ST_PAUL_ISLAND_AP	United_States	4.9	11	都市の標高が不明
+g:US/Oregon/Salem	サーレム	United_States/00072694/SALEM_MCNARY_FLD	United_States	5.0	63	都市の標高が不明
+g:US/California/Salinas	サリーナス	United_States/00072593/SALINAS_MUNICIPAL_AP	United_States	4.5	23	都市の標高が不明
+g:US/Maryland/Salisbury	ソールズベリー	United_States/00072398/SALISBURY_WICOMICO_RGNL_AP	United_States	8.1	15	都市の標高が不明
+g:US/Utah/Salt Lake City	ソルト・レイク・シティ	United_States/00072572/SALT_LAKE_CITY_INTL_AP	United_States	6.8	1288	都市の標高が不明・地点が高い
+g:US/Texas/San Angelo	サン・アンジェロ	United_States/00072263/SAN_ANGELO	United_States	11.6	576	都市の標高が不明・地点が高い
+g:US/Texas/San Antonio	サン・アントニオ	United_States/00072253/SAN_ANTONIO_INTL_AP	United_States	13.4	241	都市の標高が不明
+g:US/California/San Carlos	サン・カルロス	United_States/00072494/SAN_FRANCISCO_INTL_AP	United_States	15.6	2	都市の標高が不明
+g:US/California/San Diego	サン・ディエゴ	United_States/00072290/SAN_DIEGO_LINDBERGH_FLD	United_States	3.2	5	都市の標高が不明
+g:US/California/San Francisco	サンフランシスコ	United_States/00072494/SAN_FRANCISCO_INTL_AP	United_States	17.9	2	都市の標高が不明
+g:US/California/San Jose	サンノゼ	United_States/00074509/MOFFETT_FEDERAL_AIRFIELD	United_States	15.4	12	都市の標高が不明
+g:US/Alaska/Sand Point	サンド・ポイント	United_States/99999999/SAND_POINT_1_ENE	United_States	2.1	73	都市の標高が不明
+g:US/California/Sandberg	Sandberg	United_States/00072383/SANDBERG	United_States	1.4	1375	都市の標高が不明・地点が高い
+g:US/California/Santa Ana	サンタアナ	United_States/00072297/LONG_BEACH_DAUGHERTY_FLD	United_States	26.8	9	都市の標高が不明
+g:US/California/Santa Clara	サンタ・クララ	United_States/00074509/MOFFETT_FEDERAL_AIRFIELD	United_States	10.0	12	都市の標高が不明
+g:US/California/Santa Maria	サンタ・マリア	United_States/00072394/SANTA_MARIA_PUBLIC_AP	United_States	6.1	74	都市の標高が不明
+g:US/California/Santa Monica	サンタ・モニカ	United_States/00072295/LOS_ANGELES_INTL_AP	United_States	13.1	30	都市の標高が不明
+g:US/Georgia/Savannah	サバナ	United_States/00072207/SAVANNAH_INTL_AP	United_States	11.6	14	都市の標高が不明
+g:US/Oregon/Scappoose	Scappoose	United_States/00072698/PORTLAND_INTL_AP	United_States	28.2	6	都市の標高が不明
+g:US/Nebraska/Scottsbluff	Scottsbluff	United_States/00072566/SCOTTSBLUFF_HEILIG_AP	United_States	6.2	1202	都市の標高が不明・地点が高い
+g:US/Arizona/Scottsdale	Scottsdale	United_States/00072278/PHOENIX_SKY_HARBOR_INTL_AP	United_States	13.3	337	都市の標高が不明
+g:US/Washington/Seattle	シアトル	United_States/00072793/SEATTLE_TACOMA_INTL_AP	United_States	18.1	113	都市の標高が不明
+g:US/Alaska/Seldovia	セルドヴィア	United_States/00070341/HOMER_AP	United_States	25.9	20	都市の標高が不明
+g:US/Wyoming/Sheridan	Sheridan	United_States/00072666/SHERIDAN_CO_AP	United_States	3.3	1202	都市の標高が不明・地点が高い
+g:US/New York/Shirley	シャーリー	United_States/00072505/ISLIP_LI_MACARTHUR_AP	United_States	19.7	26	都市の標高が不明
+g:US/Louisiana/Shreveport	シュリーブポート	United_States/00072248/SHREVEPORT	United_States	11.9	83	都市の標高が不明
+g:US/Nebraska/Sidney	シドニー	United_States/00072561/SIDNEY_MUNI_AP	United_States	4.7	1313	都市の標高が不明・地点が高い
+g:US/Arizona/Sierra Vista	シエラビスタ	United_States/99999999/ELGIN_5_S	United_States	19.9	1466	都市の標高が不明・地点が高い
+g:US/Iowa/Sioux City	Sioux City	United_States/00072557/SIOUX_CITY_GATEWAY_AP	United_States	12.2	334	都市の標高が不明
+g:US/South Dakota/Sioux Falls	Sioux Falls	United_States/00072651/SIOUX_FALLS	United_States	4.8	436	都市の標高が不明
+g:US/Alaska/Sitka	Sitka	United_States/99999999/SITKA_1_NE	United_States	0.5	24	都市の標高が不明
+g:US/Alaska/Skagway	Skagway	United_States/00070362/SKAGWAY_AP	United_States	0.6	6	都市の標高が不明
+g:US/Louisiana/Slidell	スライデル	United_States/00072233/SLIDELL_AP	United_States	8.5	8	都市の標高が不明
+g:US/Tennessee/Smyrna	Smyrna	United_States/00072327/NASHVILLE_INTL_AP	United_States	21.5	183	都市の標高が不明
+g:US/Alaska/Soldotna	Soldotna	United_States/00070259/KENAI_MUNI_AP	United_States	14.2	28	都市の標高が不明
+g:US/Indiana/South Bend	South Bend	United_States/00072535/SOUTH_BEND_MICHIANA_RGNL_AP	United_States	6.1	236	都市の標高が不明
+g:US/Iowa/Spencer	スペンサー	United_States/00072650/SPENCER_MUNI_AP	United_States	5.3	408	都市の標高が不明
+g:US/Washington/Spokane	スポーケン	United_States/00072785/SPOKANE_INTL_AP	United_States	8.7	717	都市の標高が不明・地点が高い
+g:US/Illinois/Springfield	スプリングフィールド	United_States/00072439/SPRINGFIELD_CAPITAL_AP	United_States	5.9	181	都市の標高が不明
+g:US/Massachusetts/Springfield	スプリングフィールド	United_States/00072508/HARTFORD_BRADLEY_INTL_AP	United_States	19.7	58	都市の標高が不明
+g:US/Missouri/Springfield	スプリングフィールド	United_States/00072440/SPRINGFIELD	United_States	9.3	390	都市の標高が不明
+g:US/Missouri/St. Louis	セントルイス	United_States/00072434/ST_LOUIS_LAMBERT_INTL_AP	United_States	20.7	162	都市の標高が不明
+g:US/Oklahoma/Stillwater	Stillwater	United_States/99999999/STILLWATER_2_W	United_States	2.9	271	都市の標高が不明
+g:US/California/Stockton	ストックトン	United_States/00072492/STOCKTON_METRO_AP	United_States	9.5	8	都市の標高が不明
+g:US/California/Sunnyvale	サニーベール	United_States/00074509/MOFFETT_FEDERAL_AIRFIELD	United_States	4.3	12	都市の標高が不明
+g:US/Wisconsin/Superior	Superior	United_States/00072745/DULUTH	United_States	15.2	435	都市の標高が不明
+g:US/Alaska/Sutton	Sutton	United_States/00070274/PALMER_MUNI_AP	United_States	16.5	70	都市の標高が不明
+g:US/New York/Syracuse	Syracuse	United_States/00072519/SYRACUSE_HANCOCK_INTL_AP	United_States	7.8	126	都市の標高が不明
+g:US/Washington/Tacoma	タコマ	United_States/00072793/SEATTLE_TACOMA_INTL_AP	United_States	23.4	113	都市の標高が不明
+g:US/Alaska/Takotna	Takotna	United_States/00070231/MCGRATH_AP	United_States	23.2	102	都市の標高が不明
+g:US/Alaska/Talkeetna	Talkeetna	United_States/00070251/TALKEETNA_AP	United_States	0.9	107	都市の標高が不明
+g:US/Florida/Tallahassee	Tallahassee	United_States/00072214/TALLAHASSEE	United_States	6.5	19	都市の標高が不明
+g:US/Florida/Tampa	タンパ	United_States/00072211/TAMPA_INTL_AP	United_States	8.2	6	都市の標高が不明
+g:US/Alaska/Tanana	タナノー	United_States/00070178/TANANA_CALHOUN_MEM_AP	United_States	1.3	69	都市の標高が不明
+g:US/Arizona/Tempe	テンペ	United_States/00072278/PHOENIX_SKY_HARBOR_INTL_AP	United_States	8.9	337	都市の標高が不明
+g:US/New Jersey/Teterboro	タテルボロ	United_States/00072506/NEW_YORK_CNTRL_PK_TWR	United_States	11.8	40	都市の標高が不明
+g:US/California/Thousand Oaks	サウザンドオークス	United_States/00072391/POINT_MUGU_NF	United_States	26.4	4	都市の標高が不明
+g:US/Florida/Titusville	タイタスビル	United_States/99999999/TITUSVILLE_7_E	United_States	11.2	1	都市の標高が不明
+g:US/Ohio/Toledo	Toledo	United_States/00072536/TOLEDO_EXPRESS_AP	United_States	22.1	204	都市の標高が不明
+g:US/Kansas/Topeka	トピーカ	United_States/00072456/TOPEKA_MUNI_AP	United_States	5.2	267	都市の標高が不明
+g:US/California/Torrance	トランス	United_States/00072295/LOS_ANGELES_INTL_AP	United_States	12.2	30	都市の標高が不明
+g:US/New Mexico/Truth or Consequences	ツルースまたはコンシーケンス	United_States/00072271/TRUTH_OR_CONSEQUENCE_AP	United_States	12.2	1478	都市の標高が不明・地点が高い
+g:US/Arizona/Tucson	トゥーソン	United_States/00072274/TUCSON_INTL_AP	United_States	10.4	777	都市の標高が不明・地点が高い
+g:US/Oklahoma/Tulsa	タルサ	United_States/00072356/TULSA_INTL_AP	United_States	10.7	198	都市の標高が不明
+g:US/Mississippi/Tupelo	テューペロ	United_States/00072332/TUPELO_RGNL_AP	United_States	6.2	110	都市の標高が不明
+g:US/Texas/Universal City	ユニバーサル・シティ	United_States/00072253/SAN_ANTONIO_INTL_AP	United_States	18.7	241	都市の標高が不明
+g:US/Alaska/Valdez	バルディーズ	United_States/00070275/VALDEZ_WSO	United_States	0.2	29	都市の標高が不明
+g:US/Nebraska/Valentine	バレンタイン	United_States/00072567/VALENTINE_MILLER_FLD	United_States	0.6	789	都市の標高が不明・地点が高い
+g:US/California/Vallejo	Vallejo	United_States/00072495/CONCORD_BUCHANAN_FLD	United_States	21.6	6	都市の標高が不明
+g:US/California/Van Nuys	バンナイズ	United_States/00072288/BURBANK_GLENDALE_PASADENA_AP	United_States	8.6	226	都市の標高が不明
+g:US/Washington/Vancouver	バンクーバー	United_States/00072698/PORTLAND_INTL_AP	United_States	7.1	6	都市の標高が不明
+g:US/California/Ventura	ベンチュラ	United_States/00072391/POINT_MUGU_NF	United_States	24.2	4	都市の標高が不明
+g:US/Florida/Vero Beach	ベロビーチ	United_States/00074793/VERO_BEACH_INTL_AP	United_States	2.6	9	都市の標高が不明
+g:US/Missouri/Vichy	ビシー	United_States/00072442/VICHY_ROLLA_NATIONAL_AP	United_States	2.3	344	都市の標高が不明
+g:US/Texas/Victoria	ビクトリア	United_States/00072255/VICTORIA_RGNL_AP	United_States	9.5	35	都市の標高が不明
+g:US/Virginia/Virginia Beach	バージニア・ビーチ	United_States/00072308/NORFOLK_INTL_AP	United_States	19.8	9	都市の標高が不明
+g:US/Texas/Waco	ウェーコ	United_States/00072256/WACO_RGNL_AP	United_States	10.9	152	都市の標高が不明
+g:US/Hawaii/Wahiawā	ワヒアワ	United_States/00091178/EWA_KALAELOA_AP	United_States	21.1	17	都市の標高が不明
+g:US/Georgia/Warner Robins	ウォーナーロビンズ	United_States/00072217/MACON_MIDDLE_GA_RGNL_AP	United_States	8.7	105	都市の標高が不明
+g:US/District of Columbia/Washington	ワシントン	United_States/00072405/WASHINGTON_REAGAN_AP	United_States	5.2	3	都市の標高が不明
+g:US/Alaska/Wasilla	Wasilla	United_States/00070274/PALMER_MUNI_AP	United_States	18.5	70	都市の標高が不明
+g:US/Iowa/Waterloo	ウォータールー	United_States/00072548/WATERLOO_MUNI_AP	United_States	8.3	265	都市の標高が不明
+g:US/Wisconsin/Waukesha	ウォーキシャ	United_States/00072640/MILWAUKEE_MITCHELL_AP	United_States	27.4	204	都市の標高が不明
+g:US/Utah/Wendover	ウェンドーバー	United_States/00072581/WENDOVER_AP_AWOS	United_States	1.8	1291	都市の標高が不明・地点が高い
+g:US/Illinois/West Chicago	西シカゴ	United_States/00072530/CHICAGO_OHARE_INTL_AP	United_States	25.5	201	都市の標高が不明
+g:US/Arkansas/West Memphis	西メンフィス	United_States/00072334/MEMPHIS_INTL_AP	United_States	20.7	77	都市の標高が不明
+g:US/Florida/West Palm Beach	ウェストパームビーチ	United_States/00072203/WEST_PALM_BEACH_INTL_AP	United_States	5.6	6	都市の標高が不明
+g:US/Utah/West Valley City	West Valley City	United_States/00072572/SALT_LAKE_CITY_INTL_AP	United_States	10.0	1288	都市の標高が不明・地点が高い
+g:US/Rhode Island/Westerly	ウェスタリー	United_States/99999999/KINGSTON_1_W	United_States	26.3	32	都市の標高が不明
+g:US/Massachusetts/Westfield	ウェストフィールド	United_States/00072508/HARTFORD_BRADLEY_INTL_AP	United_States	21.5	58	都市の標高が不明
+g:US/Colorado/Westminster	ウエストミンスター	United_States/00072469/DENVER-STAPLETON	United_States	16.5	1611	都市の標高が不明・地点が高い
+g:US/New Hampshire/Whitefield	ホワイトフィールド	United_States/00072613/MT_WASHINGTON	United_States	27.4	1910	都市の標高が不明・地点が高い
+g:US/Kansas/Wichita	ウィチタ	United_States/00072450/WICHITA	United_States	10.1	407	都市の標高が不明
+g:US/Texas/Wichita Falls	ウィチタ・フォールズ	United_States/00072351/WICHITA_FALLS_MUNI_AP	United_States	7.3	310	都市の標高が不明
+g:US/Pennsylvania/Wilkes-Barre	ウィルクスバレ	United_States/00072513/WILKES-BARRE_INTL_AP	United_States	16.2	284	都市の標高が不明
+g:US/Pennsylvania/Williamsport	ウィリアムズポート	United_States/00072514/WILLIAMSPORT	United_States	6.6	159	都市の標高が不明
+g:US/North Dakota/Williston	ウィリストン	United_States/00072767/WILLISTON_SLOULIN_INTL_AP	United_States	3.3	580	都市の標高が不明・地点が高い
+g:US/Delaware/Wilmington	ウィルミントン	United_States/00072418/WILMINGTON_NEW_CASTLE_CO_AP	United_States	9.3	24	都市の標高が不明
+g:US/North Carolina/Wilmington	ウィルミントン	United_States/00072302/WILMINGTON_INTL_AP	United_States	6.2	10	都市の標高が不明
+g:US/Ohio/Wilmington	ウィルミントン	United_States/00072426/CINCINNATI	United_States	2.9	322	都市の標高が不明
+g:US/Connecticut/Windsor Locks	ウィンザーロックス	United_States/00072508/HARTFORD_BRADLEY_INTL_AP	United_States	4.6	58	都市の標高が不明
+g:US/Nevada/Winnemucca	ウィネマッカ	United_States/00072583/WINNEMUCCA_MUNI_AP	United_States	10.0	1309	都市の標高が不明・地点が高い
+g:US/Arizona/Winslow	ウィンズロー	United_States/00072374/WINSLOW_MUNI_AP	United_States	2.2	1489	都市の標高が不明・地点が高い
+g:US/North Carolina/Winston-Salem	ウィンストン・セーレム	United_States/00072317/PIEDMONT_TRIAD_INTL_AP	United_States	27.1	271	都市の標高が不明
+g:US/Maine/Wiscasset	ウィスカセット	United_States/00074392/BRUNSWICK_NAS	United_States	24.3	21	都市の標高が不明
+g:US/Massachusetts/Worcester	ウースターシャー	United_States/00072510/WORCESTER_RGNL_AP	United_States	5.9	305	都市の標高が不明
+g:US/Washington/Yakima	ヤキマ	United_States/00072781/YAKIMA_AIR_TERMINAL	United_States	4.7	324	都市の標高が不明
+g:US/Alaska/Yakutat	ヤクタット	United_States/00070361/YAKUTAT_STATE_AP	United_States	5.0	10	都市の標高が不明
+g:US/New York/Yonkers	ヤンカーズ	United_States/00072503/NEW_YORK_LAGUARDIA_AP	United_States	17.0	3	都市の標高が不明
+g:US/Pennsylvania/York	ヨーク	United_States/00072399/MIDDLETOWN_HARRISBURG_INTL_AP	United_States	25.9	95	都市の標高が不明
+g:US/Ohio/Youngstown	ヤングズタウン	United_States/00072525/YOUNGSTOWN_RGNL_AP	United_States	17.3	360	都市の標高が不明
+w:Pacific/Johnston	ジョンストン島	United_States/00091275/JOHNSTON_ISLAND	United_States	1.9	3	都市の標高が不明
+g:UM/Wake Island, Wake Island Army Airfield Airport	ウェーク島, ウェーク島陸軍航空隊基地	United_States/00091246/WAKE_ISLAND	United_States	0.0	4	都市の標高が不明
+g:VI/Charlotte Amalie	シャーロット Amalie	United_States/00078543/CHARLOTTE_AMALIE_AP	United_States	4.0	6	都市の標高が不明
+g:VI/Christiansted	クリスチャンステッド	United_States/00078551/CHRISTIANSTED_AP	United_States	11.9	19	都市の標高が不明
+g:UY/Carrasco	カラスコ	Uruguay/00086580/Carrasco	Uruguay	7.3	33	都市の標高が不明
+g:UY/Colonia	コロニア	Uruguay/00086560/Colonia	Uruguay	7.7	25	都市の標高が不明
+g:UY/Durazno	ドゥラスノ	Uruguay/00086530/Durazno	Uruguay	6.9	93	都市の標高が不明
+g:UY/Montevideo	モンテビデオ	Uruguay/00086585/Prado	Uruguay	3.4	14	都市の標高が不明
+g:UZ/Nukus	Nukus	Uzbekistan/00038264/Nukus	Uzbekistan	3.4	75	都市の標高が不明
+g:UZ/Samarqand	サマルカンド	Uzbekistan/00038696/Samarkand	Uzbekistan	2.5	725	都市の標高が不明・地点が高い
+g:UZ/Tashkent	タシケント	Uzbekistan/00038457/Tashkent	Uzbekistan	4.6	477	都市の標高が不明
+g:UZ/Termiz	Termiz	Uzbekistan/00038927/Termez	Uzbekistan	7.4	311	都市の標高が不明
+g:UZ/Urganch	Urganch	Uzbekistan/00038396/Urgench	Uzbekistan	1.9	100	都市の標高が不明
+w:Pacific/Efate	ポートビラ	WWIS 169/c00673	Port Vila			期間不明
+w:Europe/Vatican	バチカン	Italy/00016242/Roma_Fiumicino	Italy	19.2	5	都市の標高が不明
+g:VE/Acarigua	アカリグア	Venezuela/00080427/Acarigua	Venezuela	3.6	231	都市の標高が不明
+g:VE/Barcelona	バルセロナ	Venezuela/00080419/Barcelona	Venezuela	1.9	8	都市の標高が不明
+g:VE/Barinas	ベリナス	Venezuela/00080440/Barinas	Venezuela	1.8	185	都市の標高が不明
+g:VE/Barquisimeto	バルキシメト	Venezuela/00080410/BARQUISIMETO	Venezuela	3.9	608	都市の標高が不明・地点が高い
+g:VE/Calabozo	カラボソ	Venezuela/00080442/Calabozo	Venezuela	1.1	110	都市の標高が不明
+g:VE/Caracas	カラカス	Venezuela/00080416/CaracasLaCalota	Venezuela	7.3	850	都市の標高が不明・地点が高い
+g:VE/Ciudad Bolívar	シウダードボリバル	Venezuela/00080444/CiudadBolivar	Venezuela	1.6	51	都市の標高が不明
+g:VE/Coro	コロ	Venezuela/00080403/Coro	Venezuela	1.6	16	都市の標高が不明
+g:VE/El Variante	El Variante	Venezuela/00080475/StoDomingo	Venezuela	0.9	490	都市の標高が不明
+g:VE/Guanare	Guanare	Venezuela/00080428/Guanare	Venezuela	2.0	163	都市の標高が不明
+g:VE/Guasdalito	Guasdalito	Venezuela/00080448/Guasdualito	Venezuela	2.3	128	都市の標高が不明
+g:VE/Güiria	Güiria	Venezuela/00080423/Guiria	Venezuela	1.6	18	都市の標高が不明
+g:VE/La Chica	La Chica	Venezuela/00080421/Porlamar	Venezuela	5.1	16	都市の標高が不明
+g:VE/Maracaibo	マラカイボ	Venezuela/00080476/LaCanada	Venezuela	12.8	26	都市の標高が不明
+g:VE/Maracay	マラカイ	Venezuela/00080413/MaracayBasucre	Venezuela	6.0	433	都市の標高が不明
+g:VE/Maturín	Maturín	Venezuela/00080435/Maturin	Venezuela	0.7	73	都市の標高が不明
+g:VE/Mene Grande	Mene Grande	Venezuela/00080425/MeneGrande	Venezuela	3.8	26	都市の標高が不明
+g:VE/Mérida	Mérida	Venezuela/00080438/Merida	Venezuela	1.3	1599	都市の標高が不明・地点が高い
+g:VE/Paramillo	パラミヨ	Venezuela/00080447/SanAntonioTachira	Venezuela	25.1	394	都市の標高が不明
+g:VE/Puerto Ayacucho	プエルトアヤクチョ	Venezuela/00080457/Pto_Ayacucho	Venezuela	5.1	68	都市の標高が不明
+g:VE/San Antonio del Táchira	サン・アントニオ del Táchira	Venezuela/00080447/SanAntonioTachira	Venezuela	3.6	394	都市の標高が不明
+g:VE/San Fernando	サン・フェルナンド	Venezuela/00080450/SanFernandoApure	Venezuela	2.4	52	都市の標高が不明
+g:VE/San Juan de los Morros	サンフアンデロスモロス	Venezuela/00080431/SanJuan	Venezuela	1.9	447	都市の標高が不明
+g:VE/Valencia	バレンシア	Venezuela/00080472/Valencia	Venezuela	8.2	432	都市の標高が不明
+g:VE/Valera	バレラ	Venezuela/00080426/Valera	Venezuela	3.3	569	都市の標高が不明・地点が高い
+g:VN/Hanoi	ハノイ	WWIS 082/c00308	Hanoi			期間不明
+g:VN/Ho Chi Minh City	ホーチミン	WWIS 082/c00309	Ho Chi Minh City			期間不明
+w:Africa/El_Aaiun	アイウン	Morocco/00060033/LAAYOUNE	Morocco	3.0	64	都市の標高が不明
+g:ZM/Livingstone	リビングストン	Zambia/00067743/Livingstone	Zambia	6.4	986	都市の標高が不明・地点が高い
+g:ZM/Lusaka	ルサカ	Zambia/00067666/LusakaCity	Zambia	3.6	1252	都市の標高が不明・地点が高い
+g:ZM/Ndola	ヌドーラ	Zambia/00067561/Ndola	Zambia	4.1	1270	都市の標高が不明・地点が高い
+w:Africa/Harare	ハラレ	WWIS 130/c00263	Harare			期間不明
+g:AX/Mariehamn	マリーハムン	Finland/00002741/JomalaJomalaby	Finland	8.9	11	都市の標高が不明
