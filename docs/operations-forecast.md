@@ -47,25 +47,29 @@ sudo apt install fonts-noto-cjk                                      # 無けれ
 ```bash
 cd $HOME/dev/weather
 ./.venv/bin/python tools/publish_site_charts.py --out $HOME/wxpub/site-charts
-./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-forecast/site-charts --exclude latest.json --dry-run
+./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-data/site-charts --exclude latest.json --dry-run
 # 図を先に送り、latest.json は後。2 回目の sync で latest.json が替わり、古いランが消える
-./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-forecast/site-charts --exclude latest.json
-./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-forecast/site-charts --delete
+./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-data/site-charts --exclude latest.json
+./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-data/site-charts --delete
 ```
 
-R2 の側で要ること: バケットの公開 URL（独自ドメイン）と、CORS で
-`https://weather.time-j.net` からの GET を許すこと（ページが `latest.json` を fetch する）。
-その URL を `WEATHER_CHARTS_BASE`（例 `https://…/site-charts`）にして生成すると、
+置き場所は、今ある公開バケット `weather-data` の `site-charts/`（新しいバケットは作らない。
+CORS は設定済み）。`WEATHER_CHARTS_BASE=https://data.time-j.net/site-charts` にして生成すると、
 ページとメニューが出る。`generate.py` と `generate_status.py`（10 分ごと）の両方に同じ値を
 渡すこと（片方だけだと、ページによってメニューとフッターが違う）。
+
+**同じバケットに `hourly/`（時別値の配布）がある。** `--delete` が消すのは、指定した
+`weather-data/site-charts` の下だけ（cf-publish 0.3.1 は `site-charts/` で始まるキーだけを
+一覧し、その中で手元に無いものを消す）。`/site-charts` を付け忘れるとバケット全体が対象になって
+`hourly/` が消えるので、コマンドを直すときは必ず確かめる。
 
 cron の例（**足すのは利用者**。作り終わっていれば何もしないので、多めに回してよい）:
 
 ```cron
 30 5,6,17,18 * * * cd $HOME/dev/weather && \
   ./.venv/bin/python tools/publish_site_charts.py --out $HOME/wxpub/site-charts >> $HOME/dev/weather/logs/site-charts.log 2>&1 && \
-  ./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-forecast/site-charts --exclude latest.json && \
-  ./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-forecast/site-charts --delete
+  ./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-data/site-charts --exclude latest.json && \
+  ./.venv/bin/cf-publish r2 sync $HOME/wxpub/site-charts weather-data/site-charts --delete
 ```
 
 - そろわなかった回は終了コード 1 で、sync はしない。前のランが出たまま。次の回に足りない分だけ作る
