@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from aiseed_weather.figures._scalar_chart import CONFIGS
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -312,3 +313,13 @@ def test_app_figures_are_unchanged():
     before = [render_dataset(ds, JAPAN, "x", k) for k in ("msl", "tp")]
     psc.render(BY_KEY["msl-precip"], f, None, RUN_B, 3)
     assert [render_dataset(ds, JAPAN, "x", k) for k in ("msl", "tp")] == before
+
+
+def test_500hpa_colours_tell_the_cold_apart():
+    """−56〜8℃ は 4 度ごとに違う色。850hPa はアプリと同じ表のまま。"""
+    mids = np.arange(-58.0, 12.0, 4.0, dtype=np.float32)[None, :]
+    colours = psc.shade(BY_KEY["t500"], mids, None)[0]
+    assert len({tuple(c) for c in colours}) == mids.size == 18
+    assert np.array_equal(colours, psc.shade(BY_KEY["t500-polar"], mids, None)[0])
+    assert psc.legend_segments(BY_KEY["t500"])[0] == tuple(float(b) for b in range(-56, 12, 4))
+    assert psc.temp_scale(850) == (CONFIGS["t850"].bounds, CONFIGS["t850"].palette)

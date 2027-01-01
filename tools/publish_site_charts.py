@@ -43,7 +43,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 from aiseed_weather.figures._basemap import LAND_RGB, SEA_RGB, coastline_mask, land_mask
 from aiseed_weather.figures._chart_specs import MSL, T2M, TP
-from aiseed_weather.figures._fast import _polar_lookups, apply_binned_lut, palette_to_lut
+from aiseed_weather.figures._fast import (
+    _polar_lookups, apply_binned_lut, palette_to_lut, source_grid_for_global,
+)
 from aiseed_weather.figures._palette import build_continuous_lut
 from aiseed_weather.figures._scalar_chart import CONFIGS
 from aiseed_weather.figures.wind_chart import WIND_BOUNDS_MS, _WIND_LUT
@@ -221,6 +223,8 @@ JST = timezone(timedelta(hours=9))
 CANVAS_W, TOP_H, MAP_H, LEGEND_H, NOTE_H = 960, 180, 800, 110, 160
 CANVAS_H = TOP_H + MAP_H + LEGEND_H + NOTE_H
 INK, MUTED, PAPER = (20, 28, 40), (80, 92, 108), (255, 255, 255)
+GRID_LONS = -180.0 + np.arange(1440) * 0.25   # decode が返す並び
+GRID_LATS = 90.0 - np.arange(721) * 0.25
 JAPAN_SCALE = 3                 # 1 格子を 3×3 画素に（最近傍）
 JAPAN_ROWS = slice(120, 361)    # 北緯 60 → 0 度（241 格子）
 JAPAN_COLS = slice(1120, 1440)  # 東経 100 → 179.75 度（320 格子）
@@ -266,8 +270,25 @@ def map_grid(field: np.ndarray, polar: bool) -> np.ndarray:
     if not polar:
         return field[JAPAN_ROWS, JAPAN_COLS]
     lat_row, lon_col, _valid = _polar_lookups()["arctic"]
-    # 対応表は左端が経度 0 度の並びを前提にしている。こちらの左端は西経 180 度
-    return np.roll(field, 720, axis=1)[lat_row, lon_col]
+    return source_grid_for_global(field, GRID_LONS, GRID_LATS)[lat_row, lon_col]
+
+
+# 500hPa の気温は、アプリの色の表（−40℃ から）では冬の北極と寒気の中心が一色になる。
+# サイトの図だけ −56℃ から 4 度ごと。最初が「−56℃ 未満」、最後が「8℃ 以上」。
+T500_BOUNDS = tuple(range(-56, 12, 4))
+T500_PALETTE = (
+    "#1e0530", "#5b1a75", "#8b3fa8", "#c07cc8", "#e6c3e6", "#27307a",
+    "#2f5aa3", "#2f8cc0", "#62bcd6", "#b8e0dc", "#3f8f62", "#93c455",
+    "#e8e27a", "#f7b940", "#ee7a2a", "#d23a22", "#96161a", "#4a0505",
+)
+
+
+def temp_scale(level: int):
+    """気圧面の気温の区切りと色。塗りと凡例の両方がこれを使う。"""
+    if level == 500:
+        return T500_BOUNDS, T500_PALETTE
+    cfg = CONFIGS[f"t{level}"]
+    return cfg.bounds, cfg.palette
 
 
 def shade(product: Product, value: np.ndarray, base: "np.ndarray | None") -> np.ndarray:
@@ -284,8 +305,8 @@ def shade(product: Product, value: np.ndarray, base: "np.ndarray | None") -> np.
         return out
     if product.kind == "wind":
         return apply_binned_lut(value, WIND_BOUNDS_MS, _WIND_LUT)
-    cfg = CONFIGS[f"t{product.level}"]
-    return apply_binned_lut(value, cfg.bounds, palette_to_lut(list(cfg.palette)))
+    bounds, palette = temp_scale(product.level)
+    return apply_binned_lut(value, bounds, palette_to_lut(list(palette)))
 
 
 def contour_lines(field: np.ndarray, levels, s: int):
@@ -425,7 +446,7 @@ def legend_segments(product: Product):
         return T2M.legend_ticks, "気温 ℃"
     if product.kind == "wind":
         return tuple(float(b) for b in WIND_BOUNDS_MS), "風速 m/s　矢印は風の向き（長いほど強い）"
-    bounds = tuple(float(b) for b in CONFIGS[f"t{product.level}"].bounds)
+    bounds = tuple(float(b) for b in temp_scale(product.level)[0])
     zero = "" if product.polar else "　黒い線は0℃"
     return bounds, f"気温 ℃{zero}"
 

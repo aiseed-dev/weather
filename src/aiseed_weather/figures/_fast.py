@@ -163,9 +163,9 @@ def apply_polar_reindex(
     disc for ``region_key``.
 
     ``rgb_source`` is the colour-shaded global field at the ECMWF
-    0.25° grid AFTER the standard top-down lat / [-180, 180) lon
-    normalisation (see :func:`crop_grid` with ``region=GLOBAL``).
-    The lookup table indices match that frame.
+    0.25° grid as returned by :func:`source_grid_for_global`: north at
+    the top, column 0 at longitude 0°. The lookup table counts columns
+    from there.
 
     Out-of-disc pixels are filled with a neutral background so the
     chart reads as a circular medallion against the panel.
@@ -184,16 +184,16 @@ def source_grid_for_global(
     longitudes: np.ndarray,
     latitudes: np.ndarray,
 ) -> np.ndarray:
-    """Normalise raw GRIB grid orientation without cropping.
+    """The global source field in the frame of the polar lookup tables.
 
-    Used by polar renderers, which need the *global* source field in
-    the standard top-down / [-180, 180) frame so the polar lookup
-    indices land on the right cells.
+    North at the top, column 0 at longitude 0°, whatever longitude the
+    input starts at. This differs from the map frame of :func:`crop_grid`
+    ([-180, 180)); reindexing that one turns the polar disc by 180°.
     """
     from aiseed_weather.figures.regions import GLOBAL
 
-    data, _, _ = crop_grid(raw_data, longitudes, latitudes, GLOBAL)
-    return data
+    data, lons, _ = crop_grid(raw_data, longitudes, latitudes, GLOBAL)
+    return np.roll(data, -int(np.argmin(np.abs(lons))), axis=1)
 
 
 def shade_for_region(
