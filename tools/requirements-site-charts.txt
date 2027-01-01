@@ -1,0 +1,6 @@
+# サイトの数値予報の地図（tools/publish_site_charts.py）に必要なもの。日本語フォント（apt: fonts-noto-cjk）も要る。
+# 2027-01-01 に Debian の /usr/bin/python3（3.13）の venv で pip だけで入ることを確かめた。
+numpy
+pillow
+contourpy
+eccodes

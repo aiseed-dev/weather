@@ -14,6 +14,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 import shutil
 import warnings
@@ -280,6 +281,8 @@ def make_env() -> Environment:
         lstrip_blocks=True,
     )
     env.filters.update(FILTERS)
+    # 数値予報の地図の置き場所。無ければ /forecast/ もメニューも出さない（docs/plans/forecast-map-web.md）
+    env.globals["charts_base"] = charts_base()
     # CSS のキャッシュバスティング（内容ハッシュを ?v= に付ける）。
     # モダン版は site-base.css も読むので、両方を混ぜたハッシュにする
     import hashlib, os
@@ -303,6 +306,11 @@ def make_env() -> Environment:
     # 自分の地点のスクリプトの版（中身のハッシュ。キャッシュよけ）
     env.globals["mine_js_v"] = hashlib.sha256((BASE / "assets" / "js" / "mystations.js").read_bytes()).hexdigest()[:10]
     return env
+
+
+def charts_base() -> str:
+    """数値予報の地図の置き場所（tools/publish_site_charts.py の出力を置いた URL）。無ければ空。"""
+    return os.environ.get("WEATHER_CHARTS_BASE", "").strip().rstrip("/")
 
 
 def month_table_urls(now: datetime) -> tuple[str, str]:
@@ -1661,18 +1669,14 @@ def build_precipitation(env: Environment, stations: dict) -> None:
 
 
 def build_forecast(env: Environment) -> None:
-    """数値予報チャート（旧 Gfs 後継）。画像は weather/tools/publish_charts.py が
-    生成して R2 に置く。ページは latest.json を 1 回 fetch するだけ。"""
-    import os
-    charts_base = os.environ.get("WEATHER_CHARTS_BASE", "/charts")
+    """数値予報の地図（/forecast/）。図は tools/publish_site_charts.py が作って R2 に置く。
+    置き場所の設定が無ければ作らない（前に作ったページがあれば消す）。"""
+    if not env.globals["charts_base"]:
+        shutil.rmtree(PUBLIC / "forecast", ignore_errors=True)
+        return
     write("Forecast/index.html", env.get_template("forecast/index.html").render(
-        page_title="数値予報チャート（ECMWF・GFS・アンサンブル降水）",
-        nav_active="gfs", build_year=datetime.now().year,
-        charts_base=charts_base))
-    # 旧 URL からの誘導（Cloudflare Pages は _redirects、それ以外は meta refresh）
-    write("Gfs/index.html",
-          '<!doctype html><meta http-equiv="refresh" content="0; url=/Forecast/">'
-          '<a href="/Forecast/">数値予報チャートへ移動</a>')
+        page_title="数値予報の地図（ECMWF・日本周辺と北極）",
+        nav_active="forecast", build_year=datetime.now().year))
 
 
 def build_app(env: Environment) -> None:
@@ -1705,7 +1709,7 @@ def build_app(env: Environment) -> None:
 
 def build_gfs_guide(env: Environment) -> None:
     """GFS の天気図を探している人のためのページ（/gfs-guide/）。旧サイトの /Gfs/… の行き先。
-    予報図は載せない（気象業務法）。GFS とは何か、見られる外部サイト、アプリを案内する。"""
+    GFS の予報図は載せない。GFS とは何か、見られる外部サイト、アプリを案内する。"""
     import hashlib
     app_js_v = hashlib.sha256((BASE / "assets" / "js" / "app-pages.js").read_bytes()).hexdigest()[:10]
     write("Gfs-Guide/index.html", env.get_template("gfs/guide.html").render(
@@ -2405,6 +2409,8 @@ def legacy_redirects(targets: list, now: datetime | None = None) -> list[str]:
     lines.append("/Gfs/* /Gfs-Guide/ 301")
     # /Forecast（末尾の / なし）は上で送れているが、/forecast/ は本番で 404 だった（2026-10-17）
     lines.append("/Forecast/* /App/Forecast/ 301")
+    if charts_base():   # /forecast/ にページがある。_redirects は実ファイルより先に効くので外す
+        lines = [ln for ln in lines if not ln.startswith(("/Forecast ", "/Forecast/*"))]
     # 地点ごとの月の最高・最低気温（旧サイトの /Stations/Jp/Fukusaki/7）。地点ごとの枠 1 枚に
     # URL のままつなぎ、月は枠のスクリプトが URL から読む（build_stations）。置き場所 :name は
     # 転送先で使うので有効。* にしないのは、地点ページ（/stations/jp/{地点}/）にも当たるから
@@ -2501,6 +2507,8 @@ def build_seo(env: Environment, stations: dict) -> None:
             "/Stations/", "/Monthly/", "/Monthly/Latest/",
             "/Precipitation/", "/App/", "/App/Develop/", "/App/Forecast/", "/Gfs-Guide/", "/About/", "/privacy/",
             f"/{AMEDAS_URL}/", f"/{DAILY_URL}/", "/data/download/", "/data/custom/"]
+    if charts_base():
+        urls.append("/Forecast/")
     urls += [f"/{d}/" for d in ("data", "data/normals") if (PUBLIC / d / "index.html").is_file()]
     urls += [f"/Monthly/Heinenti{m:02d}{l}/" for m in range(1, 13) for l in ("", "l")]
     targets = climate_targets(stations)
@@ -2663,6 +2671,7 @@ def main() -> None:
         build_monthly(env, stations, hist)
         build_precipitation(env, stations)
         build_app(env)
+        build_forecast(env)
         build_gfs_guide(env)
         build_about(env)
         build_privacy(env)

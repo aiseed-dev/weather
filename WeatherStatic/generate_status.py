@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -803,6 +804,7 @@ def main() -> int:
     env.globals["css_version"] = "status"
     env.globals["kaiseki"] = kaiseki.settings()     # 自前のアクセス解析（weatherlib/kaiseki.py）
     env.globals["has_data"] = (PUBLIC / "data" / "index.html").is_file()   # メニューの「データ」
+    env.globals["charts_base"] = os.environ.get("WEATHER_CHARTS_BASE", "").strip()   # メニューの「数値予報」
     # 自分の地点のスクリプトの版（中身のハッシュ。キャッシュよけ）
     env.globals["mine_js_v"] = hashlib.sha256((BASE / "assets" / "js" / "mystations.js").read_bytes()).hexdigest()[:10]
 

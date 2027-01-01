@@ -122,8 +122,9 @@ def _draw_arrows(
 
     # Pixel coordinates of arrow bases — image rows go top→bottom but
     # u/v have already been flipped to match by crop_grid earlier.
-    xs = (np.arange(w) + 0.5) * step_lon
-    ys = (np.arange(h) + 0.5) * step_lat
+    # One grid point is one pixel, so each arrow sits on the point it was read from.
+    xs = np.arange(w) * step_lon
+    ys = np.arange(h) * step_lat
 
     # Vector → pixel deltas. v points geographic-north (positive lat) so
     # in image space we flip its sign (image y grows downward).

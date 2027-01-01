@@ -16,6 +16,7 @@
   ('data',          '/data/',                 'データ'),
   ('app',           '/App',                   'アプリ'),
 ] %}
+{% if charts_base %}{% set nav_items = nav_items[:-1] + [('forecast', '/Forecast/', '数値予報'), nav_items[-1]] %}{% endif %}
 <ul class="nav navbar-nav">
 {% for key, href, label in nav_items if key != 'data' or has_data %}
   {# 地点ページ（station）は雨温図の下位なので、雨温図を現在地にする #}

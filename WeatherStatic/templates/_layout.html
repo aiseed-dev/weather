@@ -131,6 +131,9 @@
                     <li><a href="/Summer/Ranking">暑さランキング</a></li>
                     <li><a href="/Winter/LowestList">寒さランキング</a></li>
                     <li><a href="/Climate">雨温図</a></li>
+                    {% if charts_base %}
+                    <li><a href="/Forecast/">数値予報の地図</a></li>
+                    {% endif %}
                     {% if has_data %}
                     <li><a href="/data/">データ</a></li>
                     {% endif %}
@@ -163,7 +166,7 @@
                 </ul>
             </div>
         </div>
-        <p>個人が開発・運用している非公式サイトです。気象庁の観測データを加工して掲載しています（出典: <a href="//www.jma.go.jp/">気象庁ホームページ</a>）。<br><strong>警報・注意報などの防災情報は扱っていません。</strong>緊急時は<a href="//www.jma.go.jp/bosai/">気象庁</a>でご確認ください。<a href="/About/">このサイトについて</a></p>
+        <p>個人が開発・運用している非公式サイトです。気象庁の観測データを加工して掲載しています（出典: <a href="//www.jma.go.jp/">気象庁ホームページ</a>）。{% if charts_base %}<br>独自の予報はしません。数値予報の結果を、変えずに出どころを付けて載せます。{% endif %}<br><strong>警報・注意報などの防災情報は扱っていません。</strong>緊急時は<a href="//www.jma.go.jp/bosai/">気象庁</a>でご確認ください。<a href="/About/">このサイトについて</a></p>
         <p>Copyright &copy; 2011 - {{ build_year }} time-j.net All Rights Reserved.</p>
     </footer>
 </div>
